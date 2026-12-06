@@ -80,6 +80,28 @@ const skillGroups = [
       'Backstage IDP, Pester, Terraform Tests & Robot Framework',
     ],
   },
+  {
+    area: 'Multi-Cloud (AWS) & QA',
+    items: [
+      'AWS CDK & Control Tower',
+      'AWS Organizations & IAM',
+      'CloudWatch Alarms & Splunk Dashboards',
+      '50+ CI/CD Pipelines & Multi-Team QA Lead',
+      'Java, Selenium, Appium, TestNG, Cucumber & SoapUI',
+      'Playwright, SQL Server, PostgreSQL & MySQL',
+    ],
+  },
+  {
+    area: 'Languages & Full-Stack',
+    items: [
+      'C# / .NET 10 & ASP.NET Core',
+      'Avalonia Cross-Platform Desktop UI',
+      'TypeScript, React, Next.js & Astro',
+      'Python, PowerShell & Bash',
+      'Swift / SwiftUI (macOS)',
+      'Lua / Neovim, Docker, Lima VM & Tailscale',
+    ],
+  },
 ];
 
 const capabilityDeepDives = [
@@ -227,6 +249,7 @@ export default function ResumePage() {
           (subscriptions, Entra ID OIDC, policy, FinOps), event-driven policy governance, enterprise networking, and self-hosted CI/CD.
         </p>
         <nav className="project-links" aria-label="Resume links">
+          <Link className="text-link" href="/projects/">Personal projects</Link>
           <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
           <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
           <a className="text-link" href="mailto:sunny@papliba.com">Email</a>

@@ -1,30 +1,31 @@
 ---
-title: "Papliba"
-description: "I’m building a tool to trace Azure network connections, inspect policy results, and edit workflows."
-date: 2026-11-04
+title: "Papliba — Azure Enterprise Platform"
+description: "My personal 5-subscription Azure Landing Zone, AI platform, event-driven policy inventory, and Backstage developer portal."
+date: 2026-12-06
 tags:
   - papliba
-  - products
   - azure
+  - landing-zones
+  - azure-policy
   - developer-tools
 draft: false
 ---
 
-Select a Logic App to see its subnet and storage endpoint alongside the Azure configuration.
+**Papliba** is my personal cloud platform and product lab, built to apply enterprise Azure Landing Zone, AI governance, and internal developer platform patterns end to end.
 
-## Preview
+## Platform architecture
 
-| Area | Features |
+| Layer | Implementation |
 | --- | --- |
-| Resources | Search by subscription and inspect networks, storage, Logic Apps, Foundry, landing zones, and policy assignments. |
-| Networking | Follow VNet peerings, inspect subnet address ranges, and open the connected resources. Live traffic needs a separate test. |
-| Policy | Check saved expectations against recorded Azure Policy evaluations, review past runs, and export results. New deployments need their own validation. |
-| Workflows | Connect steps, edit Python files, undo changes, and reopen saved projects. |
+| **Management groups & vending** | CAF-aligned hierarchy (`Platform`, `Landing zones`, `Sandboxes`, `Decommissioned`) across five subscriptions with Terraform (`azurerm` + `azapi`), HCP Terraform workspaces, mandatory FinOps tags, monthly budgets, and per-workload Entra OIDC managed identities. |
+| **Networking & IPAM** | Evaluated Azure Virtual WAN and classic hub-and-spoke peering; transitioned from AVNM IPAM to deterministic non-overlapping CIDRs (`dev`, `test`, `prod`, `shared`) with CI overlap validation and zero spoke renumbering. |
+| **Policy & OS hardening** | 34-control `deny-public-access` initiative, `Modify` private-disk policies, GitOps time-bound exemptions, and custom PowerShell DSC Machine Configuration baselines for Windows and Ubuntu Linux. |
+| **Event-driven policy inventory** | Azure Event Grid System Topics → Event Hubs (`platform-events`) → Python Azure Functions fetching ARM records and opening validated auto-merge PRs into `landing-zone-inventory`. |
+| **AI Landing Zone & Foundry** | Microsoft Foundry account, project, and model deployments with `Microsoft.DefaultV2` content filters, Entra-only auth (API keys disabled), VNet service endpoints, and custom `ai-private-network` policy. |
+| **Developer portal & apps** | Backstage IDP with Microsoft Entra SSO and self-service policy exemption PRs, plus .NET 10 web/desktop apps (Triggers, Call Assistant, Mail), SwiftUI Relay, and Static Web Apps. |
 
-I’m developing previews for macOS, Windows, and VS Code. A local installation saves projects on the computer. Azure, GitHub, and optional AI features use their respective services.
+## Verification & governance
 
-## Planned
+The platform runs 25+ GitHub Actions workflows using passwordless OIDC federation, pinned Terraform provider lockfiles, custom plan-safety guards blocking unintended deletions, live Azure-vs-Terraform drift checks, Playwright production smoke tests, and formal multi-repository security reviews.
 
-“Find resources missing an owner tag” would produce a workflow to review and approve. As of 4 November 2026, the editor supports script assistance. Workflow execution, scheduling, and managed cloud access are still planned.
-
-[Papliba](https://papliba.com/) returned a certificate-name error on 4 November. The [website repository](https://github.com/sunnybharne/papliba-site) was available.
+See the full project breakdown on [Projects](/projects/) or my technical scope on [Resume](/resume/).
