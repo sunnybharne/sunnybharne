@@ -157,7 +157,7 @@ async function updateReadme(videos) {
 }
 
 function renderReadmeBlock(videos) {
-  const rows = videos.slice(0, 6);
+  const rows = videos.slice(0, 3);
   const cells = rows.map((v) => {
     const sub = [v.views, v.published].filter(Boolean).join(' · ');
     return (
