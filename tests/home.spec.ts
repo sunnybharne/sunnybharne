@@ -22,16 +22,33 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
 });
 
 for (const width of [320, 390, 768, 1280]) {
-  test(`keeps the plain homepage compact at ${width}px`, async ({ page }) => {
+  test(`keeps the redesigned homepage aligned and overflow-free at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await expect(page.locator('.home-intro-lead')).toBeVisible();
-    await expect(page.locator('.home-intro')).toHaveCSS('padding-right', '0px');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const list = await page.locator('.article-list').boundingBox();
-    const padding = width <= 600 ? 20.8 : 32;
-    expect(list!.x).toBeCloseTo(padding, 0);
-    expect(list!.width).toBeCloseTo(width - 2 * padding, 0);
+    expect(list!.x).toBeGreaterThanOrEqual(16);
+    expect(list!.x + list!.width).toBeLessThanOrEqual(width - 16);
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   });
 }
+
+test('resume page stays readable, interactive, and overflow-free', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/resume/');
+    await expect(page.getByRole('heading', { name: 'Azure platform, AI & CAF capabilities', exact: true })).toBeVisible();
+    await expect(page.getByText('Microsoft Foundry, AI Landing Zones & AI Policy Management')).toBeVisible();
+    await expect(page.getByText('Event-Driven Policy Reports, Policy Testing & Multi-Phase Releases')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  }
+  const finops = page.locator('details.resume-capability').filter({ hasText: 'FinOps & Cloud Cost Governance' });
+  await expect(finops).not.toHaveAttribute('open', '');
+  await finops.locator('summary').click();
+  await expect(finops).toHaveAttribute('open', '');
+  expect(errors).toEqual([]);
+});

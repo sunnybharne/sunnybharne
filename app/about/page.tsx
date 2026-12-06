@@ -76,6 +76,7 @@ export default function AboutPage() {
 
       <section className="page-section prose-copy">
         <nav aria-label="Sunny's profiles and contact" className="project-links">
+          <Link className="text-link" href="/resume/">Full resume &amp; capabilities</Link>
           <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
           <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
           <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
