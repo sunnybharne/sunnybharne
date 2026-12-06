@@ -21,10 +21,12 @@
 
 ### What I work on
 
-- Azure DevOps pipelines, self-hosted agents, repos, and service connections.
-- I use GitHub Actions to build and deploy [my website](https://www.sunnybharne.com/) to GitHub Pages.
-- Subscriptions, management groups, and landing zones in Terraform and Bicep for [Papliba](https://papliba.com/). The platform lives in the [Papliba GitHub organization](https://github.com/papliba).
-- Azure Policy releases, ServiceNow change management, and infrastructure tests with Pester and Terraform.
+- **Landing zones.** I build platform and application landing zones with Terraform and Bicep. At [Papliba](https://github.com/papliba), I manage five subscriptions, their management groups, and budgets.
+- **Networking and IPAM.** I used Azure Virtual Network Manager IPAM to allocate spoke VNet ranges by environment and reserve hub addresses. I tested Azure Virtual WAN and classic hub-and-spoke peering, then moved to fixed CIDRs without renumbering the spokes.
+- **Pipelines and artifacts.** I design self-hosted Azure Pipelines agent pools and service connections. I’ve used self-hosted and GitHub-hosted runners, published packages to JFrog Artifactory, and verified their SHA-256 checksums. GitHub Actions also deploys [my website](https://www.sunnybharne.com/).
+- **Policy and testing.** I preview Azure Policy assignments with `DoNotEnforce`, review compliance, then enable enforcement in stages. I track changes in ServiceNow and test infrastructure with Pester and Terraform. For Papliba, I built a 34-control policy initiative and a workflow for time-limited exemptions.
+- **Identity and access.** I scope Azure RBAC roles to each workload and use Microsoft Entra managed identities and GitHub OIDC federation for passwordless access.
+- **Developer tools.** I build React and TypeScript components for Papliba’s Backstage portal. Event Grid, Event Hubs, and Azure Functions keep its resource inventory in sync. I also use Azure OpenAI in Microsoft Foundry for AI-assisted test design.
 
 Before Azure, I built Java and Selenium frameworks for regression and integration tests.
 
