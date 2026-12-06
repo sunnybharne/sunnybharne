@@ -59,8 +59,8 @@ test('projects page renders flagship platform and stays overflow-free', async ({
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/projects/');
-    await expect(page.getByRole('heading', { name: 'What I build outside work.', exact: true })).toBeVisible();
-    await expect(page.getByText('Papliba — Azure Enterprise Platform & AI Landing Zone')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Hands-on Azure engineering.', exact: true })).toBeVisible();
+    await expect(page.getByText('Azure Enterprise Landing Zone & AI Platform Lab')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   }

@@ -8,7 +8,7 @@
 <br>
 11+ years in banking and finance — CAF landing zones, automated vending, AI platforms, and CI/CD.
 
-[sunnybharne.com](https://www.sunnybharne.com/) · [Resume](https://www.sunnybharne.com/resume/) · [Projects](https://www.sunnybharne.com/projects/) · [LinkedIn](https://www.linkedin.com/in/sunnybharne/) · [YouTube](https://www.youtube.com/@sunnybharne) · [Email](mailto:sunny@papliba.com)
+[sunnybharne.com](https://www.sunnybharne.com/) · [Resume](https://www.sunnybharne.com/resume/) · [Projects](https://www.sunnybharne.com/projects/) · [LinkedIn](https://www.linkedin.com/in/sunnybharne/) · [YouTube](https://www.youtube.com/@sunnybharne) · [Email](mailto:sunny.bharne@outlook.com)
 
 </div>
 
@@ -25,7 +25,7 @@
 
 ### Personal projects
 
-- **[Papliba](https://www.sunnybharne.com/projects/)** — 5-subscription Azure Enterprise Platform (`Terraform`, `AzAPI`, OIDC), Microsoft Foundry AI landing zones & AI policies, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory, Backstage IDP, and `.NET 10` / SwiftUI apps.
+- **[Azure Landing Zone & AI Lab](https://www.sunnybharne.com/projects/)** — 5-subscription CAF Azure Enterprise Platform (`Terraform`, `AzAPI`, OIDC), Microsoft Foundry AI landing zones & AI policies, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory, and Backstage IDP.
 - **[AzureProbe](https://github.com/sunnybharne/robotframework-azureprobe)** — Open-source Robot Framework library for verifying Azure VMs through PowerShell.
 - **[Neovim](https://github.com/sunnybharne/nvim)** & **[pi-agent.nvim](https://github.com/sunnybharne/pi-agent.nvim)** — Editor config and coding-agent plugin in Lua.
 

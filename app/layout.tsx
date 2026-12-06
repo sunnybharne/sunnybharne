@@ -44,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <a href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
               <a href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
               <a href="https://x.com/thesunnybharne" rel="me">X</a>
-              <a href="mailto:sunny@papliba.com">Email</a>
+              <a href="mailto:sunny.bharne@outlook.com">Email</a>
             </nav>
           </div>
         </footer>

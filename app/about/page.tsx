@@ -58,8 +58,8 @@ export default function AboutPage() {
           CloudWatch, Splunk) and built Java and Selenium test frameworks in banking.
         </p>
         <p>
-          <strong>Outside work:</strong> Building <Link href="/articles/papliba/">Papliba</Link> (5-subscription Azure
-          platform, DSC baselines, Backstage portal),{' '}
+          <strong>Outside work:</strong> Maintaining a personal <Link href="/projects/">5-subscription Azure Landing Zone
+          &amp; AI lab</Link> (Terraform, AzAPI, DSC baselines, Backstage portal),{' '}
           <a href="https://github.com/sunnybharne/robotframework-azureprobe">AzureProbe</a>, and{' '}
           <a href="https://github.com/sunnybharne/nvim">Neovim</a> tooling.
         </p>
@@ -80,7 +80,7 @@ export default function AboutPage() {
           <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
           <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
           <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
-          <a className="text-link" href="mailto:sunny@papliba.com">Email</a>
+          <a className="text-link" href="mailto:sunny.bharne@outlook.com">Email</a>
         </nav>
       </section>
     </article>
