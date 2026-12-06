@@ -8,7 +8,7 @@
 <br>
 11+ years in banking and finance — landing zones, policy-as-code, and CI/CD.
 
-[sunnybharne.com](https://www.sunnybharne.com/) · [LinkedIn](https://www.linkedin.com/in/sunnybharne/) · [YouTube](https://www.youtube.com/@sunnybharne) · [Email](mailto:sunny@papliba.com)
+[sunnybharne.com](https://www.sunnybharne.com/) · [Resume](https://www.sunnybharne.com/resume/) · [LinkedIn](https://www.linkedin.com/in/sunnybharne/) · [YouTube](https://www.youtube.com/@sunnybharne) · [Email](mailto:sunny@papliba.com)
 
 </div>
 

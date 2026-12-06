@@ -10,13 +10,10 @@ export default function ArticleList({ articles, compact = false }: { articles: A
           <li className="article-list-item" key={article.href}>
             <div className="article-list-date">
               <time dateTime={article.date}>{shortDate(article.date)}</time>
-              {!compact ? <span>{article.readingTimeMinutes} min read</span> : null}
+              <span className="article-list-readtime">{article.readingTimeMinutes} min{compact ? '' : ' read'}</span>
             </div>
             <div className="article-list-copy">
-              <h2>
-                <Link href={article.href}>{article.title}</Link>
-                {compact ? <span className="article-list-readtime">{article.readingTimeMinutes} min</span> : null}
-              </h2>
+              <h2><Link href={article.href}>{article.title}</Link></h2>
               {!compact ? <p>{article.description}</p> : null}
             </div>
           </li>

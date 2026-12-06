@@ -2,55 +2,142 @@ import ArticleList from '@/app/components/ArticleList';
 import HomePlatformDiagram from '@/app/components/HomePlatformDiagram';
 import Link from 'next/link';
 import { getArticles } from '@/lib/articles';
+import videoFeed from '@/data/videos.json';
+
+type VideoEntry = {
+  id: string;
+  title: string;
+  url: string;
+  thumbnail: string;
+  views: string | null;
+  published: string | null;
+};
 
 export default async function HomePage() {
   const articles = await getArticles();
+  const videos = (videoFeed.videos as VideoEntry[]).slice(0, 3);
+
   return (
     <div className="page-shell home-page">
       <section className="home-intro" aria-label="Introduction">
-        <h1>I’m Sunny. I build Azure landing zones.</h1>
-        <p className="home-intro-lead">
-          Senior Azure Platform Engineer · Helsinki · 11+ years in financial services
-        </p>
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow">Helsinki, Finland · Azure Platform Engineering</span>
+            <h1>I’m Sunny. I architect Azure landing zones.</h1>
+            <p className="home-intro-lead">
+              Senior Azure Platform Engineer with 11+ years in banking and financial services — building CAF landing zones,
+              automated vending, AI platforms, and tested policy-as-code.
+            </p>
+            <nav className="hero-actions" aria-label="Introduction profiles and contact">
+              <Link className="btn-primary" href="/resume/">Resume &amp; capabilities →</Link>
+              <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
+              <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
+              <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
+              <a className="text-link" href="mailto:sunny@papliba.com">Email</a>
+            </nav>
+          </div>
+          <aside className="hero-card" aria-label="Quick profile facts">
+            <div className="hero-card-head">
+              {/* eslint-disable-next-line @next/next/no-img-element -- Small portrait asset needs no optimization overhead. */}
+              <img src="/profile.jpg" alt="Sunny Bharne" width={50} height={50} className="hero-avatar" />
+              <div>
+                <span className="hero-card-name">Sunny Bharne</span>
+                <span className="hero-card-role">Senior Azure Developer · OP Financial Group</span>
+              </div>
+            </div>
+            <ul className="hero-metrics">
+              <li>
+                <span className="hero-metric-value">11+ yrs</span>
+                <span className="hero-metric-label">Regulated banking &amp; finance</span>
+              </li>
+              <li>
+                <span className="hero-metric-value">CAF · ALZ</span>
+                <span className="hero-metric-label">Platform, AI &amp; app zones</span>
+              </li>
+              <li>
+                <span className="hero-metric-value">Vending</span>
+                <span className="hero-metric-label">Subs, Entra OIDC, Policy, FinOps</span>
+              </li>
+              <li>
+                <span className="hero-metric-value">IaC &amp; QA</span>
+                <span className="hero-metric-label">Terraform, AzAPI, Bicep, Pester</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
         <HomePlatformDiagram />
+
         <div className="work-grid" aria-label="Selected work">
           <div className="work-card">
-            <span className="work-card-label">Work · OP Financial Group</span>
+            <span className="work-card-index">01 · Day job</span>
+            <span className="work-card-label">OP Financial Group</span>
             <p>
-              Terraform &amp; Bicep landing zones, staged Azure Policy via ServiceNow, self-hosted pipelines, and Pester tests.
+              CAF landing zones in Terraform &amp; Bicep for AWS &amp; on-prem to Azure migrations, MG/subscription moves,
+              self-hosted pipelines, multi-phase Azure Policy, Pester tests, and ADRs.
             </p>
           </div>
           <div className="work-card">
+            <span className="work-card-index">02 · Personal platform</span>
             <span className="work-card-label">
-              Personal platform · <Link href="/articles/papliba/">Papliba</Link>
+              <Link href="/articles/papliba/">Papliba Azure Platform</Link>
             </span>
             <p>
-              5-subscription Azure setup, 34-control policy pack, PowerShell DSC, Event Grid/Functions inventory, and Backstage.
+              5-subscription ALZ, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory,
+              Backstage portal, and Microsoft Foundry AI landing zones.
             </p>
           </div>
           <div className="work-card">
-            <span className="work-card-label">Open source &amp; video</span>
+            <span className="work-card-index">03 · Open source &amp; media</span>
+            <span className="work-card-label">Tools &amp; engineering demos</span>
             <p>
               <a href="https://github.com/sunnybharne/robotframework-azureprobe">AzureProbe</a> (Robot Framework + PowerShell),{' '}
-              <a href="https://github.com/sunnybharne/pi-agent.nvim">Neovim tools</a>, and{' '}
-              <a href="https://www.youtube.com/@sunnybharne">YouTube demos</a>.
+              <a href="https://github.com/sunnybharne/pi-agent.nvim">Neovim tooling</a>, and practical videos on{' '}
+              <a href="https://www.youtube.com/@sunnybharne">@sunnybharne</a>.
             </p>
           </div>
         </div>
-        <nav className="project-links" aria-label="Introduction profiles and contact">
-          <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
-          <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
-          <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
-          <a className="text-link" href="mailto:sunny@papliba.com">Email</a>
-        </nav>
       </section>
-      <section aria-labelledby="recent-title">
+
+      <section className="home-section" aria-labelledby="recent-title">
         <div className="section-heading">
-          <h2 id="recent-title">Articles</h2>
-          <Link className="text-link" href="/articles/">All articles</Link>
+          <h2 id="recent-title">Latest notes &amp; architecture labs</h2>
+          <Link className="text-link" href="/articles/">All {articles.length} articles →</Link>
         </div>
         <ArticleList articles={articles.slice(0, 6)} compact />
       </section>
+
+      {videos.length > 0 ? (
+        <section className="home-section" aria-labelledby="videos-title">
+          <div className="section-heading">
+            <h2 id="videos-title">Latest on YouTube</h2>
+            <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">@sunnybharne →</a>
+          </div>
+          <ul className="video-grid">
+            {videos.map((video) => {
+              const sub = [video.views ? `${video.views} views` : null, video.published].filter(Boolean).join(' · ');
+              return (
+                <li className="video-card" key={video.id}>
+                  <a href={video.url}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- External YouTube thumbnails on static export. */}
+                    <img
+                      src={video.thumbnail}
+                      alt={video.title}
+                      width={480}
+                      height={270}
+                      className="video-thumb"
+                    />
+                    <div className="video-meta">
+                      <span className="video-title">{video.title}</span>
+                      {sub ? <span className="video-sub">{sub}</span> : null}
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }
