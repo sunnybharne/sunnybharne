@@ -6,9 +6,9 @@
 
 **Senior Azure Platform Engineer · Helsinki, Finland**
 <br>
-11+ years in banking and finance — landing zones, policy-as-code, and CI/CD.
+11+ years in banking and finance — CAF landing zones, automated vending, AI platforms, and CI/CD.
 
-[sunnybharne.com](https://www.sunnybharne.com/) · [Resume](https://www.sunnybharne.com/resume/) · [LinkedIn](https://www.linkedin.com/in/sunnybharne/) · [YouTube](https://www.youtube.com/@sunnybharne) · [Email](mailto:sunny@papliba.com)
+[sunnybharne.com](https://www.sunnybharne.com/) · [Resume](https://www.sunnybharne.com/resume/) · [Projects](https://www.sunnybharne.com/projects/) · [LinkedIn](https://www.linkedin.com/in/sunnybharne/) · [YouTube](https://www.youtube.com/@sunnybharne) · [Email](mailto:sunny@papliba.com)
 
 </div>
 
@@ -18,15 +18,15 @@
 
 | Area | Stack & focus |
 | --- | --- |
-| **Landing zones** | Subscriptions, management groups, VNet & IPAM · `Terraform` `Bicep` |
-| **Governance** | Staged Azure Policy (`DoNotEnforce` → enforce), ServiceNow, Entra ID & RBAC |
-| **Delivery** | Self-hosted Azure Pipelines, GitHub Actions, JFrog Artifactory |
-| **Testing** | Infrastructure tests with `Pester` & `Terraform` *(previously AWS, Java & Selenium)* |
+| **Landing zones & migrations** | CAF/WAF management groups, AWS & on-prem → Azure migrations, MG/subscription re-parenting · `Terraform` `Bicep` |
+| **Vending & networking** | Subscription, Entra OIDC IAM & policy vending, Hub-Spoke/vWAN, IPAM, FinOps budgets |
+| **Governance & policy** | Multi-phase Azure Policy (`DoNotEnforce` → enforce), event-driven policy reports/testing, ServiceNow & ADRs |
+| **Delivery & testing** | Self-hosted Azure Pipelines, GitHub Actions, JFrog Artifactory, `Pester` & `Terraform` *(previously AWS, Java & Selenium)* |
 
 ### Personal projects
 
-- **[Papliba](https://www.sunnybharne.com/articles/papliba/)** — 5-subscription Azure platform (`Terraform`, `AzAPI`, OIDC), 34-control policy pack, PowerShell DSC baselines, Event Grid/Functions inventory, and Backstage portal.
-- **[AzureProbe](https://github.com/sunnybharne/robotframework-azureprobe)** — Robot Framework library for verifying Azure VMs through PowerShell.
+- **[Papliba](https://www.sunnybharne.com/projects/)** — 5-subscription Azure Enterprise Platform (`Terraform`, `AzAPI`, OIDC), Microsoft Foundry AI landing zones & AI policies, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory, Backstage IDP, and `.NET 10` / SwiftUI apps.
+- **[AzureProbe](https://github.com/sunnybharne/robotframework-azureprobe)** — Open-source Robot Framework library for verifying Azure VMs through PowerShell.
 - **[Neovim](https://github.com/sunnybharne/nvim)** & **[pi-agent.nvim](https://github.com/sunnybharne/pi-agent.nvim)** — Editor config and coding-agent plugin in Lua.
 
 ---

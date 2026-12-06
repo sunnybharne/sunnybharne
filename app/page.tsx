@@ -30,6 +30,7 @@ export default async function HomePage() {
             </p>
             <nav className="hero-actions" aria-label="Introduction profiles and contact">
               <Link className="btn-primary" href="/resume/">Resume &amp; capabilities →</Link>
+              <Link className="text-link" href="/projects/">Projects</Link>
               <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
               <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
               <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>

@@ -52,3 +52,17 @@ test('resume page stays readable, interactive, and overflow-free', async ({ page
   await expect(finops).toHaveAttribute('open', '');
   expect(errors).toEqual([]);
 });
+
+test('projects page renders flagship platform and stays overflow-free', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/projects/');
+    await expect(page.getByRole('heading', { name: 'What I build outside work.', exact: true })).toBeVisible();
+    await expect(page.getByText('Papliba — Azure Enterprise Platform & AI Landing Zone')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  }
+  expect(errors).toEqual([]);
+});
