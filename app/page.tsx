@@ -34,7 +34,7 @@ export default async function HomePage() {
               <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
               <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
               <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
-              <a className="text-link" href="mailto:sunny@papliba.com">Email</a>
+              <a className="text-link" href="mailto:sunny.bharne@outlook.com">Email</a>
             </nav>
           </div>
           <aside className="hero-card" aria-label="Quick profile facts">
@@ -79,12 +79,12 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="work-card">
-            <span className="work-card-index">02 · Personal platform</span>
+            <span className="work-card-index">02 · Azure architecture lab</span>
             <span className="work-card-label">
-              <Link href="/articles/papliba/">Papliba Azure Platform</Link>
+              <Link href="/projects/">Enterprise Landing Zone &amp; AI Lab</Link>
             </span>
             <p>
-              5-subscription ALZ, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory,
+              5-subscription CAF ALZ, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory,
               Backstage portal, and Microsoft Foundry AI landing zones.
             </p>
           </div>

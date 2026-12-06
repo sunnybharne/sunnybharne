@@ -252,7 +252,7 @@ export default function ResumePage() {
           <Link className="text-link" href="/projects/">Personal projects</Link>
           <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
           <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
-          <a className="text-link" href="mailto:sunny@papliba.com">Email</a>
+          <a className="text-link" href="mailto:sunny.bharne@outlook.com">Email</a>
           <Link className="text-link" href="/about/">Short bio</Link>
         </nav>
       </header>
@@ -322,10 +322,10 @@ export default function ResumePage() {
       </section>
 
       <section className="page-section resume-section" aria-labelledby="personal-platform-heading">
-        <h2 id="personal-platform-heading">Personal architecture project</h2>
+        <h2 id="personal-platform-heading">Personal Azure architecture lab</h2>
         <div className="resume-project-card">
           <h3>
-            <Link href="/articles/papliba/">Papliba — Azure Enterprise Platform, AI Landing Zone &amp; Backstage IDP</Link>
+            <Link href="/projects/">Azure Enterprise Landing Zone, AI Platform &amp; Backstage IDP</Link>
           </h3>
           <ul className="resume-bullets">
             <li>
