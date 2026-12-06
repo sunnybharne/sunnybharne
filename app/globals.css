@@ -52,6 +52,15 @@ h1, .article-title { font-family: var(--font-geist-sans), Arial, sans-serif; fon
 .home-intro > ul > li + li { margin-top: .4rem; }
 .home-intro strong { font-weight: 600; }
 .home-intro p a { color: var(--accent); text-decoration: underline; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1.4rem 0 1.25rem; }
+.work-card { padding: .85rem .95rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; min-width: 0; }
+.work-card-label { display: block; font-size: .74rem; font-weight: 600; color: var(--foreground); margin-bottom: .35rem; }
+.work-card-label a { color: var(--accent); text-decoration: underline; }
+.work-card p { color: var(--muted); font-size: .84rem; line-height: 1.55; margin: 0; }
+.stack-chips { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 0; }
+.stack-chips li { padding: .28rem .65rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: .82rem; font-weight: 500; line-height: 1.35; }
+.article-list-readtime { margin-left: .55rem; color: var(--muted); font-size: .75rem; font-weight: 400; white-space: nowrap; }
+@media (max-width: 44rem) { .work-grid { grid-template-columns: 1fr; } }
 .text-link, .article-backlink, .back-link { color: var(--accent); font-size: .875rem; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 .text-link:hover, .article-backlink:hover, .back-link:hover { text-decoration-color: currentColor; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: .8rem; }

@@ -1,23 +1,42 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Sunny Bharne builds Azure landing zones in Helsinki. He previously built Java test frameworks.',
+    'Sunny Bharne is a Senior Azure Platform Engineer in Helsinki with 11+ years in banking and financial services.',
   alternates: { canonical: '/about/' },
   openGraph: {
     title: 'About — Sunny Bharne',
-    description: 'Sunny Bharne builds Azure landing zones in Helsinki. He previously built Java test frameworks.',
+    description:
+      'Sunny Bharne is a Senior Azure Platform Engineer in Helsinki with 11+ years in banking and financial services.',
     url: '/about/',
   },
 };
+
+const coreStack = [
+  'Azure Landing Zones',
+  'Terraform & AzAPI',
+  'Bicep',
+  'Azure Policy',
+  'Machine Configuration / DSC',
+  'Entra ID & RBAC',
+  'Azure DevOps',
+  'GitHub Actions & OIDC',
+  'Backstage IDP',
+  'Pester',
+  'AWS CDK & Control Tower',
+  'C# / .NET',
+  'Python',
+  'TypeScript',
+];
 
 export default function AboutPage() {
   return (
     <article className="page-shell">
       <header className="page-heading">
         <h1>Sunny Bharne</h1>
-        <p className="page-intro">Azure platform engineer in Helsinki.</p>
+        <p className="page-intro">Senior Azure Platform Engineer in Helsinki · 11+ years in financial services.</p>
       </header>
 
       <div className="prose-copy">
@@ -30,13 +49,30 @@ export default function AboutPage() {
           className="about-portrait"
         />
         <p>
-          I deploy landing zones with Terraform and Bicep, test them with Pester, and roll out Azure Policy in stages.
-          Before Azure, I built test frameworks with Java and Selenium.
+          <strong>Now:</strong> Senior Azure Developer at OP Financial Group. I build Terraform and Bicep landing zones,
+          roll out Azure Policy in stages through SAFe and ServiceNow, run self-hosted pipelines, and test infrastructure
+          with Pester and Terraform.
         </p>
         <p>
-          Outside work, I tinker with AI agents and <a href="https://github.com/sunnybharne/nvim">Neovim</a>.
+          <strong>Previously:</strong> Led three QA and DevOps teams across 50 AWS pipelines (CDK, Control Tower,
+          CloudWatch, Splunk) and built Java and Selenium test frameworks in banking.
+        </p>
+        <p>
+          <strong>Outside work:</strong> Building <Link href="/articles/papliba/">Papliba</Link> (5-subscription Azure
+          platform, DSC baselines, Backstage portal),{' '}
+          <a href="https://github.com/sunnybharne/robotframework-azureprobe">AzureProbe</a>, and{' '}
+          <a href="https://github.com/sunnybharne/nvim">Neovim</a> tooling.
         </p>
       </div>
+
+      <section className="page-section prose-copy" aria-labelledby="stack-heading">
+        <h2 id="stack-heading">Core stack</h2>
+        <ul className="stack-chips">
+          {coreStack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
 
       <section className="page-section prose-copy">
         <nav aria-label="Sunny's profiles and contact" className="project-links">
