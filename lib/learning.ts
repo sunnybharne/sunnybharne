@@ -1,7 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
-import { parse as parseYaml } from 'yaml';
 import {
   createArticleMarkdown,
   estimateReadingTime,
@@ -11,7 +10,6 @@ import {
 
 const learningDirectory = path.join(process.cwd(), 'content', 'learning');
 const learningLogDirectory = path.join(learningDirectory, 'log');
-const roadmapPath = path.join(learningDirectory, 'roadmap.yml');
 const learningFilePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const markdown = createArticleMarkdown();
@@ -71,51 +69,10 @@ policyGuideMarkdown.renderer.rules.table_open = () =>
   '<div class="learning-table-scroll" role="region" aria-label="Scrollable reference table" tabindex="0"><table>\n';
 policyGuideMarkdown.renderer.rules.table_close = () => '</table></div>\n';
 
-export const learningStatuses = [
-  'planned',
-  'in-progress',
-  'paused',
-  'completed',
-] as const;
-
-export type LearningStatus = (typeof learningStatuses)[number];
-
 export type LearningResource = {
   title: string;
   provider?: string;
   url: string;
-};
-
-export type RoadmapItem = {
-  id: string;
-  title: string;
-  outcome: string;
-  status: LearningStatus;
-  target?: string;
-  resources: LearningResource[];
-};
-
-export type RoadmapTrack = {
-  id: string;
-  title: string;
-  description: string;
-  items: RoadmapItem[];
-};
-
-export type LearningRoadmap = {
-  updated: string;
-  currentFocus: {
-    title: string;
-    description: string;
-    started?: string;
-    target?: string;
-  };
-  tracks: RoadmapTrack[];
-  evidence: Array<{
-    title: string;
-    description: string;
-    url: string;
-  }>;
 };
 
 export type LearningLogSummary = {
@@ -152,11 +109,6 @@ export async function getLearningPlan() {
     updated: requiredDate(data.updated, 'Learning plan updated'),
     ...renderMarkdown(markdown, content),
   };
-}
-
-export async function getLearningRoadmap(): Promise<LearningRoadmap> {
-  const source = await fs.readFile(roadmapPath, 'utf8');
-  return parseRoadmap(parseYaml(source));
 }
 
 export async function getAllLearningLogs(
@@ -202,11 +154,6 @@ export async function getLearningLogBySlug(
   }
 }
 
-export async function getAllLearningLogSlugs(): Promise<string[]> {
-  const entries = await getAllLearningLogs();
-  return entries.map((entry) => entry.slug);
-}
-
 export function formatLearningDate(date: string): string {
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
@@ -214,16 +161,6 @@ export function formatLearningDate(date: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`));
-}
-
-export function learningStatusLabel(status: LearningStatus): string {
-  const labels: Record<LearningStatus, string> = {
-    planned: 'Planned',
-    'in-progress': 'In progress',
-    paused: 'Paused',
-    completed: 'Completed',
-  };
-  return labels[status];
 }
 
 async function getLearningLogFilenames(): Promise<string[]> {
@@ -252,88 +189,6 @@ async function readLearningLogSummary(
   );
   const { data, content } = matter(source);
   return parseLearningLogMetadata(slug, data, content);
-}
-
-function parseRoadmap(value: unknown): LearningRoadmap {
-  const roadmap = requiredRecord(value, 'roadmap');
-  const focus = requiredRecord(roadmap.currentFocus, 'currentFocus');
-  const tracks = requiredArray(roadmap.tracks, 'tracks').map(
-    (trackValue, trackIndex) => {
-      const context = `tracks[${trackIndex}]`;
-      const track = requiredRecord(trackValue, context);
-      const id = requiredSlug(track.id, `${context}.id`);
-
-      return {
-        id,
-        title: requiredString(track.title, `${context}.title`),
-        description: requiredString(
-          track.description,
-          `${context}.description`,
-        ),
-        items: requiredArray(track.items, `${context}.items`).map(
-          (itemValue, itemIndex) =>
-            parseRoadmapItem(itemValue, `${context}.items[${itemIndex}]`),
-        ),
-      };
-    },
-  );
-
-  assertUnique(tracks.map((track) => track.id), 'roadmap track IDs');
-  assertUnique(
-    tracks.flatMap((track) => track.items.map((item) => item.id)),
-    'roadmap item IDs',
-  );
-
-  return {
-    updated: requiredDate(roadmap.updated, 'updated'),
-    currentFocus: {
-      title: requiredString(focus.title, 'currentFocus.title'),
-      description: requiredString(
-        focus.description,
-        'currentFocus.description',
-      ),
-      started: optionalDate(focus.started, 'currentFocus.started'),
-      target: optionalDate(focus.target, 'currentFocus.target'),
-    },
-    tracks,
-    evidence: optionalArray(roadmap.evidence, 'evidence').map(
-      (itemValue, index) => {
-        const context = `evidence[${index}]`;
-        const item = requiredRecord(itemValue, context);
-        return {
-          title: requiredString(item.title, `${context}.title`),
-          description: requiredString(
-            item.description,
-            `${context}.description`,
-          ),
-          url: requiredUrl(item.url, `${context}.url`),
-        };
-      },
-    ),
-  };
-}
-
-function parseRoadmapItem(value: unknown, context: string): RoadmapItem {
-  const item = requiredRecord(value, context);
-  const status = requiredString(item.status, `${context}.status`);
-
-  if (!learningStatuses.includes(status as LearningStatus)) {
-    throw new Error(
-      `${context}.status must be one of: ${learningStatuses.join(', ')}.`,
-    );
-  }
-
-  return {
-    id: requiredSlug(item.id, `${context}.id`),
-    title: requiredString(item.title, `${context}.title`),
-    outcome: requiredString(item.outcome, `${context}.outcome`),
-    status: status as LearningStatus,
-    target: optionalDate(item.target, `${context}.target`),
-    resources: optionalArray(item.resources, `${context}.resources`).map(
-      (resource, index) =>
-        parseResource(resource, `${context}.resources[${index}]`),
-    ),
-  };
 }
 
 function parseLearningLogMetadata(
@@ -430,11 +285,6 @@ function requiredDate(value: unknown, context: string): string {
   return date;
 }
 
-function optionalDate(value: unknown, context: string): string | undefined {
-  if (value === undefined) return undefined;
-  return requiredDate(value, context);
-}
-
 function normalizeDate(value: unknown): string | null {
   const raw =
     value instanceof Date
@@ -521,12 +371,6 @@ function parseTags(value: unknown, slug: string): string[] {
     );
   }
   return value.map((tag) => tag.trim()).filter(Boolean);
-}
-
-function assertUnique(values: string[], context: string): void {
-  if (new Set(values).size !== values.length) {
-    throw new Error(`${context} must be unique.`);
-  }
 }
 
 function isDevelopment(): boolean {

@@ -197,7 +197,7 @@ const experience = [
     period: 'Mar 2024 – Present',
     location: 'Helsinki, Finland',
     bullets: [
-      'Architect and operate CAF/WAF-aligned Platform and Application Landing Zones in Terraform and Bicep supporting AWS-to-Azure and on-premises-to-Azure migrations in regulated banking.',
+      'Build and operate CAF/WAF-aligned Platform and Application Landing Zones in Terraform and Bicep supporting AWS-to-Azure and on-premises-to-Azure migrations in regulated banking.',
       'Lead management group restructuring and zero-downtime subscription migrations across management groups (policy/RBAC inheritance impact analysis, compliance validation, and IaC state adoption).',
       'Automate subscription vending, Entra ID / Azure RBAC access controls, and VNet / IPAM CIDR allocation for onboarding workloads.',
       'Design and maintain self-hosted Azure Pipelines agent pools, service connections, GitHub Actions runners, and JFrog Artifactory release packaging.',

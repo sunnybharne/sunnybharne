@@ -73,11 +73,6 @@ export async function getPostBySlug(
   }
 }
 
-export async function getAllPostSlugs(): Promise<string[]> {
-  const filenames = await getPostFilenames();
-  return filenames.map((filename) => filename.replace(/\.md$/, ''));
-}
-
 export function formatPostDate(date: string): string {
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',

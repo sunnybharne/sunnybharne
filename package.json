@@ -8,7 +8,6 @@
     "prebuild": "npm run sync:videos",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "test:browser": "playwright test"
   },
@@ -18,8 +17,7 @@
     "markdown-it": "^15.0.0",
     "next": "^15.5.18",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6",
-    "yaml": "^2.9.0"
+    "react-dom": "^19.2.6"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

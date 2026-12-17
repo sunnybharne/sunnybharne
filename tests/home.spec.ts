@@ -9,6 +9,7 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
+  await expect(page.getByRole('heading', { level: 1, name: 'I’m Sunny. I build Azure landing zones.', exact: true })).toBeVisible();
   await expect(page.locator('canvas, .home-intro svg')).toHaveCount(0);
   await expect(page.locator('.article-list-item')).toHaveCount(6);
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
