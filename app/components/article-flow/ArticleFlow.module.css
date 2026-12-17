@@ -73,7 +73,6 @@
 
 .cardTop,
 .cardBottom,
-.connectionRow,
 .inspectControl {
   display: flex;
   align-items: center;
@@ -292,8 +291,7 @@
 }
 
 .cardTitle img,
-.detailTitle img,
-.subnet img {
+.detailTitle img {
   flex-shrink: 0;
   object-fit: contain;
 }
@@ -330,12 +328,6 @@
   border-color: color-mix(in srgb, var(--network-warning) 55%, var(--border));
   border-style: dashed;
   box-shadow: none;
-}
-
-.referenceText {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
 }
 
 .handle {
@@ -454,124 +446,6 @@
   overflow-wrap: anywhere;
 }
 
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.subnetSection h4,
-.connectionSection h4,
-.direction h4 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.subnetSection h4 span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.subnet {
-  overflow: hidden;
-  border: 1px solid var(--border-soft);
-  border-radius: 7px;
-}
-
-.subnet + .subnet {
-  margin-top: 7px;
-}
-
-.subnet summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.subnet summary::-webkit-details-marker {
-  display: none;
-}
-
-.subnet summary > span:not(.expand) {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-}
-
-.subnet summary strong {
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 450;
-  overflow-wrap: anywhere;
-}
-
-.subnet summary code {
-  color: var(--muted);
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-
-.expand {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-.subnet[open] .expand {
-  transform: rotate(45deg);
-}
-
-.subnet .properties {
-  padding: 13px;
-  border-top: 1px solid var(--border-soft);
-  background: var(--quiet-surface);
-}
-
-.connectionRow {
-  width: 100%;
-  padding: 11px 0;
-  border: 0;
-  border-bottom: 1px solid var(--border-soft);
-  color: var(--text);
-  background: transparent;
-  font-size: 11px;
-  text-align: left;
-}
-
-.connectionRow > span:first-child {
-  overflow-wrap: anywhere;
-}
-
-.connectionRow > span:last-child {
-  flex-shrink: 0;
-  color: var(--network-warning);
-  font-size: 10px;
-}
-
-.connectionRow > [data-status="connected"]:last-child {
-  color: var(--network-connected);
-}
-
-.resourceId summary {
-  color: var(--muted);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.resourceId code {
-  display: block;
-  margin-top: 8px;
-  color: var(--text-soft);
-  font-size: 10px;
-  overflow-wrap: anywhere;
-}
-
 .linkIcon {
   display: grid;
   width: 32px;
@@ -602,34 +476,17 @@
   font-size: 11px;
 }
 
-.referenceNotice,
-.empty {
+.referenceNotice {
   margin: 0;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.6;
 }
 
-.direction {
-  padding: 14px;
-  border: 1px solid var(--border-soft);
-  border-radius: 8px;
-}
-
-.direction > p {
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 10px;
-  overflow-wrap: anywhere;
-}
-
 .card:focus-visible,
 .edgeLabel:focus-visible,
 .fitButton:focus-visible,
-.inspectControl select:focus-visible,
-.subnet summary:focus-visible,
-.connectionRow:focus-visible,
-.resourceId summary:focus-visible {
+.inspectControl select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -676,7 +533,6 @@
   .mapNote { grid-column: 1; grid-row: 3; }
   .inspector { grid-column: 2; grid-row: 1 / 4; max-height: 760px; overflow: auto; }
   .inspectControl { align-items: flex-start; flex-direction: column; gap: 8px; }
-  .connectionRow { align-items: flex-start; flex-direction: column; gap: 5px; }
   .properties { gap: 16px 12px; }
 }
 
@@ -697,11 +553,5 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
-  }
-
-  .connectionRow {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
   }
 }

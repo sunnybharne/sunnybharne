@@ -316,14 +316,14 @@ h1, .article-title {
   margin-top: 2.5rem;
 }
 
-.text-link, .article-backlink, .back-link {
+.text-link, .article-backlink {
   color: var(--accent);
   font-size: .875rem;
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
-.text-link:hover, .article-backlink:hover, .back-link:hover {
+.text-link:hover, .article-backlink:hover {
   text-decoration-color: currentColor;
 }
 
@@ -472,7 +472,6 @@ h1, .article-title {
 /* Shared subpage styles */
 .page-heading { margin-bottom: 2.25rem; max-width: 48rem; }
 .page-heading h1 { font-size: clamp(2.1rem, 4.6vw, 2.85rem); line-height: 1.14; }
-.page-heading .back-link { display: inline-block; margin-bottom: 1.15rem; }
 .page-intro { color: var(--muted); font-size: 1.03rem; margin-top: .9rem; line-height: 1.7; }
 .page-intro .text-link { white-space: nowrap; }
 .page-section { margin-top: 2.75rem; }
@@ -679,20 +678,6 @@ h1, .article-title {
 }
 .project-card p { margin-top: .5rem; font-size: .86rem; line-height: 1.58; color: var(--muted); }
 
-/* Roadmap */
-.roadmap-track { border-bottom: 1px solid var(--line); }
-.roadmap-track:first-of-type { border-top: 1px solid var(--line); }
-.roadmap-track > summary { padding-block: 1.2rem; cursor: pointer; font-weight: 500; }
-.roadmap-track > summary h3 { display: inline; }
-.roadmap-track > p { color: var(--muted); margin-bottom: 1.4rem; font-size: .95rem; }
-.roadmap-track ul, .roadmap-track ol { list-style: none; padding: 0; }
-.roadmap-item { border-top: 1px solid var(--line); padding: 1.2rem 0; }
-.roadmap-item h3, .roadmap-item h4 { font-size: 1rem; font-weight: 550; }
-.roadmap-item p { font-size: .95rem; color: var(--muted); margin-top: .4rem; }
-.roadmap-item ul { margin-top: .6rem; }
-.roadmap-item a { color: var(--accent); text-decoration: underline; font-size: .875rem; }
-.roadmap-status { color: var(--accent); font-size: .75rem; }
-
 /* Article pages */
 .article-backlink, .article-header, .article-contents, .article-footer {
   display: block;
@@ -710,12 +695,6 @@ h1, .article-title {
 .article-contents li + li { margin-top: .35rem; }
 .article-contents a { text-decoration: none; }
 .article-contents a:hover { text-decoration: underline; }
-.asc-diagram { margin: 0 0 2rem; max-width: 56rem; }
-.asc-diagram-scroll { overflow-x: auto; }
-.asc-diagram-image { display: block; width: 100%; min-width: 46rem; height: auto; }
-.asc-scroll-hint { display: none; font-size: .8rem; color: var(--muted); margin: .5rem 0; }
-@media (max-width: 767px) { .asc-scroll-hint { display: block; } }
-.asc-diagram figcaption { max-width: var(--reading); font-size: .85rem; color: var(--muted); margin-top: .75rem; }
 .article-body { max-width: var(--reading); min-width: 0; }
 .post-content { font-size: 1.08rem; line-height: 1.8; overflow-wrap: break-word; }
 .post-content > * + * { margin-top: 1.35rem; }

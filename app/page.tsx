@@ -23,9 +23,9 @@ export default async function HomePage() {
         <div className="hero-grid">
           <div className="hero-copy">
             <span className="eyebrow">Helsinki, Finland · Azure Platform Engineering</span>
-            <h1>I’m Sunny. I architect Azure landing zones.</h1>
+            <h1>I’m Sunny. I build Azure landing zones.</h1>
             <p className="home-intro-lead">
-              Senior Azure Platform Engineer with 11+ years in banking and financial services — building CAF landing zones,
+              Senior Azure Developer with 11+ years in banking and financial services — building CAF landing zones,
               automated vending, AI platforms, and tested policy-as-code.
             </p>
             <nav className="hero-actions" aria-label="Introduction profiles and contact">

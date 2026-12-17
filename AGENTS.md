@@ -2,6 +2,7 @@
 
 - Use simple code and plain words. Cut filler, repetition, and stock AI phrases.
 - Keep only what is needed today. Reuse existing files and remove duplicates.
-- Use one `main.tf` per component, no modules. Keep deployment tools separate.
-- Put scoped IaC inputs under `parameters/papliba/`, following the management group and subscription.
-- Work on `main`. Test and push without asking. Never create feature branches.
+- This repository builds the Next.js 15 static-export site (`www.sunnybharne.com`, `output: 'export'` → `out/`, published via `.github/workflows/deploy-github-pages.yml`) and hosts Sunny’s GitHub profile in `README.md`.
+- Keep `/learning/` content in `content/learning/plan.md`, articles in `content/learning/log/` and `content/posts/` (ordered by `data/article-order.json`), and YouTube feed refreshes in `scripts/fetch-videos.mjs` (`data/videos.json` + `README.md`).
+- Verify changes with `npm run lint`, `npm run build` (or `./node_modules/.bin/next build` when skipping network video sync), and `npm run test:browser` before pushing.
+- Work on `main`. Test and push completed, verified updates to `origin/main` without asking; never create feature branches unless requested, and honor explicit local-only, draft, or PR-only requests.

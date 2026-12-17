@@ -2,7 +2,7 @@ name: Update YouTube videos
 
 on:
   schedule:
-    # Daily at 06:00 UTC. README + data/videos.json refresh from @SunnySideCode.
+    # Daily at 06:00 UTC. README + data/videos.json refresh from @sunnybharne.
     - cron: '0 6 * * *'
   workflow_dispatch: {}
 
