@@ -311,7 +311,7 @@ function DiagramMap({ diagram }: { diagram: ArticleDiagram }) {
           aria-label={diagram.ariaLabel}
         >
           <FitToDiagram />
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="var(--border)" />
+          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="var(--canvas-dot, var(--border))" />
           <Controls position="bottom-left" showInteractive={false} />
         </ReactFlow>
         <span className={styles.canvasHint}>Drag to pan · Scroll to zoom</span>

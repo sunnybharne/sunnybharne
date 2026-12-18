@@ -143,6 +143,56 @@ test('resume page stays readable, interactive, and overflow-free', async ({ page
   expect(errors).toEqual([]);
 });
 
+test('dark mode follows OS preference, toggles cleanly, persists across reload, and stays overflow-free', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  // 1. OS dark mode preference applies immediately with zero flash/animation
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 17, 23)');
+  await expect(page.locator('.ai-usage-card')).toHaveCSS('background-color', 'rgb(22, 27, 34)');
+  await expect(page.locator('.ai-year-pill-active')).toHaveCSS('background-color', 'rgb(31, 111, 235)');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+
+  // 2. Clicking header toggle overrides OS dark -> light and persists across reload
+  await page.getByRole('button', { name: 'Switch to light mode', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  expect(await page.evaluate(() => window.localStorage.getItem('theme'))).toBe('light');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+
+  // 3. Clicking toggle again switches back to explicit dark and persists across reload
+  await page.getByRole('button', { name: 'Switch to dark mode', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 17, 23)');
+  expect(await page.evaluate(() => window.localStorage.getItem('theme'))).toBe('dark');
+
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 17, 23)');
+
+  // 4. Mobile & subpages in dark mode stay overflow-free and still
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ['/', '/projects/', '/resume/', '/articles/logic-apps-pricing/']) {
+    await page.goto(route);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 17, 23)');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('projects page renders flagship platform and stays overflow-free', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

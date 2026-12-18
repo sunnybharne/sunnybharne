@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import Link from 'next/link';
+import ThemeToggle from '@/app/components/ThemeToggle';
 import './globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+
+const themeBootScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.sunnybharne.com'),
@@ -19,7 +22,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" dir="ltr" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <header className="site-header">
@@ -32,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/about/">About</Link>
               <Link href="/resume/" className="nav-pill">Resume</Link>
             </nav>
+            <ThemeToggle />
           </div>
         </header>
         <main id="main-content">{children}</main>
