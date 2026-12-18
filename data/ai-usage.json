@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T14:20:33.180Z",
+  "updatedAt": "2026-12-18T18:57:42.582Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity",
   "window": {
     "start": "2025-12-21",
@@ -9,15 +9,15 @@
   },
   "machines": 1,
   "totals": {
-    "totalTokens": 9771801279,
-    "inputUncached": 236315837,
-    "inputCached": 9484727712,
-    "cacheWrite": 17516121,
-    "outputTokens": 33241609,
-    "thinkingTokens": 13223247,
-    "cacheHitRatePct": 97.39,
-    "apiCalls": 69695,
-    "sessions": 1141,
+    "totalTokens": 9886057360,
+    "inputUncached": 244165078,
+    "inputCached": 9590046438,
+    "cacheWrite": 17794980,
+    "outputTokens": 34050864,
+    "thinkingTokens": 13572273,
+    "cacheHitRatePct": 97.34,
+    "apiCalls": 70363,
+    "sessions": 1155,
     "activeDays": 100,
     "longestStreakDays": 24,
     "currentStreakDays": 6,
@@ -55,15 +55,15 @@
     "claude": {
       "label": "Claude",
       "modelFamily": "Claude",
-      "totalTokens": 794004357,
-      "inputUncached": 13783,
-      "inputCached": 771478771,
-      "cacheWrite": 17516121,
-      "outputTokens": 4995682,
-      "thinkingTokens": 2833069,
-      "cacheHitRatePct": 97.78,
-      "apiCalls": 3299,
-      "sessions": 17,
+      "totalTokens": 803235751,
+      "inputUncached": 13857,
+      "inputCached": 780332265,
+      "cacheWrite": 17794980,
+      "outputTokens": 5094649,
+      "thinkingTokens": 2873624,
+      "cacheHitRatePct": 97.77,
+      "apiCalls": 3333,
+      "sessions": 18,
       "activeDays": 6,
       "longestStreakDays": 3,
       "currentStreakDays": 1,
@@ -76,22 +76,22 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 349129791,
-      "inputUncached": 25868932,
-      "inputCached": 319834580,
+      "totalTokens": 454154478,
+      "inputUncached": 33718099,
+      "inputCached": 416299812,
       "cacheWrite": 0,
-      "outputTokens": 3426279,
-      "thinkingTokens": 1546956,
-      "cacheHitRatePct": 92.52,
-      "apiCalls": 2973,
-      "sessions": 160,
+      "outputTokens": 4136567,
+      "thinkingTokens": 1855427,
+      "cacheHitRatePct": 92.51,
+      "apiCalls": 3607,
+      "sessions": 173,
       "activeDays": 7,
       "longestStreakDays": 6,
       "currentStreakDays": 6,
       "peakDay": {
         "date": "2026-12-18",
-        "total": 222728703,
-        "calls": 1921
+        "total": 327753390,
+        "calls": 2555
       }
     }
   },
@@ -989,12 +989,12 @@
     },
     {
       "date": "2026-12-18",
-      "total": 231213733,
+      "total": 345469814,
       "codex": 0,
-      "claude": 8485030,
-      "antigravity": 222728703,
-      "calls": 1988,
-      "output": 2230782
+      "claude": 17716424,
+      "antigravity": 327753390,
+      "calls": 2656,
+      "output": 3040037
     }
   ]
 }
