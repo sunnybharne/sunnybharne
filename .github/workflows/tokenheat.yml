@@ -1,0 +1,39 @@
+name: Update tokenheat graph
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/tokenheat/machines/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render tokenheat ledger and SVGs
+        uses: sunnybharne/tokenheat@main
+        with:
+          data-dir: data/tokenheat/machines
+          output-dir: assets
+          ledger-path: data/ai-usage.json
+          readme-path: README.md
+          weeks: '26'
+          link-url: https://www.sunnybharne.com/#ai-activity
+
+      - name: Commit updated graph
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai-usage.json assets/ai-usage-light.svg assets/ai-usage-dark.svg README.md
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "chore(tokenheat): update AI token heatmap"
+          git push

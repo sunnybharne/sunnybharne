@@ -1,4 +1,23 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+const usageData = JSON.parse(readFileSync('data/ai-usage.json', 'utf8'));
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function formatTokens(n: number): string {
+  if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+  if (n >= 1e8) return `${Math.round(n / 1e6)}M`;
+  if (n >= 1e7) return `${(n / 1e6).toFixed(1)}M`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
+  if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
+  return String(Math.round(n));
+}
+
+function formatDateFull(iso: string): string {
+  const dt = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return `${DAYS[dt.getUTCDay()]}, ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}, ${dt.getUTCFullYear()}`;
+}
 
 test('homepage is still and needs no WebGL', async ({ page }) => {
   const errors: string[] = [];
@@ -19,6 +38,58 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   await page.getByRole('link', { name: 'Sunny Bharne', exact: true }).click();
   await expect(page.locator('.article-list-item')).toHaveCount(6);
   await expect(page.locator('canvas')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('homepage AI coding activity heatmap filters providers and inspects days', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const section = page.locator('#ai-activity');
+  await expect(section.getByRole('heading', { name: 'AI coding activity', exact: true })).toBeVisible();
+  await expect(section.locator('.ai-usage-total')).toHaveText(`${formatTokens(usageData.totals.totalTokens)} tokens`);
+  await expect(section.locator('.ai-usage-sub')).toContainText(`${usageData.totals.activeDays} active days`);
+  await expect(section.locator('.ai-usage-footnote')).not.toContainText('NaN');
+  await expect(section.locator('.ai-usage-footnote')).not.toContainText('undefined');
+  await expect(section.getByRole('link', { name: 'tokenheat', exact: true })).toHaveAttribute(
+    'href',
+    'https://github.com/sunnybharne/tokenheat'
+  );
+
+  const overallPeakDate = formatDateFull(usageData.totals.peakDay.date);
+  await expect(section.locator('.ai-readout')).toContainText(
+    `${overallPeakDate} — ${formatTokens(usageData.totals.peakDay.total)} tokens`
+  );
+
+  const latestDay = usageData.daily[usageData.daily.length - 1];
+  const latestDayLabel = formatDateFull(latestDay.date);
+  await section.getByRole('button', { name: new RegExp(latestDayLabel) }).click();
+  await expect(section.locator('.ai-readout')).toContainText(
+    `${latestDayLabel} — ${formatTokens(latestDay.total)} tokens`
+  );
+
+  await section.getByRole('button', { name: /^Claude/ }).click();
+  await expect(section.locator('.ai-usage-total')).toHaveText(
+    `${formatTokens(usageData.providers.claude.totalTokens)} tokens`
+  );
+  await expect(section.locator('.ai-usage-sub')).toContainText(
+    `${usageData.providers.claude.activeDays} active days`
+  );
+
+  await section.getByRole('button', { name: /^Antigravity/ }).click();
+  await expect(section.locator('.ai-usage-total')).toHaveText(
+    `${formatTokens(usageData.providers.antigravity.totalTokens)} tokens`
+  );
+  await expect(section.locator('.ai-usage-sub')).toContainText(
+    `${usageData.providers.antigravity.activeDays} active days`
+  );
+  const agyPeakDate = formatDateFull(usageData.providers.antigravity.peakDay.date);
+  await expect(section.locator('.ai-readout')).toContainText(
+    `${agyPeakDate} — ${formatTokens(usageData.providers.antigravity.peakDay.total)} Antigravity tokens`
+  );
+
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   expect(errors).toEqual([]);
 });
 
