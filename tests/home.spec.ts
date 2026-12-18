@@ -41,20 +41,37 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('homepage AI coding activity heatmap filters providers and inspects days', async ({ page }) => {
+test('homepage AI coding activity heatmap filters providers, toggles timeframe, and inspects days', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   const section = page.locator('#ai-activity');
+  const activeYear = usageData.daily[usageData.daily.length - 1].date.slice(0, 4);
+
   await expect(section.getByRole('heading', { name: 'AI coding activity', exact: true })).toBeVisible();
-  await expect(section.locator('.ai-usage-total')).toHaveText(`${formatTokens(usageData.totals.totalTokens)} tokens`);
+  await expect(section.locator('.ai-usage-total')).toHaveText(
+    `${formatTokens(usageData.totals.totalTokens)} tokens in ${activeYear}`
+  );
   await expect(section.locator('.ai-usage-sub')).toContainText(`${usageData.totals.activeDays} active days`);
+  await expect(section.locator('.ai-stat-strip')).toContainText(`${usageData.totals.cacheHitRatePct.toFixed(1)}% cached`);
+  await expect(section.locator('.ai-stat-strip')).toContainText(`${usageData.totals.longestStreakDays}d streak`);
   await expect(section.locator('.ai-usage-footnote')).not.toContainText('NaN');
   await expect(section.locator('.ai-usage-footnote')).not.toContainText('undefined');
   await expect(section.getByRole('link', { name: 'tokenheat', exact: true })).toHaveAttribute(
     'href',
     'https://github.com/sunnybharne/tokenheat'
+  );
+
+  const yearRail = section.getByRole('navigation', { name: 'Activity timeframe' });
+  await expect(yearRail.getByRole('button', { name: activeYear, exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await yearRail.getByRole('button', { name: 'Last 12m', exact: true }).click();
+  await expect(section.locator('.ai-usage-total')).toHaveText(
+    `${formatTokens(usageData.totals.totalTokens)} tokens in the last year`
+  );
+  await yearRail.getByRole('button', { name: activeYear, exact: true }).click();
+  await expect(section.locator('.ai-usage-total')).toHaveText(
+    `${formatTokens(usageData.totals.totalTokens)} tokens in ${activeYear}`
   );
 
   const overallPeakDate = formatDateFull(usageData.totals.peakDay.date);
@@ -69,17 +86,18 @@ test('homepage AI coding activity heatmap filters providers and inspects days', 
     `${latestDayLabel} — ${formatTokens(latestDay.total)} tokens`
   );
 
-  await section.getByRole('button', { name: /^Claude/ }).click();
+  const filterGroup = section.getByRole('group', { name: 'Filter by AI provider' });
+  await filterGroup.getByRole('button', { name: 'Claude', exact: true }).click();
   await expect(section.locator('.ai-usage-total')).toHaveText(
-    `${formatTokens(usageData.providers.claude.totalTokens)} tokens`
+    `${formatTokens(usageData.providers.claude.totalTokens)} tokens in ${activeYear}`
   );
   await expect(section.locator('.ai-usage-sub')).toContainText(
     `${usageData.providers.claude.activeDays} active days`
   );
 
-  await section.getByRole('button', { name: /^Antigravity/ }).click();
+  await filterGroup.getByRole('button', { name: 'Antigravity', exact: true }).click();
   await expect(section.locator('.ai-usage-total')).toHaveText(
-    `${formatTokens(usageData.providers.antigravity.totalTokens)} tokens`
+    `${formatTokens(usageData.providers.antigravity.totalTokens)} tokens in ${activeYear}`
   );
   await expect(section.locator('.ai-usage-sub')).toContainText(
     `${usageData.providers.antigravity.activeDays} active days`
