@@ -8,6 +8,35 @@
   --quiet-surface: rgba(31, 31, 31, 0.035);
   --text: #1f1f1f;
   --text-soft: #737373;
+  --network-connected: #209f8d;
+  --network-warning: #bf8b38;
+  --canvas-bg: color-mix(in srgb, #4d87d0 3%, var(--panel-deep));
+  --canvas-dot: var(--border);
+  --control-hover-bg: var(--panel-deep);
+  --controls-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+  --attribution-bg: var(--panel);
+  --fit-hover-bg: var(--quiet-surface);
+  --fit-hover-border: var(--border);
+  --card-border: color-mix(in srgb, #74a9d8 30%, var(--border));
+  --card-shadow: 0 5px 18px rgb(0 0 0 / 6%);
+  --card-active-border: #519dbd;
+  --card-active-shadow: 0 0 0 2px rgb(80 163 190 / 12%), 0 7px 22px rgb(0 0 0 / 7%);
+  --subscription-border: color-mix(in srgb, #5f9fca 30%, var(--border));
+  --subscription-bg: color-mix(in srgb, #5f9fca 6%, var(--panel));
+  --role-info-color: #4996c1;
+  --role-info-bg: rgb(63 153 209 / 10%);
+  --role-hub-color: #a086d1;
+  --role-hub-bg: rgb(163 128 217 / 11%);
+  --role-warning-bg: rgb(191 139 56 / 10%);
+  --role-public-bg: rgb(32 159 141 / 11%);
+  --role-private-color: #c46a6a;
+  --role-private-bg: rgb(180 85 85 / 10%);
+  --handle-bg: #75a4aa;
+  --edge-label-shadow: none;
+  --edge-label-pressed-shadow: 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent);
+  --select-bg: var(--panel);
+  --link-icon-bg: rgb(32 159 141 / 10%);
+  --flag-color: var(--muted);
   color: var(--text);
   color-scheme: light;
   width: 100%;
@@ -15,6 +44,92 @@
   margin: 0 0 2.2rem;
   container-type: inline-size;
   container-name: article-flow;
+}
+
+:global(html[data-theme="dark"]) .wrap {
+  --accent: #58a6ff;
+  --border: #30363d;
+  --border-soft: #262c36;
+  --muted: #9198a1;
+  --panel: #161b22;
+  --panel-deep: #0d1117;
+  --quiet-surface: rgba(230, 237, 243, 0.06);
+  --text: #e6edf3;
+  --text-soft: #9198a1;
+  --network-connected: #3bc9b2;
+  --network-warning: #e3a84f;
+  --canvas-bg: color-mix(in srgb, #58a6ff 4%, var(--panel-deep));
+  --canvas-dot: #3a4452;
+  --control-hover-bg: #21262d;
+  --controls-shadow: 0 4px 16px rgb(0 0 0 / 45%);
+  --attribution-bg: rgb(22 27 34 / 88%);
+  --fit-hover-bg: #21262d;
+  --fit-hover-border: #484f58;
+  --card-border: color-mix(in srgb, #58a6ff 26%, var(--border));
+  --card-shadow: 0 6px 20px rgb(0 0 0 / 42%);
+  --card-active-border: #58a6ff;
+  --card-active-shadow: 0 0 0 2px rgb(88 166 255 / 24%), 0 8px 26px rgb(0 0 0 / 55%);
+  --subscription-border: color-mix(in srgb, #58a6ff 22%, var(--border));
+  --subscription-bg: color-mix(in srgb, #58a6ff 8%, var(--panel));
+  --role-info-color: #79c0ff;
+  --role-info-bg: rgb(88 166 255 / 14%);
+  --role-hub-color: #c4a7ff;
+  --role-hub-bg: rgb(188 140 255 / 15%);
+  --role-warning-bg: rgb(227 168 79 / 14%);
+  --role-public-bg: rgb(59 201 178 / 14%);
+  --role-private-color: #ff7b72;
+  --role-private-bg: rgb(255 123 114 / 15%);
+  --handle-bg: #6fb7c0;
+  --edge-label-shadow: 0 2px 10px rgb(0 0 0 / 42%);
+  --edge-label-pressed-shadow: 0 0 0 2px color-mix(in srgb, currentColor 28%, transparent), 0 2px 10px rgb(0 0 0 / 45%);
+  --select-bg: var(--panel-deep);
+  --link-icon-bg: rgb(59 201 178 / 14%);
+  --flag-color: var(--text-soft);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .wrap {
+    --accent: #58a6ff;
+    --border: #30363d;
+    --border-soft: #262c36;
+    --muted: #9198a1;
+    --panel: #161b22;
+    --panel-deep: #0d1117;
+    --quiet-surface: rgba(230, 237, 243, 0.06);
+    --text: #e6edf3;
+    --text-soft: #9198a1;
+    --network-connected: #3bc9b2;
+    --network-warning: #e3a84f;
+    --canvas-bg: color-mix(in srgb, #58a6ff 4%, var(--panel-deep));
+    --canvas-dot: #3a4452;
+    --control-hover-bg: #21262d;
+    --controls-shadow: 0 4px 16px rgb(0 0 0 / 45%);
+    --attribution-bg: rgb(22 27 34 / 88%);
+    --fit-hover-bg: #21262d;
+    --fit-hover-border: #484f58;
+    --card-border: color-mix(in srgb, #58a6ff 26%, var(--border));
+    --card-shadow: 0 6px 20px rgb(0 0 0 / 42%);
+    --card-active-border: #58a6ff;
+    --card-active-shadow: 0 0 0 2px rgb(88 166 255 / 24%), 0 8px 26px rgb(0 0 0 / 55%);
+    --subscription-border: color-mix(in srgb, #58a6ff 22%, var(--border));
+    --subscription-bg: color-mix(in srgb, #58a6ff 8%, var(--panel));
+    --role-info-color: #79c0ff;
+    --role-info-bg: rgb(88 166 255 / 14%);
+    --role-hub-color: #c4a7ff;
+    --role-hub-bg: rgb(188 140 255 / 15%);
+    --role-warning-bg: rgb(227 168 79 / 14%);
+    --role-public-bg: rgb(59 201 178 / 14%);
+    --role-private-color: #ff7b72;
+    --role-private-bg: rgb(255 123 114 / 15%);
+    --handle-bg: #6fb7c0;
+    --edge-label-shadow: 0 2px 10px rgb(0 0 0 / 42%);
+    --edge-label-pressed-shadow: 0 0 0 2px color-mix(in srgb, currentColor 28%, transparent), 0 2px 10px rgb(0 0 0 / 45%);
+    --select-bg: var(--panel-deep);
+    --link-icon-bg: rgb(59 201 178 / 14%);
+    --flag-color: var(--text-soft);
+    color-scheme: dark;
+  }
 }
 
 .fallbackImage {
@@ -60,8 +175,6 @@
 }
 
 .diagram {
-  --network-connected: #209f8d;
-  --network-warning: #bf8b38;
   display: grid;
   min-width: 0;
   gap: 13px;
@@ -97,7 +210,8 @@
 }
 
 .fitButton:hover:not(:disabled) {
-  background: var(--quiet-surface);
+  border-color: var(--fit-hover-border);
+  background: var(--fit-hover-bg);
 }
 
 .fitButton:disabled {
@@ -153,13 +267,15 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: color-mix(in srgb, #4d87d0 3%, var(--panel-deep));
+  background: var(--canvas-bg);
   --xy-background-color: transparent;
   --xy-controls-button-background-color: var(--panel);
-  --xy-controls-button-background-color-hover: var(--panel-deep);
+  --xy-controls-button-background-color-hover: var(--control-hover-bg);
   --xy-controls-button-color: var(--text);
+  --xy-controls-button-color-hover: var(--text);
   --xy-controls-button-border-color: var(--border);
-  --xy-attribution-background-color: var(--panel);
+  --xy-controls-box-shadow: var(--controls-shadow);
+  --xy-attribution-background-color: var(--attribution-bg);
 }
 
 .canvasHint {
@@ -180,7 +296,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 7px;
-  box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+  box-shadow: var(--controls-shadow);
 }
 
 .canvas :global(.react-flow__node) {
@@ -192,11 +308,11 @@
   width: 264px;
   gap: 13px;
   padding: 15px;
-  border: 1px solid color-mix(in srgb, #74a9d8 30%, var(--border));
+  border: 1px solid var(--card-border);
   border-radius: 11px;
   color: var(--text);
   background: var(--panel);
-  box-shadow: 0 5px 18px rgb(0 0 0 / 6%);
+  box-shadow: var(--card-shadow);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -204,8 +320,8 @@
 
 .card:hover,
 .card[aria-pressed="true"] {
-  border-color: #519dbd;
-  box-shadow: 0 0 0 2px rgb(80 163 190 / 12%), 0 7px 22px rgb(0 0 0 / 7%);
+  border-color: var(--card-active-border);
+  box-shadow: var(--card-active-shadow);
 }
 
 .cardTop {
@@ -219,11 +335,11 @@
   gap: 5px;
   min-width: 0;
   padding: 3px 5px;
-  border: 1px solid color-mix(in srgb, #5f9fca 30%, var(--border));
+  border: 1px solid var(--subscription-border);
   border-radius: 4px;
   overflow: hidden;
   color: var(--text-soft);
-  background: color-mix(in srgb, #5f9fca 6%, var(--panel));
+  background: var(--subscription-bg);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -243,35 +359,35 @@
   flex-shrink: 0;
   padding: 2px 7px;
   border-radius: 4px;
-  color: #4996c1;
-  background: rgb(63 153 209 / 10%);
+  color: var(--role-info-color);
+  background: var(--role-info-bg);
   font-size: 9px;
   font-weight: 500;
 }
 
 .role[data-role="hub"] {
-  color: #a086d1;
-  background: rgb(163 128 217 / 11%);
+  color: var(--role-hub-color);
+  background: var(--role-hub-bg);
 }
 
 .role[data-role="reference"] {
   color: var(--network-warning);
-  background: rgb(191 139 56 / 10%);
+  background: var(--role-warning-bg);
 }
 
 .role[data-role="public"] {
   color: var(--network-connected);
-  background: rgb(32 159 141 / 11%);
+  background: var(--role-public-bg);
 }
 
 .role[data-role="restricted"] {
   color: var(--network-warning);
-  background: rgb(191 139 56 / 10%);
+  background: var(--role-warning-bg);
 }
 
 .role[data-role="private"] {
-  color: #c46a6a;
-  background: rgb(180 85 85 / 10%);
+  color: var(--role-private-color);
+  background: var(--role-private-bg);
 }
 
 .role[data-role="firewall"],
@@ -279,8 +395,8 @@
 .role[data-role="bypass"],
 .role[data-role="routing"],
 .role[data-role="instance"] {
-  color: #4996c1;
-  background: rgb(63 153 209 / 10%);
+  color: var(--role-info-color);
+  background: var(--role-info-bg);
 }
 
 .cardTitle,
@@ -334,7 +450,7 @@
   width: 5px;
   height: 5px;
   border: 1px solid var(--panel);
-  background: #75a4aa;
+  background: var(--handle-bg);
 }
 
 .edgeLabel {
@@ -347,6 +463,7 @@
   border-radius: 5px;
   color: var(--network-connected);
   background: var(--panel);
+  box-shadow: var(--edge-label-shadow);
   font-size: 10px;
   line-height: 1.2;
   white-space: nowrap;
@@ -372,7 +489,7 @@
 }
 
 .edgeLabel[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent);
+  box-shadow: var(--edge-label-pressed-shadow);
 }
 
 .mapNote {
@@ -405,8 +522,14 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text);
-  background: var(--panel);
+  background: var(--select-bg);
   font-size: 11px;
+}
+
+.inspectControl select option,
+.inspectControl select optgroup {
+  color: var(--text);
+  background: var(--panel);
 }
 
 .detailTitle > div {
@@ -454,7 +577,7 @@
   border-radius: 8px;
   place-items: center;
   color: var(--network-connected);
-  background: rgb(32 159 141 / 10%);
+  background: var(--link-icon-bg);
   font-size: 20px;
 }
 
@@ -500,7 +623,7 @@
 .flags > span {
   padding: 2px 6px;
   border-radius: 4px;
-  color: var(--muted);
+  color: var(--flag-color);
   background: var(--quiet-surface);
   font-size: 9px;
   font-weight: 500;
@@ -508,17 +631,17 @@
 
 .flags > [data-posture="public"] {
   color: var(--network-connected);
-  background: rgb(32 159 141 / 11%);
+  background: var(--role-public-bg);
 }
 
 .flags > [data-posture="restricted"] {
   color: var(--network-warning);
-  background: rgb(191 139 56 / 10%);
+  background: var(--role-warning-bg);
 }
 
 .flags > [data-posture="private"] {
-  color: #c46a6a;
-  background: rgb(180 85 85 / 10%);
+  color: var(--role-private-color);
+  background: var(--role-private-bg);
 }
 
 @container article-flow (min-width: 1400px) {
