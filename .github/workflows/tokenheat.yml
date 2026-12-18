@@ -23,7 +23,7 @@ jobs:
           output-dir: assets
           ledger-path: data/ai-usage.json
           readme-path: README.md
-          weeks: '26'
+          weeks: '52'
           link-url: https://www.sunnybharne.com/#ai-activity
 
       - name: Commit updated graph

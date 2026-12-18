@@ -1,10 +1,11 @@
 'use client';
 
-import { type CSSProperties, useMemo, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import usageData from '@/data/ai-usage.json';
 
 type ProviderKey = 'all' | 'codex' | 'claude' | 'antigravity';
 type ConcreteProvider = Exclude<ProviderKey, 'all'>;
+type RangeMode = 'rolling' | `${number}`;
 
 type DailyEntry = {
   date: string;
@@ -26,6 +27,7 @@ type CalendarDay = {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const PROVIDERS: ConcreteProvider[] = ['codex', 'claude', 'antigravity'];
+const MS_PER_DAY = 86_400_000;
 
 function formatTokens(n: number): string {
   if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
@@ -36,6 +38,15 @@ function formatTokens(n: number): string {
   return String(Math.round(n));
 }
 
+function isoToDayNum(iso: string): number {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / MS_PER_DAY);
+}
+
+function dayNumToIso(dayNum: number): string {
+  return new Date(dayNum * MS_PER_DAY).toISOString().slice(0, 10);
+}
+
 function formatDateFull(iso: string): string {
   const dt = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
   return `${DAYS[dt.getUTCDay()]}, ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}, ${dt.getUTCFullYear()}`;
@@ -44,19 +55,6 @@ function formatDateFull(iso: string): string {
 function formatMonthDay(iso: string): string {
   const dt = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
   return `${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`;
-}
-
-function formatDateRange(startIso: string, endIso: string): string {
-  const start = new Date(`${startIso.slice(0, 10)}T00:00:00Z`);
-  const end = new Date(`${endIso.slice(0, 10)}T00:00:00Z`);
-  const sy = start.getUTCFullYear();
-  const ey = end.getUTCFullYear();
-  const sm = MONTHS[start.getUTCMonth()];
-  const em = MONTHS[end.getUTCMonth()];
-  if (sy === ey) {
-    return sm === em ? `${em} ${ey}` : `${sm}–${em} ${ey}`;
-  }
-  return `${sm} ${sy}–${em} ${ey}`;
 }
 
 function getValueForFilter(entry: DailyEntry | null, filter: ProviderKey): number {
@@ -96,40 +94,111 @@ function getLevel(value: number, thresholds: [number, number, number]): 0 | 1 | 
   return 4;
 }
 
-function buildCalendar(startIso: string, endIso: string, dailyMap: Map<string, DailyEntry>) {
-  const startMs = Date.parse(`${startIso.slice(0, 10)}T00:00:00Z`);
-  const endMs = Date.parse(`${endIso.slice(0, 10)}T00:00:00Z`);
-  const dayMs = 86400000;
+function computeLongestStreak(dates: string[]): number {
+  if (dates.length === 0) return 0;
+  const nums = Array.from(new Set(dates)).sort().map(isoToDayNum);
+  let best = 1;
+  let run = 1;
+  for (let i = 1; i < nums.length; i += 1) {
+    if (nums[i] === nums[i - 1] + 1) {
+      run += 1;
+      if (run > best) best = run;
+    } else {
+      run = 1;
+    }
+  }
+  return best;
+}
+
+function buildYearCalendar(year: number, dailyMap: Map<string, DailyEntry>) {
+  const jan1Num = isoToDayNum(`${year}-01-01`);
+  const dec31Num = isoToDayNum(`${year}-12-31`);
+  const jan1Dow = new Date(jan1Num * MS_PER_DAY).getUTCDay();
+  const gridStartNum = jan1Num - jan1Dow;
+
   const cells: CalendarDay[] = [];
   const monthLabels: { col: number; label: string }[] = [];
   const seenMonths = new Set<string>();
 
-  let cursor = startMs;
+  let cursor = gridStartNum;
   let col = 0;
 
-  while (cursor <= endMs) {
+  while (cursor <= dec31Num) {
     for (let row = 0; row < 7; row += 1) {
-      const cellMs = cursor + row * dayMs;
-      if (cellMs > endMs) continue;
-      const dt = new Date(cellMs);
+      const dayNum = cursor + row;
+      if (dayNum < jan1Num || dayNum > dec31Num) continue;
+      const dt = new Date(dayNum * MS_PER_DAY);
       const iso = dt.toISOString().slice(0, 10);
       cells.push({ iso, row, col, entry: dailyMap.get(iso) ?? null });
 
-      const key = `${dt.getUTCFullYear()}-${dt.getUTCMonth()}`;
-      if (col === 0 && row === 0 && dt.getUTCDate() <= 14) {
-        seenMonths.add(key);
-        monthLabels.push({ col: 0, label: MONTHS[dt.getUTCMonth()] });
-      } else if (dt.getUTCDate() === 1 && !seenMonths.has(key)) {
-        seenMonths.add(key);
-        const labelCol = row >= 5 ? col + 1 : col;
-        monthLabels.push({ col: labelCol, label: MONTHS[dt.getUTCMonth()] });
+      const monthKey = `${dt.getUTCFullYear()}-${dt.getUTCMonth()}`;
+      if (dt.getUTCDate() === 1 && !seenMonths.has(monthKey)) {
+        seenMonths.add(monthKey);
+        const labelCol = col === 0 ? 0 : row >= 5 ? col + 1 : col;
+        const prev = monthLabels[monthLabels.length - 1];
+        if (!prev || labelCol - prev.col >= 3) {
+          monthLabels.push({ col: labelCol, label: MONTHS[dt.getUTCMonth()] });
+        }
       }
     }
-    cursor += 7 * dayMs;
+    cursor += 7;
     col += 1;
   }
 
-  return { cells, monthLabels, totalCols: col };
+  return {
+    cells,
+    monthLabels: monthLabels.filter((m) => m.col < col),
+    totalCols: col,
+    startIso: `${year}-01-01`,
+    endIso: `${year}-12-31`,
+  };
+}
+
+function buildRollingCalendar(endIso: string, weeks: number, dailyMap: Map<string, DailyEntry>) {
+  const endNum = isoToDayNum(endIso);
+  const endDow = new Date(endNum * MS_PER_DAY).getUTCDay();
+  const endSundayNum = endNum - endDow;
+  const startSundayNum = endSundayNum - (weeks - 1) * 7;
+
+  const cells: CalendarDay[] = [];
+  const monthLabels: { col: number; label: string }[] = [];
+  const seenMonths = new Set<string>();
+
+  let cursor = startSundayNum;
+  let col = 0;
+
+  while (cursor <= endNum) {
+    for (let row = 0; row < 7; row += 1) {
+      const dayNum = cursor + row;
+      if (dayNum > endNum) continue;
+      const dt = new Date(dayNum * MS_PER_DAY);
+      const iso = dt.toISOString().slice(0, 10);
+      cells.push({ iso, row, col, entry: dailyMap.get(iso) ?? null });
+
+      const monthKey = `${dt.getUTCFullYear()}-${dt.getUTCMonth()}`;
+      if (col === 0 && row === 0 && dt.getUTCDate() <= 14) {
+        seenMonths.add(monthKey);
+        monthLabels.push({ col: 0, label: MONTHS[dt.getUTCMonth()] });
+      } else if (dt.getUTCDate() === 1 && !seenMonths.has(monthKey)) {
+        seenMonths.add(monthKey);
+        const labelCol = row >= 5 ? col + 1 : col;
+        const prev = monthLabels[monthLabels.length - 1];
+        if (!prev || labelCol - prev.col >= 3) {
+          monthLabels.push({ col: labelCol, label: MONTHS[dt.getUTCMonth()] });
+        }
+      }
+    }
+    cursor += 7;
+    col += 1;
+  }
+
+  return {
+    cells,
+    monthLabels: monthLabels.filter((m) => m.col < col),
+    totalCols: col,
+    startIso: dayNumToIso(startSundayNum),
+    endIso,
+  };
 }
 
 function formatDayReadout(day: CalendarDay, filter: ProviderKey, isDefault: boolean): string {
@@ -147,7 +216,7 @@ function formatDayReadout(day: CalendarDay, filter: ProviderKey, isDefault: bool
     const breakdown = PROVIDERS
       .filter((key) => entry[key] > 0)
       .sort((a, b) => entry[b] - entry[a])
-      .map((key) => `${usageData.providers[key].label}: ${formatTokens(entry[key])}`)
+      .map((key) => `${usageData.providers[key].label} ${formatTokens(entry[key])}`)
       .join(' · ');
     return `${prefix}${dateLabel} — ${formatTokens(value)} tokens · ${entry.calls.toLocaleString('en-US')} calls (${breakdown})`;
   }
@@ -165,57 +234,134 @@ function formatDayReadout(day: CalendarDay, filter: ProviderKey, isDefault: bool
 }
 
 export default function AiUsageHeatmap() {
+  const dailyList = usageData.daily as DailyEntry[];
+
+  const availableYears = useMemo(() => {
+    const years = new Set<number>();
+    for (const row of dailyList) {
+      years.add(Number(row.date.slice(0, 4)));
+    }
+    if (years.size === 0) {
+      years.add(Number(usageData.window.end.slice(0, 4)));
+    }
+    return Array.from(years).sort((a, b) => b - a);
+  }, [dailyList]);
+
+  const latestYear = availableYears[0];
+  const [rangeMode, setRangeMode] = useState<RangeMode>(`${latestYear}`);
   const [filter, setFilter] = useState<ProviderKey>('all');
   const [selectedIso, setSelectedIso] = useState<string | null>(null);
   const [hoveredIso, setHoveredIso] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  const dailyList = usageData.daily as DailyEntry[];
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el && el.scrollWidth > el.clientWidth) {
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [rangeMode]);
+
   const dailyMap = useMemo(() => new Map(dailyList.map((d) => [d.date, d])), [dailyList]);
 
-  const calendar = useMemo(
-    () => buildCalendar(usageData.window.start, usageData.window.end, dailyMap),
-    [dailyMap]
-  );
+  const calendar = useMemo(() => {
+    if (rangeMode === 'rolling') {
+      return buildRollingCalendar(usageData.window.end, 53, dailyMap);
+    }
+    return buildYearCalendar(Number(rangeMode), dailyMap);
+  }, [dailyMap, rangeMode]);
 
   const cellsByIso = useMemo(
     () => new Map(calendar.cells.map((c) => [c.iso, c])),
     [calendar.cells]
   );
 
-  const thresholds = useMemo(
-    () => computeLogThresholds(dailyList.map((d) => getValueForFilter(d, filter))),
-    [dailyList, filter]
+  const scopedDaily = useMemo(
+    () => dailyList.filter((d) => d.date >= calendar.startIso && d.date <= calendar.endIso),
+    [calendar.endIso, calendar.startIso, dailyList]
   );
 
-  const dateRange = useMemo(() => {
-    const first = dailyList[0]?.date ?? usageData.window.start;
-    const last = dailyList[dailyList.length - 1]?.date ?? usageData.window.end;
-    return formatDateRange(first, last);
-  }, [dailyList]);
+  const coversAllData = scopedDaily.length === dailyList.length;
 
-  const summary = useMemo(() => {
-    if (filter === 'all') {
+  const thresholds = useMemo(
+    () => computeLogThresholds(scopedDaily.map((d) => getValueForFilter(d, filter))),
+    [filter, scopedDaily]
+  );
+
+  const rangeTotals = useMemo(() => {
+    if (coversAllData) {
       return {
-        totalTokens: usageData.totals.totalTokens,
-        activeDays: usageData.totals.activeDays,
-        cacheHitRatePct: usageData.totals.cacheHitRatePct,
-        longestStreakDays: usageData.totals.longestStreakDays,
-        outputTokens: usageData.totals.outputTokens,
-        peakDate: usageData.totals.peakDay.date as string | null,
-        subtitle: `across ${usageData.totals.activeDays} active days · ${dateRange}`,
+        all: usageData.totals.totalTokens,
+        codex: usageData.providers.codex.totalTokens,
+        claude: usageData.providers.claude.totalTokens,
+        antigravity: usageData.providers.antigravity.totalTokens,
       };
     }
-    const p = usageData.providers[filter];
+    const acc = { all: 0, codex: 0, claude: 0, antigravity: 0 };
+    for (const d of scopedDaily) {
+      acc.all += d.total;
+      acc.codex += d.codex;
+      acc.claude += d.claude;
+      acc.antigravity += d.antigravity;
+    }
+    return acc;
+  }, [coversAllData, scopedDaily]);
+
+  const summary = useMemo(() => {
+    if (coversAllData) {
+      if (filter === 'all') {
+        return {
+          totalTokens: usageData.totals.totalTokens,
+          activeDays: usageData.totals.activeDays,
+          cacheHitRatePct: usageData.totals.cacheHitRatePct,
+          longestStreakDays: usageData.totals.longestStreakDays,
+          outputTokens: usageData.totals.outputTokens,
+          peakDate: usageData.totals.peakDay.date as string | null,
+          peakTokens: usageData.totals.peakDay.total,
+        };
+      }
+      const p = usageData.providers[filter];
+      return {
+        totalTokens: p.totalTokens,
+        activeDays: p.activeDays,
+        cacheHitRatePct: p.cacheHitRatePct,
+        longestStreakDays: p.longestStreakDays,
+        outputTokens: p.outputTokens,
+        peakDate: p.peakDay.date as string | null,
+        peakTokens: p.peakDay.total,
+      };
+    }
+
+    let totalTokens = 0;
+    let outputTokens = 0;
+    let peakDate: string | null = null;
+    let peakTokens = 0;
+    const activeDates: string[] = [];
+
+    for (const d of scopedDaily) {
+      const val = getValueForFilter(d, filter);
+      if (val <= 0) continue;
+      totalTokens += val;
+      activeDates.push(d.date);
+      outputTokens += filter === 'all' ? d.output : Math.round((d.output * val) / Math.max(1, d.total));
+      if (val > peakTokens) {
+        peakTokens = val;
+        peakDate = d.date;
+      }
+    }
+
+    const cacheHitRatePct =
+      filter === 'all' ? usageData.totals.cacheHitRatePct : usageData.providers[filter].cacheHitRatePct;
+
     return {
-      totalTokens: p.totalTokens,
-      activeDays: p.activeDays,
-      cacheHitRatePct: p.cacheHitRatePct,
-      longestStreakDays: p.longestStreakDays,
-      outputTokens: p.outputTokens,
-      peakDate: p.peakDay.date as string | null,
-      subtitle: `across ${p.activeDays} active days · ${p.modelFamily} family`,
+      totalTokens,
+      activeDays: activeDates.length,
+      cacheHitRatePct,
+      longestStreakDays: computeLongestStreak(activeDates),
+      outputTokens,
+      peakDate,
+      peakTokens,
     };
-  }, [dateRange, filter]);
+  }, [coversAllData, filter, scopedDaily]);
 
   const fallbackCell = calendar.cells[calendar.cells.length - 1];
   const activeIso = hoveredIso ?? selectedIso ?? summary.peakDate ?? fallbackCell.iso;
@@ -223,17 +369,21 @@ export default function AiUsageHeatmap() {
   const isDefaultReadout = hoveredIso === null && selectedIso === null;
   const readoutText = formatDayReadout(activeDay, filter, isDefaultReadout);
 
-  const totalTokens = usageData.totals.totalTokens;
+  const rangeHeadline =
+    rangeMode === 'rolling'
+      ? `${formatTokens(summary.totalTokens)} tokens in the last year`
+      : `${formatTokens(summary.totalTokens)} tokens in ${rangeMode}`;
 
   const filterButtons: { key: ProviderKey; label: string; dotClass?: string }[] = [
-    { key: 'all', label: `All (${formatTokens(usageData.totals.totalTokens)})` },
-    { key: 'codex', label: `Codex (${formatTokens(usageData.providers.codex.totalTokens)})`, dotClass: 'ai-dot-codex' },
-    { key: 'claude', label: `Claude (${formatTokens(usageData.providers.claude.totalTokens)})`, dotClass: 'ai-dot-claude' },
-    {
-      key: 'antigravity',
-      label: `Antigravity (${formatTokens(usageData.providers.antigravity.totalTokens)})`,
-      dotClass: 'ai-dot-antigravity',
-    },
+    { key: 'all', label: 'All' },
+    { key: 'codex', label: 'Codex', dotClass: 'ai-dot-codex' },
+    { key: 'claude', label: 'Claude', dotClass: 'ai-dot-claude' },
+    { key: 'antigravity', label: 'Antigravity', dotClass: 'ai-dot-antigravity' },
+  ];
+
+  const railOptions: { key: RangeMode; label: string }[] = [
+    ...availableYears.map((y) => ({ key: `${y}` as RangeMode, label: String(y) })),
+    { key: 'rolling', label: 'Last 12m' },
   ];
 
   const handleFilterChange = (next: ProviderKey) => {
@@ -242,13 +392,25 @@ export default function AiUsageHeatmap() {
     setHoveredIso(null);
   };
 
+  const handleRangeChange = (next: RangeMode) => {
+    setRangeMode(next);
+    setSelectedIso(null);
+    setHoveredIso(null);
+  };
+
+  const providerDenom = rangeTotals.all;
+
   return (
     <div className="ai-usage-card">
       <div className="ai-usage-header">
         <div className="ai-usage-headline">
-          <span className="ai-usage-total">{formatTokens(summary.totalTokens)} tokens</span>
-          <span className="ai-usage-sub">{summary.subtitle}</span>
+          <span className="ai-usage-total">{rangeHeadline}</span>
+          <span className="ai-usage-sub">
+            {summary.activeDays} active {summary.activeDays === 1 ? 'day' : 'days'}
+            {filter !== 'all' ? ` · ${usageData.providers[filter].label}` : ''}
+          </span>
         </div>
+
         <div className="ai-filter-group" role="group" aria-label="Filter by AI provider">
           {filterButtons.map((btn) => {
             const active = filter === btn.key;
@@ -271,7 +433,7 @@ export default function AiUsageHeatmap() {
       <div className="ai-provider-bar-wrap">
         <div className="ai-provider-bar" aria-hidden="true">
           {PROVIDERS.map((key) => {
-            const share = totalTokens > 0 ? (usageData.providers[key].totalTokens / totalTokens) * 100 : 0;
+            const share = providerDenom > 0 ? (rangeTotals[key] / providerDenom) * 100 : 0;
             const dimmed = filter !== 'all' && filter !== key;
             return (
               <span
@@ -282,43 +444,56 @@ export default function AiUsageHeatmap() {
             );
           })}
         </div>
-        <div className="ai-provider-shares">
-          {PROVIDERS.map((key) => {
-            const p = usageData.providers[key];
-            const pct = totalTokens > 0 ? ((p.totalTokens / totalTokens) * 100).toFixed(1) : '0.0';
-            const dimmed = filter !== 'all' && filter !== key;
-            return (
-              <span key={key} className={`ai-share-item${dimmed ? ' ai-share-dim' : ''}`}>
-                <span className={`ai-dot ai-dot-${key}`} aria-hidden="true" />
-                <strong>{p.label}</strong>
-                <span>{pct}%</span>
-              </span>
-            );
-          })}
+
+        <div className="ai-meta-row">
+          <div className="ai-provider-shares">
+            {PROVIDERS.map((key) => {
+              const p = usageData.providers[key];
+              const count = rangeTotals[key];
+              const pct = providerDenom > 0 ? ((count / providerDenom) * 100).toFixed(1) : '0.0';
+              const dimmed = filter !== 'all' && filter !== key;
+              return (
+                <span key={key} className={`ai-share-item${dimmed ? ' ai-share-dim' : ''}`}>
+                  <span className={`ai-dot ai-dot-${key}`} aria-hidden="true" />
+                  <strong>{p.label}</strong>
+                  <span>{formatTokens(count)} ({pct}%)</span>
+                </span>
+              );
+            })}
+          </div>
+
+          <ul className="ai-stat-strip" aria-label="AI usage summary stats">
+            <li>{summary.cacheHitRatePct.toFixed(1)}% cached</li>
+            <li>{summary.longestStreakDays}d streak</li>
+            <li>{formatTokens(summary.outputTokens)} out</li>
+            <li>{formatTokens(summary.peakTokens)} peak</li>
+          </ul>
         </div>
       </div>
 
-      <div className="ai-usage-main">
-        <div className="ai-heatmap-panel">
-          <div className="ai-heatmap-scroll">
+      <div className="ai-graph-layout">
+        <div className="ai-matrix-frame">
+          <div className="ai-heatmap-scroll" ref={scrollRef}>
             <div
               className="ai-heatmap-board"
               role="grid"
-              aria-label={`Daily AI token usage (${dateRange})`}
+              aria-label={
+                rangeMode === 'rolling'
+                  ? 'Daily AI token usage over the last 12 months'
+                  : `Daily AI token usage in ${rangeMode}`
+              }
               style={{ '--ai-cols': calendar.totalCols } as CSSProperties}
               onMouseLeave={() => setHoveredIso(null)}
             >
-              {calendar.monthLabels
-                .filter((m) => m.col < calendar.totalCols)
-                .map((m) => (
-                  <span
-                    key={`${m.label}-${m.col}`}
-                    className="ai-month-label"
-                    style={{ gridColumn: `${m.col + 2} / span 3`, gridRow: 1 }}
-                  >
-                    {m.label}
-                  </span>
-                ))}
+              {calendar.monthLabels.map((m) => (
+                <span
+                  key={`${m.label}-${m.col}`}
+                  className="ai-month-label"
+                  style={{ gridColumn: `${m.col + 2} / span 4`, gridRow: 1 }}
+                >
+                  {m.label}
+                </span>
+              ))}
 
               <span className="ai-day-label" style={{ gridColumn: 1, gridRow: 3 }}>Mon</span>
               <span className="ai-day-label" style={{ gridColumn: 1, gridRow: 5 }}>Wed</span>
@@ -348,29 +523,36 @@ export default function AiUsageHeatmap() {
             </div>
           </div>
 
-          <p className="ai-readout" aria-live="polite">
-            {readoutText}
-          </p>
+          <div className="ai-matrix-footer">
+            <p className="ai-readout" aria-live="polite">
+              {readoutText}
+            </p>
+            <div className="ai-legend" aria-hidden="true">
+              <span>Less</span>
+              {[0, 1, 2, 3, 4].map((lvl) => (
+                <span key={lvl} className={`ai-legend-swatch ai-level-${lvl}`} />
+              ))}
+              <span>More</span>
+            </div>
+          </div>
         </div>
 
-        <ul className="ai-metrics-grid" aria-label="AI usage summary metrics">
-          <li>
-            <span className="ai-metric-value">{formatTokens(summary.totalTokens)}</span>
-            <span className="ai-metric-label">Total tokens</span>
-          </li>
-          <li>
-            <span className="ai-metric-value">{summary.cacheHitRatePct.toFixed(1)}%</span>
-            <span className="ai-metric-label">Cache hit rate</span>
-          </li>
-          <li>
-            <span className="ai-metric-value">{summary.longestStreakDays}d</span>
-            <span className="ai-metric-label">Best streak</span>
-          </li>
-          <li>
-            <span className="ai-metric-value">{formatTokens(summary.outputTokens)}</span>
-            <span className="ai-metric-label">Output tokens</span>
-          </li>
-        </ul>
+        <nav className="ai-year-rail" aria-label="Activity timeframe">
+          {railOptions.map((opt) => {
+            const active = rangeMode === opt.key;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                className={`ai-year-pill${active ? ' ai-year-pill-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => handleRangeChange(opt.key)}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
       <div className="ai-usage-footer">
@@ -378,13 +560,6 @@ export default function AiUsageHeatmap() {
           {usageData.scopeNote} · Updated {formatMonthDay(usageData.updatedAt)}, {usageData.updatedAt.slice(0, 4)} ·{' '}
           <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a>
         </p>
-        <div className="ai-legend" aria-hidden="true">
-          <span>Less</span>
-          {[0, 1, 2, 3, 4].map((lvl) => (
-            <span key={lvl} className={`ai-legend-swatch ai-level-${lvl}`} />
-          ))}
-          <span>More</span>
-        </div>
       </div>
     </div>
   );
