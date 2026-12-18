@@ -26,8 +26,25 @@
 ### Personal projects
 
 - **[Azure Landing Zone & AI Lab](https://www.sunnybharne.com/projects/)** — 5-subscription CAF Azure Enterprise Platform (`Terraform`, `AzAPI`, OIDC), Microsoft Foundry AI landing zones & AI policies, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory, and Backstage IDP.
+- **[tokenheat](https://github.com/sunnybharne/tokenheat)** — Zero-dependency CLI and GitHub Action that builds a daily AI coding heatmap from local Codex, Claude, and Antigravity logs.
 - **[AzureProbe](https://github.com/sunnybharne/robotframework-azureprobe)** — Open-source Robot Framework library for verifying Azure VMs through PowerShell.
 - **[Neovim](https://github.com/sunnybharne/nvim)** & **[pi-agent.nvim](https://github.com/sunnybharne/pi-agent.nvim)** — Editor config and coding-agent plugin in Lua.
+
+---
+
+### AI coding activity
+
+<!-- TOKENHEAT:START -->
+<a href="https://www.sunnybharne.com/#ai-activity">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ai-usage-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/ai-usage-light.svg">
+    <img src="assets/ai-usage-light.svg" alt="Daily AI coding token activity across Codex, Claude, and Antigravity: 9.73B tokens over 100 active days (Jul–Dec 2026)" width="100%">
+  </picture>
+</a>
+
+<sub>9.73B tokens across Codex, Claude, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/#ai-activity">interactive breakdown on sunnybharne.com</a> · Generated with <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a></sub>
+<!-- TOKENHEAT:END -->
 
 ---
 
