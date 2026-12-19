@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T18:57:42.582Z",
+  "updatedAt": "2026-12-19T00:58:03.148Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity",
   "window": {
     "start": "2025-12-21",
-    "end": "2026-12-18",
+    "end": "2026-12-19",
     "weeks": 52
   },
   "machines": 1,
   "totals": {
-    "totalTokens": 9886057360,
-    "inputUncached": 244165078,
-    "inputCached": 9590046438,
+    "totalTokens": 10142441276,
+    "inputUncached": 262221148,
+    "inputCached": 9826969892,
     "cacheWrite": 17794980,
-    "outputTokens": 34050864,
-    "thinkingTokens": 13572273,
-    "cacheHitRatePct": 97.34,
-    "apiCalls": 70363,
-    "sessions": 1155,
-    "activeDays": 100,
+    "outputTokens": 35455256,
+    "thinkingTokens": 14269203,
+    "cacheHitRatePct": 97.23,
+    "apiCalls": 71741,
+    "sessions": 1186,
+    "activeDays": 101,
     "longestStreakDays": 24,
-    "currentStreakDays": 6,
+    "currentStreakDays": 7,
     "peakDay": {
       "date": "2026-08-22",
       "total": 1312711300,
@@ -76,22 +76,22 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 454154478,
-      "inputUncached": 33718099,
-      "inputCached": 416299812,
+      "totalTokens": 710538394,
+      "inputUncached": 51774169,
+      "inputCached": 653223266,
       "cacheWrite": 0,
-      "outputTokens": 4136567,
-      "thinkingTokens": 1855427,
-      "cacheHitRatePct": 92.51,
-      "apiCalls": 3607,
-      "sessions": 173,
-      "activeDays": 7,
-      "longestStreakDays": 6,
-      "currentStreakDays": 6,
+      "outputTokens": 5540959,
+      "thinkingTokens": 2552357,
+      "cacheHitRatePct": 92.66,
+      "apiCalls": 4985,
+      "sessions": 204,
+      "activeDays": 8,
+      "longestStreakDays": 7,
+      "currentStreakDays": 7,
       "peakDay": {
         "date": "2026-12-18",
-        "total": 327753390,
-        "calls": 2555
+        "total": 422502860,
+        "calls": 2955
       }
     }
   },
@@ -989,12 +989,21 @@
     },
     {
       "date": "2026-12-18",
-      "total": 345469814,
+      "total": 440219284,
       "codex": 0,
       "claude": 17716424,
-      "antigravity": 327753390,
-      "calls": 2656,
-      "output": 3040037
+      "antigravity": 422502860,
+      "calls": 3056,
+      "output": 3347496
+    },
+    {
+      "date": "2026-12-19",
+      "total": 161634446,
+      "codex": 0,
+      "claude": 0,
+      "antigravity": 161634446,
+      "calls": 978,
+      "output": 1096933
     }
   ]
 }
