@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="890" height="236" viewBox="0 0 890 236" role="img" aria-labelledby="tokenheat-title-dark tokenheat-desc-dark">
-  <title id="tokenheat-title-dark">9.89B tokens in 2026 (100 active days)</title>
-  <desc id="tokenheat-desc-dark">Daily AI coding token activity (2026) across Codex (8.63B), Claude (803M), Antigravity (454M). 97.3% cached, 24d streak, 34.1M output, 1.31B peak.</desc>
+  <title id="tokenheat-title-dark">10.14B tokens in 2026 (101 active days)</title>
+  <desc id="tokenheat-desc-dark">Daily AI coding token activity (2026) across Codex (8.63B), Claude (803M), Antigravity (711M). 97.2% cached, 24d streak, 35.5M output, 1.31B peak.</desc>
   <defs>
     <clipPath id="tokenheat-bar-clip-dark">
       <rect x="20" y="196" width="850" height="4" rx="2" />
@@ -10,8 +10,8 @@
   <rect x="0.5" y="0.5" width="889" height="235" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1" />
 
   <!-- Header -->
-  <text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.015em" fill="#e6edf3">9.89B tokens in 2026</text>
-  <text x="870" y="29" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">97.3%</tspan><tspan fill="#8b949e"> cached</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">24d</tspan><tspan fill="#8b949e"> streak</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">34.1M</tspan><tspan fill="#8b949e"> out</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">1.31B</tspan><tspan fill="#8b949e"> peak</tspan></text>
+  <text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.015em" fill="#e6edf3">10.14B tokens in 2026</text>
+  <text x="870" y="29" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">97.2%</tspan><tspan fill="#8b949e"> cached</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">24d</tspan><tspan fill="#8b949e"> streak</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">35.5M</tspan><tspan fill="#8b949e"> out</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">1.31B</tspan><tspan fill="#8b949e"> peak</tspan></text>
 
   <!-- Contribution matrix -->
   <rect x="20" y="44" width="746" height="140" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
@@ -227,8 +227,8 @@
     <rect x="415" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 11, 2026: No logged activity</title></rect>
     <rect x="428" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 12, 2026: No logged activity</title></rect>
     <rect x="428" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 13, 2026: No logged activity</title></rect>
-    <rect x="428" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 14, 2026: 7.56M tokens (138 calls)</title></rect>
-    <rect x="428" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 15, 2026: 7.41M tokens (97 calls)</title></rect>
+    <rect x="428" y="98" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 14, 2026: 7.56M tokens (138 calls)</title></rect>
+    <rect x="428" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 15, 2026: 7.41M tokens (97 calls)</title></rect>
     <rect x="428" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 16, 2026: 43.4M tokens (343 calls)</title></rect>
     <rect x="428" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 17, 2026: 27.0M tokens (268 calls)</title></rect>
     <rect x="428" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 18, 2026: 10.8M tokens (173 calls)</title></rect>
@@ -252,15 +252,15 @@
     <rect x="467" y="111" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 5, 2026: 49.4K tokens (2 calls)</title></rect>
     <rect x="467" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 6, 2026: 29.0M tokens (248 calls)</title></rect>
     <rect x="467" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 7, 2026: 139M tokens (1,044 calls)</title></rect>
-    <rect x="467" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 8, 2026: 621.9K tokens (14 calls)</title></rect>
+    <rect x="467" y="150" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 8, 2026: 621.9K tokens (14 calls)</title></rect>
     <rect x="480" y="72" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 9, 2026: 369.6K tokens (10 calls)</title></rect>
-    <rect x="480" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 10, 2026: 56.2M tokens (451 calls)</title></rect>
-    <rect x="480" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 11, 2026: 53.7M tokens (433 calls)</title></rect>
+    <rect x="480" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 10, 2026: 56.2M tokens (451 calls)</title></rect>
+    <rect x="480" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 11, 2026: 53.7M tokens (433 calls)</title></rect>
     <rect x="480" y="111" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 12, 2026: 182M tokens (1,649 calls)</title></rect>
     <rect x="480" y="124" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 13, 2026: 156M tokens (1,460 calls)</title></rect>
-    <rect x="480" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 14, 2026: 54.9M tokens (600 calls)</title></rect>
+    <rect x="480" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 14, 2026: 54.9M tokens (600 calls)</title></rect>
     <rect x="480" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 15, 2026: 77.0M tokens (847 calls)</title></rect>
-    <rect x="493" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 16, 2026: 57.6M tokens (507 calls)</title></rect>
+    <rect x="493" y="72" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 16, 2026: 57.6M tokens (507 calls)</title></rect>
     <rect x="493" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 17, 2026: 30.5M tokens (219 calls)</title></rect>
     <rect x="493" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 18, 2026: 17.9M tokens (184 calls)</title></rect>
     <rect x="493" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 19, 2026: 42.9M tokens (399 calls)</title></rect>
@@ -268,19 +268,19 @@
     <rect x="493" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 21, 2026: 686M tokens (4,955 calls)</title></rect>
     <rect x="493" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 22, 2026: 1.31B tokens (5,596 calls)</title></rect>
     <rect x="506" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 23, 2026: 204M tokens (1,675 calls)</title></rect>
-    <rect x="506" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 24, 2026: 59.9M tokens (507 calls)</title></rect>
+    <rect x="506" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 24, 2026: 59.9M tokens (507 calls)</title></rect>
     <rect x="506" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 25, 2026: 175M tokens (1,356 calls)</title></rect>
     <rect x="506" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 26, 2026: 14.7M tokens (134 calls)</title></rect>
     <rect x="506" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 27, 2026: No logged activity</title></rect>
-    <rect x="506" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 28, 2026: 61.1M tokens (650 calls)</title></rect>
+    <rect x="506" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 28, 2026: 61.1M tokens (650 calls)</title></rect>
     <rect x="506" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 29, 2026: 289M tokens (2,370 calls)</title></rect>
     <rect x="519" y="72" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 30, 2026: 35.0M tokens (383 calls)</title></rect>
     <rect x="519" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 31, 2026: No logged activity</title></rect>
     <rect x="519" y="98" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 1, 2026: 2.17M tokens (43 calls)</title></rect>
     <rect x="519" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 2, 2026: 48.4M tokens (434 calls)</title></rect>
     <rect x="519" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 3, 2026: 47.0M tokens (433 calls)</title></rect>
-    <rect x="519" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 4, 2026: 6.62M tokens (60 calls)</title></rect>
-    <rect x="519" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 5, 2026: 5.70M tokens (119 calls)</title></rect>
+    <rect x="519" y="137" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 4, 2026: 6.62M tokens (60 calls)</title></rect>
+    <rect x="519" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 5, 2026: 5.70M tokens (119 calls)</title></rect>
     <rect x="532" y="72" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 6, 2026: 1.29M tokens (38 calls)</title></rect>
     <rect x="532" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 7, 2026: No logged activity</title></rect>
     <rect x="532" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 8, 2026: No logged activity</title></rect>
@@ -315,7 +315,7 @@
     <rect x="584" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 7, 2026: No logged activity</title></rect>
     <rect x="584" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 8, 2026: No logged activity</title></rect>
     <rect x="584" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 9, 2026: 110M tokens (967 calls)</title></rect>
-    <rect x="584" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 10, 2026: 6.25M tokens (78 calls)</title></rect>
+    <rect x="584" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 10, 2026: 6.25M tokens (78 calls)</title></rect>
     <rect x="597" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 11, 2026: No logged activity</title></rect>
     <rect x="597" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 12, 2026: 295M tokens (2,993 calls)</title></rect>
     <rect x="597" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 13, 2026: 475M tokens (4,636 calls)</title></rect>
@@ -357,7 +357,7 @@
     <rect x="662" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 18, 2026: No logged activity</title></rect>
     <rect x="662" y="124" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 19, 2026: 3.80M tokens (32 calls)</title></rect>
     <rect x="662" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 20, 2026: 82.7M tokens (472 calls)</title></rect>
-    <rect x="662" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 21, 2026: 7.07M tokens (120 calls)</title></rect>
+    <rect x="662" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 21, 2026: 7.07M tokens (120 calls)</title></rect>
     <rect x="675" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 22, 2026: 123M tokens (770 calls)</title></rect>
     <rect x="675" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 23, 2026: 281M tokens (1,977 calls)</title></rect>
     <rect x="675" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 24, 2026: 42.9M tokens (299 calls)</title></rect>
@@ -384,8 +384,8 @@
     <rect x="714" y="98" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 15, 2026: 3.39M tokens (135 calls)</title></rect>
     <rect x="714" y="111" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 16, 2026: 122M tokens (865 calls)</title></rect>
     <rect x="714" y="124" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 17, 2026: 28.8K tokens (2 calls)</title></rect>
-    <rect x="714" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 18, 2026: 345M tokens (2,656 calls)</title></rect>
-    <rect x="714" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 19, 2026: No logged activity</title></rect>
+    <rect x="714" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 18, 2026: 440M tokens (3,056 calls)</title></rect>
+    <rect x="714" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 19, 2026: 162M tokens (978 calls)</title></rect>
     <rect x="727" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 20, 2026: No logged activity</title></rect>
     <rect x="727" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 21, 2026: No logged activity</title></rect>
     <rect x="727" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 22, 2026: No logged activity</title></rect>
@@ -419,17 +419,17 @@
 
   <!-- Ultra-slim 4px provider bar and legend -->
   <g clip-path="url(#tokenheat-bar-clip-dark)">
-    <rect x="20" y="196" width="738" height="4" fill="#3fb950" />
-    <rect x="760" y="196" width="69" height="4" fill="#f0883e" />
-    <rect x="831" y="196" width="39" height="4" fill="#58a6ff" />
+    <rect x="20" y="196" width="720" height="4" fill="#3fb950" />
+    <rect x="742" y="196" width="67" height="4" fill="#f0883e" />
+    <rect x="811" y="196" width="59" height="4" fill="#58a6ff" />
   </g>
   <g>
     <circle cx="23.5" cy="215.5" r="3.5" fill="#3fb950" />
-    <text x="32" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Codex</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">8.63B (87.3%)</tspan></text>
+    <text x="32" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Codex</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">8.63B (85.1%)</tspan></text>
     <circle cx="179.5" cy="215.5" r="3.5" fill="#f0883e" />
-    <text x="188" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Claude</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">803M (8.1%)</tspan></text>
+    <text x="188" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Claude</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">803M (7.9%)</tspan></text>
     <circle cx="329.5" cy="215.5" r="3.5" fill="#58a6ff" />
-    <text x="338" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Antigravity</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">454M (4.6%)</tspan></text>
-    <text x="870" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6e7681">Updated Dec 18, 2026</text>
+    <text x="338" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Antigravity</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">711M (7.0%)</tspan></text>
+    <text x="870" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6e7681">Updated Dec 19, 2026</text>
   </g>
 </svg>
