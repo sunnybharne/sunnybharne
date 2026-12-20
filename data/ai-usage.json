@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T01:04:33.219Z",
+  "updatedAt": "2026-12-20T07:06:53.760Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity",
   "window": {
     "start": "2025-12-28",
@@ -9,15 +9,15 @@
   },
   "machines": 1,
   "totals": {
-    "totalTokens": 10756690620,
-    "inputUncached": 307308228,
-    "inputCached": 10392202653,
+    "totalTokens": 11153268974,
+    "inputUncached": 337471980,
+    "inputCached": 10757888493,
     "cacheWrite": 17794980,
-    "outputTokens": 39384759,
-    "thinkingTokens": 15792447,
-    "cacheHitRatePct": 96.97,
-    "apiCalls": 75547,
-    "sessions": 1279,
+    "outputTokens": 40113521,
+    "thinkingTokens": 16090549,
+    "cacheHitRatePct": 96.8,
+    "apiCalls": 77017,
+    "sessions": 1280,
     "activeDays": 102,
     "longestStreakDays": 24,
     "currentStreakDays": 8,
@@ -76,22 +76,22 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 1188492443,
-      "inputUncached": 95596538,
-      "inputCached": 1083675455,
+      "totalTokens": 1585070797,
+      "inputUncached": 125760290,
+      "inputCached": 1449361295,
       "cacheWrite": 0,
-      "outputTokens": 9220450,
-      "thinkingTokens": 4046091,
-      "cacheHitRatePct": 91.89,
-      "apiCalls": 7705,
-      "sessions": 282,
+      "outputTokens": 9949212,
+      "thinkingTokens": 4344193,
+      "cacheHitRatePct": 92.02,
+      "apiCalls": 9175,
+      "sessions": 283,
       "activeDays": 9,
       "longestStreakDays": 8,
       "currentStreakDays": 8,
       "peakDay": {
-        "date": "2026-12-18",
-        "total": 422502860,
-        "calls": 2955
+        "date": "2026-12-20",
+        "total": 616371097,
+        "calls": 2881
       }
     }
   },
@@ -1007,12 +1007,12 @@
     },
     {
       "date": "2026-12-20",
-      "total": 219792743,
+      "total": 616371097,
       "codex": 0,
       "claude": 0,
-      "antigravity": 219792743,
-      "calls": 1411,
-      "output": 2041258
+      "antigravity": 616371097,
+      "calls": 2881,
+      "output": 2770020
     }
   ]
 }
