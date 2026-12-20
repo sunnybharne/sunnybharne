@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="890" height="236" viewBox="0 0 890 236" role="img" aria-labelledby="tokenheat-title-light tokenheat-desc-light">
-  <title id="tokenheat-title-light">11.15B tokens in 2026 (102 active days)</title>
-  <desc id="tokenheat-desc-light">Daily AI coding token activity (2026) across Codex (8.76B), Claude (803M), Antigravity (1.59B). 96.8% cached, 24d streak, 40.1M output, 1.31B peak.</desc>
+  <title id="tokenheat-title-light">11.55B tokens in 2026 (102 active days)</title>
+  <desc id="tokenheat-desc-light">Daily AI coding token activity (2026) across Codex (8.76B), Claude (856M), Antigravity (1.92B). 96.6% cached, 24d streak, 41.7M output, 1.31B peak.</desc>
   <defs>
     <clipPath id="tokenheat-bar-clip-light">
       <rect x="20" y="196" width="850" height="4" rx="2" />
@@ -10,8 +10,8 @@
   <rect x="0.5" y="0.5" width="889" height="235" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
 
   <!-- Header -->
-  <text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.015em" fill="#1f2328">11.15B tokens in 2026</text>
-  <text x="870" y="29" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">96.8%</tspan><tspan fill="#656d76"> cached</tspan><tspan fill="#8c959f">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">24d</tspan><tspan fill="#656d76"> streak</tspan><tspan fill="#8c959f">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">40.1M</tspan><tspan fill="#656d76"> out</tspan><tspan fill="#8c959f">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">1.31B</tspan><tspan fill="#656d76"> peak</tspan></text>
+  <text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.015em" fill="#1f2328">11.55B tokens in 2026</text>
+  <text x="870" y="29" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">96.6%</tspan><tspan fill="#656d76"> cached</tspan><tspan fill="#8c959f">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">24d</tspan><tspan fill="#656d76"> streak</tspan><tspan fill="#8c959f">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">41.7M</tspan><tspan fill="#656d76"> out</tspan><tspan fill="#8c959f">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#1f2328">1.31B</tspan><tspan fill="#656d76"> peak</tspan></text>
 
   <!-- Contribution matrix -->
   <rect x="20" y="44" width="746" height="140" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
@@ -386,7 +386,7 @@
     <rect x="714" y="124" width="10" height="10" rx="2" fill="#9be9a8" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Thu, Dec 17, 2026: 28.8K tokens (2 calls)</title></rect>
     <rect x="714" y="137" width="10" height="10" rx="2" fill="#216e39" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Fri, Dec 18, 2026: 440M tokens (3,056 calls)</title></rect>
     <rect x="714" y="150" width="10" height="10" rx="2" fill="#216e39" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Sat, Dec 19, 2026: 556M tokens (3,373 calls)</title></rect>
-    <rect x="727" y="72" width="10" height="10" rx="2" fill="#216e39" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Sun, Dec 20, 2026: 616M tokens (2,881 calls)</title></rect>
+    <rect x="727" y="72" width="10" height="10" rx="2" fill="#216e39" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Sun, Dec 20, 2026: 1.01B tokens (4,568 calls)</title></rect>
     <rect x="727" y="85" width="10" height="10" rx="2" fill="#ebedf0" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Mon, Dec 21, 2026: No logged activity</title></rect>
     <rect x="727" y="98" width="10" height="10" rx="2" fill="#ebedf0" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Tue, Dec 22, 2026: No logged activity</title></rect>
     <rect x="727" y="111" width="10" height="10" rx="2" fill="#ebedf0" stroke="rgba(27, 31, 35, 0.06)" stroke-width="1"><title>Wed, Dec 23, 2026: No logged activity</title></rect>
@@ -419,17 +419,17 @@
 
   <!-- Ultra-slim 4px provider bar and legend -->
   <g clip-path="url(#tokenheat-bar-clip-light)">
-    <rect x="20" y="196" width="665" height="4" fill="#2da44e" />
-    <rect x="687" y="196" width="61" height="4" fill="#d97706" />
-    <rect x="750" y="196" width="120" height="4" fill="#0969da" />
+    <rect x="20" y="196" width="642" height="4" fill="#2da44e" />
+    <rect x="664" y="196" width="63" height="4" fill="#d97706" />
+    <rect x="729" y="196" width="141" height="4" fill="#0969da" />
   </g>
   <g>
     <circle cx="23.5" cy="215.5" r="3.5" fill="#2da44e" />
-    <text x="32" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#1f2328">Codex</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#656d76">8.76B (78.6%)</tspan></text>
+    <text x="32" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#1f2328">Codex</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#656d76">8.76B (75.9%)</tspan></text>
     <circle cx="179.5" cy="215.5" r="3.5" fill="#d97706" />
-    <text x="188" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#1f2328">Claude</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#656d76">803M (7.2%)</tspan></text>
+    <text x="188" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#1f2328">Claude</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#656d76">856M (7.4%)</tspan></text>
     <circle cx="329.5" cy="215.5" r="3.5" fill="#0969da" />
-    <text x="338" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#1f2328">Antigravity</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#656d76">1.59B (14.2%)</tspan></text>
+    <text x="338" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#1f2328">Antigravity</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#656d76">1.92B (16.7%)</tspan></text>
     <text x="870" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#8c959f">Updated Dec 20, 2026</text>
   </g>
 </svg>
