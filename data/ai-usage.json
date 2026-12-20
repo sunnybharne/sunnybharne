@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T07:06:53.760Z",
+  "updatedAt": "2026-12-20T13:09:58.479Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity",
   "window": {
     "start": "2025-12-28",
@@ -9,15 +9,15 @@
   },
   "machines": 1,
   "totals": {
-    "totalTokens": 11153268974,
-    "inputUncached": 337471980,
-    "inputCached": 10757888493,
-    "cacheWrite": 17794980,
-    "outputTokens": 40113521,
-    "thinkingTokens": 16090549,
-    "cacheHitRatePct": 96.8,
-    "apiCalls": 77017,
-    "sessions": 1280,
+    "totalTokens": 11545179680,
+    "inputUncached": 370462010,
+    "inputCached": 11114504608,
+    "cacheWrite": 18482034,
+    "outputTokens": 41731028,
+    "thinkingTokens": 16769069,
+    "cacheHitRatePct": 96.62,
+    "apiCalls": 78704,
+    "sessions": 1302,
     "activeDays": 102,
     "longestStreakDays": 24,
     "currentStreakDays": 8,
@@ -55,18 +55,18 @@
     "claude": {
       "label": "Claude",
       "modelFamily": "Claude",
-      "totalTokens": 803235751,
-      "inputUncached": 13857,
-      "inputCached": 780332265,
-      "cacheWrite": 17794980,
-      "outputTokens": 5094649,
-      "thinkingTokens": 2873624,
-      "cacheHitRatePct": 97.77,
-      "apiCalls": 3333,
-      "sessions": 18,
-      "activeDays": 6,
+      "totalTokens": 855652062,
+      "inputUncached": 14355,
+      "inputCached": 831801178,
+      "cacheWrite": 18482034,
+      "outputTokens": 5354495,
+      "thinkingTokens": 3003174,
+      "cacheHitRatePct": 97.82,
+      "apiCalls": 3571,
+      "sessions": 19,
+      "activeDays": 7,
       "longestStreakDays": 3,
-      "currentStreakDays": 0,
+      "currentStreakDays": 1,
       "peakDay": {
         "date": "2026-12-01",
         "total": 775570475,
@@ -76,22 +76,22 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 1585070797,
-      "inputUncached": 125760290,
-      "inputCached": 1449361295,
+      "totalTokens": 1924565192,
+      "inputUncached": 158749822,
+      "inputCached": 1754508497,
       "cacheWrite": 0,
-      "outputTokens": 9949212,
-      "thinkingTokens": 4344193,
-      "cacheHitRatePct": 92.02,
-      "apiCalls": 9175,
-      "sessions": 283,
+      "outputTokens": 11306873,
+      "thinkingTokens": 4893163,
+      "cacheHitRatePct": 91.7,
+      "apiCalls": 10624,
+      "sessions": 304,
       "activeDays": 9,
       "longestStreakDays": 8,
       "currentStreakDays": 8,
       "peakDay": {
         "date": "2026-12-20",
-        "total": 616371097,
-        "calls": 2881
+        "total": 955865492,
+        "calls": 4330
       }
     }
   },
@@ -1007,12 +1007,12 @@
     },
     {
       "date": "2026-12-20",
-      "total": 616371097,
+      "total": 1008281803,
       "codex": 0,
-      "claude": 0,
-      "antigravity": 616371097,
-      "calls": 2881,
-      "output": 2770020
+      "claude": 52416311,
+      "antigravity": 955865492,
+      "calls": 4568,
+      "output": 4387527
     }
   ]
 }
