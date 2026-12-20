@@ -4,7 +4,7 @@
   "machineId": "m_d0c04c5af2",
   "sourceKind": "local",
   "timezone": "Europe/Helsinki",
-  "updatedAt": "2026-12-20T13:09:58.479Z",
+  "updatedAt": "2026-12-20T19:11:14.493Z",
   "days": {
     "2026-07-14": {
       "codex": {
@@ -2912,28 +2912,45 @@
       }
     },
     "2026-12-20": {
-      "claude": {
-        "inputUncached": 498,
-        "inputCached": 51468913,
-        "cacheWrite": 687054,
-        "output": 259846,
-        "thinking": 129550,
-        "total": 52416311,
-        "calls": 238,
-        "sessions": 1,
+      "codex": {
+        "inputUncached": 130888,
+        "inputCached": 4086477,
+        "cacheWrite": 0,
+        "output": 7318,
+        "thinking": 191,
+        "total": 4224683,
+        "calls": 95,
+        "sessions": 4,
         "sessionHashes": [
-          "0cfeb2bf"
+          "228f0d59",
+          "4a7a34b8",
+          "ed301094",
+          "f29229e3"
+        ]
+      },
+      "claude": {
+        "inputUncached": 662,
+        "inputCached": 66600451,
+        "cacheWrite": 1089895,
+        "output": 409667,
+        "thinking": 230797,
+        "total": 68100675,
+        "calls": 315,
+        "sessions": 2,
+        "sessionHashes": [
+          "0cfeb2bf",
+          "74013bbe"
         ]
       },
       "antigravity": {
-        "inputUncached": 78036555,
-        "inputCached": 873701256,
+        "inputUncached": 83000157,
+        "inputCached": 964000042,
         "cacheWrite": 0,
-        "output": 4127681,
-        "thinking": 1566642,
-        "total": 955865492,
-        "calls": 4330,
-        "sessions": 148,
+        "output": 4330038,
+        "thinking": 1652005,
+        "total": 1051330237,
+        "calls": 4678,
+        "sessions": 149,
         "sessionHashes": [
           "0076ba10",
           "00eee5eb",
@@ -2954,6 +2971,7 @@
           "1373fe51",
           "144c9703",
           "1b65c1a4",
+          "1c06add0",
           "1d1286c1",
           "1fff3835",
           "20926b3f",
