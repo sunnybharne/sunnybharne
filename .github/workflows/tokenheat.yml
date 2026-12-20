@@ -16,15 +16,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Render tokenheat ledger and SVGs
+      - name: Render tokenheat ledger
         uses: sunnybharne/tokenheat@main
         with:
           data-dir: data/tokenheat/machines
           output-dir: assets
           ledger-path: data/ai-usage.json
-          readme-path: README.md
           weeks: '52'
           link-url: https://www.sunnybharne.com/#ai-activity
+
+      - name: Render usage dashboard SVGs and README
+        run: node scripts/render-usage-svg.mjs
 
       - name: Commit updated graph
         run: |
