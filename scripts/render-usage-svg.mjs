@@ -1074,11 +1074,12 @@ function renderSvg(ledger, theme) {
   });
 
   // 6. Footer
+  const trackedSince = formatMonthYear(firstIso.slice(0, 7));
   lines.push(
     `    <line x1="1" y1="${footerDividerY}" x2="${WIDTH - 1}" y2="${footerDividerY}" stroke="${theme.divider}" stroke-width="1"/>`,
   );
   lines.push(
-    `    <text x="${PAD_X}" y="${footerTextY}" font-family="${SANS}" font-size="10.5" fill="${theme.mutedSoft}">${esc(`${scopeNote} · Updated ${updatedLabel}`)}</text>`,
+    `    <text x="${PAD_X}" y="${footerTextY}" font-family="${SANS}" font-size="10.5" fill="${theme.mutedSoft}">${esc(`${scopeNote} · Tracked since ${trackedSince} · Updated ${updatedLabel}`)}</text>`,
   );
   lines.push(
     `    <text x="${RIGHT_X}" y="${footerTextY}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${theme.mutedSoft}">T3 Code</text>`,

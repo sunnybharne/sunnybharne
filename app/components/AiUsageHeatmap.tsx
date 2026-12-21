@@ -1095,6 +1095,7 @@ export default function AiUsageHeatmap() {
 
   const sessionsLabel = `${summary.sessions.toLocaleString('en-US')} ${summary.sessions === 1 ? 'session' : 'sessions'}`;
   const activeDaysLabel = `${summary.activeDays} active ${summary.activeDays === 1 ? 'day' : 'days'}`;
+  const trackedSince = formatMonthYear(usageData.window.start.slice(0, 7));
 
   return (
     <div className="ai-usage-card">
@@ -1172,10 +1173,10 @@ export default function AiUsageHeatmap() {
           <p className="ai-usage-sub">
             {metricMode === 'cost'
               ? range === 'lifetime'
-                ? `${sessionsLabel} · API estimate · ${activeDaysLabel}`
+                ? `${sessionsLabel} · API estimate · ${activeDaysLabel} · Tracked since ${trackedSince}`
                 : `${sessionsLabel} · API estimate · ${activeDaysLabel} · ${RANGE_LABELS[range]}`
               : range === 'lifetime'
-                ? `${sessionsLabel} · ${formatCount(summary.apiCalls)} calls · ${activeDaysLabel}`
+                ? `${sessionsLabel} · ${formatCount(summary.apiCalls)} calls · ${activeDaysLabel} · Tracked since ${trackedSince}`
                 : `${sessionsLabel} · ${formatCount(summary.apiCalls)} calls · ${activeDaysLabel} · ${RANGE_LABELS[range]}`}
           </p>
 
@@ -1662,7 +1663,7 @@ export default function AiUsageHeatmap() {
 
       <div className="ai-usage-footer">
         <p className="ai-usage-footnote">
-          {usageData.scopeNote} · Updated {formatMonthDay(usageData.updatedAt)},{' '}
+          {usageData.scopeNote} · Tracked since {trackedSince} · Updated {formatMonthDay(usageData.updatedAt)},{' '}
           {usageData.updatedAt.slice(0, 4)} ·{' '}
           <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a>
         </p>

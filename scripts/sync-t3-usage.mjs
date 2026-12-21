@@ -363,23 +363,52 @@ function readRemoteJsonViaSsh(sshArgs, remoteCmd) {
   }
 }
 
+function resolveLocalMachineIdentity() {
+  const args = process.argv.slice(2);
+  const seedIdx = args.indexOf('--machine-seed');
+  if (seedIdx !== -1 && args[seedIdx + 1]) {
+    const customSeed = args[seedIdx + 1].trim();
+    return { label: 'local-custom', machineId: machineHash(customSeed) };
+  }
+  const host = os.hostname().toLowerCase();
+  if (host.includes('macbook')) {
+    return { label: 'local-mbp', machineId: machineHash('macbook-pro-portable') };
+  }
+  if (host.includes('tuf')) {
+    return { label: 'local-tuf', machineId: machineHash('tuf-asus-workstation') };
+  }
+  if (host.includes('mac-mini')) {
+    return { label: 'local-mac-mini', machineId: machineHash('mac-mini-primary') };
+  }
+  return {
+    label: 'local-machine',
+    machineId: machineHash(`${host}\0${os.platform()}\0${os.arch()}`),
+  };
+}
+
 async function fetchSourceCaches() {
+  const localOnly = process.argv.includes('--local-only');
   const results = [];
 
-  // 1. Local Mac mini T3 Code usage cache
+  // 1. Local T3 Code usage cache on this machine
   const localPath = path.join(os.homedir(), '.t3', 'userdata', 'usage-summary-cache-v1.json');
+  const localIdentity = resolveLocalMachineIdentity();
   try {
     const raw = await fs.readFile(localPath, 'utf8');
     const summary = pickBestSummaryEntry(JSON.parse(raw));
     if (summary) {
       results.push({
-        label: 'local-mac-mini',
-        machineId: machineHash('mac-mini-primary'),
+        label: localIdentity.label,
+        machineId: localIdentity.machineId,
         summary,
       });
     }
   } catch (err) {
     console.warn(`[sync-t3-usage] local T3 cache unreadable: ${err.message}`);
+  }
+
+  if (localOnly) {
+    return results;
   }
 
   // 2. Windows GPU workstation (tuf-asus via Tailscale, fallback tuf-lan)
