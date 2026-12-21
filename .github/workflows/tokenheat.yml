@@ -1,9 +1,11 @@
-name: Update tokenheat graph
+name: Update AI usage dashboard
 
 on:
   push:
     branches: [main]
     paths:
+      - 'data/t3-usage.json'
+      - 'data/t3-usage/machines/*.json'
       - 'data/tokenheat/machines/*.json'
   workflow_dispatch:
 
@@ -16,26 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Render tokenheat ledger
-        uses: sunnybharne/tokenheat@main
+      - uses: actions/setup-node@v4
         with:
-          data-dir: data/tokenheat/machines
-          output-dir: assets
-          ledger-path: data/ai-usage.json
-          weeks: '52'
-          link-url: https://www.sunnybharne.com/#ai-activity
+          node-version: '20'
 
       - name: Render usage dashboard SVGs and README
         run: node scripts/render-usage-svg.mjs
 
-      - name: Commit updated graph
+      - name: Commit updated usage dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ai-usage.json assets/ai-usage-light.svg assets/ai-usage-dark.svg README.md
+          git add assets/ai-usage-light.svg assets/ai-usage-dark.svg README.md
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
-          git commit -m "chore(tokenheat): update AI token heatmap"
+          git commit -m "chore(usage): update AI usage dashboard SVGs"
           git push
