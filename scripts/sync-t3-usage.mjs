@@ -167,7 +167,9 @@ function cleanBucket(raw) {
 
 /**
  * Picks the freshest full-window (day granularity, all providers) summary entry
- * from a T3 Code usage-summary-cache-v1.json payload.
+ * per enabled provider from a T3 Code usage-summary-cache-v1.json payload, so
+ * temporarily disabling a provider in T3 Code settings never drops that provider
+ * while still ingesting newer buckets from active providers.
  */
 function pickBestSummaryEntry(cacheObj) {
   const entries = Array.isArray(cacheObj?.entries) ? cacheObj.entries : [];
@@ -178,18 +180,35 @@ function pickBestSummaryEntry(cacheObj) {
     if (!summary || !Array.isArray(summary.buckets)) continue;
     let granularity = 'day';
     let providerFilter = null;
+    const enabledProviders = new Set();
     if (typeof entry.key === 'string') {
       try {
         const parsedKey = JSON.parse(entry.key);
         if (Array.isArray(parsedKey)) {
           granularity = parsedKey[3] ?? 'day';
           providerFilter = parsedKey[4] ?? null;
+          const opts = parsedKey[5];
+          if (opts && Array.isArray(opts.providerInstances)) {
+            for (const inst of opts.providerInstances) {
+              if (Array.isArray(inst) && inst[2] === true) {
+                const norm = normalizeProvider(inst[0] ?? inst[1]);
+                if (norm) enabledProviders.add(norm);
+              }
+            }
+          }
         }
       } catch {
         // Ignore unparseable key.
       }
     }
     if (granularity !== 'day' || providerFilter !== null) continue;
+    // Fallback if providerInstances wasn't present in key: infer from bucket providers
+    if (enabledProviders.size === 0) {
+      for (const b of summary.buckets) {
+        const norm = normalizeProvider(b?.provider);
+        if (norm) enabledProviders.add(norm);
+      }
+    }
     const since = typeof summary.sinceDay === 'string' ? summary.sinceDay : '';
     const until = typeof summary.untilDay === 'string' ? summary.untilDay : '';
     const spanDays =
@@ -197,7 +216,7 @@ function pickBestSummaryEntry(cacheObj) {
         ? Math.max(0, isoToDayNum(until) - isoToDayNum(since) + 1)
         : 0;
     const readAtMs = Date.parse(summary.readAt || '') || 0;
-    candidates.push({ summary, spanDays, readAtMs });
+    candidates.push({ summary, spanDays, readAtMs, enabledProviders });
   }
 
   if (candidates.length === 0) return null;
@@ -208,7 +227,42 @@ function pickBestSummaryEntry(cacheObj) {
     if (b.readAtMs !== a.readAtMs) return b.readAtMs - a.readAtMs;
     return b.spanDays - a.spanDays;
   });
-  return candidates[0].summary;
+
+  // For each provider, take buckets from the freshest full-window entry where that provider was enabled
+  const mergedBuckets = [];
+  let latestReadAtMs = 0;
+  let latestReadAt = null;
+  let sinceDay = null;
+  let untilDay = null;
+
+  for (const prov of PROVIDERS) {
+    const match = candidates.find((c) => c.enabledProviders.has(prov));
+    if (!match) continue;
+    for (const b of match.summary.buckets) {
+      if (normalizeProvider(b?.provider) === prov) {
+        mergedBuckets.push(b);
+      }
+    }
+    if (match.readAtMs >= latestReadAtMs) {
+      latestReadAtMs = match.readAtMs;
+      latestReadAt = match.summary.readAt;
+    }
+    if (DATE_RE.test(match.summary.sinceDay || '')) {
+      if (!sinceDay || match.summary.sinceDay < sinceDay) sinceDay = match.summary.sinceDay;
+    }
+    if (DATE_RE.test(match.summary.untilDay || '')) {
+      if (!untilDay || match.summary.untilDay > untilDay) untilDay = match.summary.untilDay;
+    }
+  }
+
+  const base = candidates[0].summary;
+  return {
+    ...base,
+    readAt: latestReadAt || base.readAt,
+    sinceDay: sinceDay || base.sinceDay,
+    untilDay: untilDay || base.untilDay,
+    buckets: mergedBuckets.length > 0 ? mergedBuckets : base.buckets,
+  };
 }
 
 /**
