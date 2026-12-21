@@ -1,36 +1,56 @@
 {
   "schemaVersion": 1,
   "source": "t3-code",
-  "updatedAt": "2026-12-21T13:08:36.154Z",
+  "updatedAt": "2026-12-21T22:39:36.344Z",
   "scopeNote": "Live T3 Code usage across 2 environments",
   "environments": 2,
+  "environmentList": [
+    {
+      "id": "env_1",
+      "label": "Environment 1",
+      "updatedAt": "2026-12-21T22:39:35.779Z",
+      "activeDays": 103,
+      "sessions": 1852,
+      "costUsd": 7630.134621,
+      "totalTokens": 12840874945
+    },
+    {
+      "id": "env_2",
+      "label": "Environment 2",
+      "updatedAt": "2026-12-21T22:39:36.344Z",
+      "activeDays": 25,
+      "sessions": 376,
+      "costUsd": 4558.031938,
+      "totalTokens": 2674672872
+    }
+  ],
   "window": {
     "start": "2026-07-14",
-    "end": "2026-12-21"
+    "end": "2026-12-22"
   },
   "totals": {
-    "totalTokens": 14735210131,
-    "inputUncached": 434847737,
-    "inputCached": 14244140426,
-    "cacheWrite": 2511200,
-    "outputTokens": 52953982,
-    "reasoningTokens": 19120912,
-    "cacheHitRatePct": 97.02,
-    "apiCalls": 103812,
-    "sessions": 2053,
-    "activeDays": 112,
+    "totalTokens": 15515547817,
+    "inputUncached": 477790530,
+    "inputCached": 14969595324,
+    "cacheWrite": 6542253,
+    "outputTokens": 60862924,
+    "reasoningTokens": 22392208,
+    "cacheHitRatePct": 96.87,
+    "apiCalls": 108238,
+    "sessions": 2228,
+    "activeDays": 113,
     "longestStreakDays": 24,
-    "currentStreakDays": 9,
-    "costUsd": 11771.407777,
-    "cacheSavingsUsd": 91740.756083,
-    "costInputUsd": 2061.700501,
-    "costCacheReadUsd": 8159.535901,
-    "costCacheWriteUsd": 18.473514,
-    "costOutputUsd": 1531.69786,
-    "costStandardUsd": 3552.737757,
-    "costFastUsd": 8159.312412,
+    "currentStreakDays": 10,
+    "costUsd": 12188.166559,
+    "cacheSavingsUsd": 94100.800662,
+    "costInputUsd": 2196.63492,
+    "costCacheReadUsd": 8283.749529,
+    "costCacheWriteUsd": 50.721938,
+    "costOutputUsd": 1657.060171,
+    "costStandardUsd": 3955.151604,
+    "costFastUsd": 8173.657347,
     "costUltrafastUsd": 59.357608,
-    "speedPremiumUsd": 4120.585186,
+    "speedPremiumUsd": 4127.757653,
     "peakDay": {
       "date": "2026-11-15",
       "total": 708905836,
@@ -40,28 +60,28 @@
   "providers": {
     "codex": {
       "label": "Codex",
-      "totalTokens": 11920161392,
-      "inputUncached": 230932569,
-      "inputCached": 11656139735,
+      "totalTokens": 11930858285,
+      "inputUncached": 231341020,
+      "inputCached": 11666417083,
       "cacheWrite": 0,
-      "outputTokens": 32337968,
-      "reasoningTokens": 10486578,
+      "outputTokens": 32349062,
+      "reasoningTokens": 10486876,
       "cacheHitRatePct": 98.06,
-      "apiCalls": 88079,
-      "sessions": 1450,
+      "apiCalls": 88209,
+      "sessions": 1454,
       "activeDays": 105,
       "longestStreakDays": 24,
       "currentStreakDays": 3,
-      "costUsd": 10465.162353,
-      "cacheSavingsUsd": 84326.515879,
-      "costInputUsd": 1476.218175,
-      "costCacheReadUsd": 7767.912919,
+      "costUsd": 10479.516127,
+      "cacheSavingsUsd": 84480.566909,
+      "costInputUsd": 1481.621279,
+      "costCacheReadUsd": 7776.021623,
       "costCacheWriteUsd": 0,
-      "costOutputUsd": 1221.031258,
-      "costStandardUsd": 2246.492333,
-      "costFastUsd": 8159.312412,
+      "costOutputUsd": 1221.873224,
+      "costStandardUsd": 2246.501172,
+      "costFastUsd": 8173.657347,
       "costUltrafastUsd": 59.357608,
-      "speedPremiumUsd": 4120.585186,
+      "speedPremiumUsd": 4127.757653,
       "peakDay": {
         "date": "2026-11-15",
         "total": 708905836,
@@ -70,25 +90,25 @@
     },
     "antigravity": {
       "label": "Antigravity",
-      "totalTokens": 2714906620,
-      "inputUncached": 203913947,
-      "inputCached": 2491153028,
+      "totalTokens": 3361657416,
+      "inputUncached": 246446769,
+      "inputCached": 3088626112,
       "cacheWrite": 0,
-      "outputTokens": 19839645,
-      "reasoningTokens": 8179998,
-      "cacheHitRatePct": 92.43,
-      "apiCalls": 15152,
-      "sessions": 582,
-      "activeDays": 11,
-      "longestStreakDays": 9,
-      "currentStreakDays": 9,
-      "costUsd": 1251.651618,
-      "cacheSavingsUsd": 7045.042313,
-      "costInputUsd": 585.477693,
-      "costCacheReadUsd": 370.7917,
+      "outputTokens": 26584535,
+      "reasoningTokens": 10852720,
+      "cacheHitRatePct": 92.61,
+      "apiCalls": 18723,
+      "sessions": 731,
+      "activeDays": 12,
+      "longestStreakDays": 10,
+      "currentStreakDays": 10,
+      "costUsd": 1575.202069,
+      "cacheSavingsUsd": 8803.758891,
+      "costInputUsd": 715.002928,
+      "costCacheReadUsd": 463.355731,
       "costCacheWriteUsd": 0,
-      "costOutputUsd": 295.382225,
-      "costStandardUsd": 1251.651618,
+      "costOutputUsd": 396.84341,
+      "costStandardUsd": 1575.202069,
       "costFastUsd": 0,
       "costUltrafastUsd": 0,
       "speedPremiumUsd": 0,
@@ -100,32 +120,32 @@
     },
     "claude": {
       "label": "Claude Code",
-      "totalTokens": 100142119,
-      "inputUncached": 1221,
-      "inputCached": 96847663,
-      "cacheWrite": 2511200,
-      "outputTokens": 776369,
-      "reasoningTokens": 454336,
-      "cacheHitRatePct": 97.47,
-      "apiCalls": 581,
-      "sessions": 21,
-      "activeDays": 6,
-      "longestStreakDays": 2,
-      "currentStreakDays": 2,
-      "costUsd": 54.593806,
-      "cacheSavingsUsd": 369.197891,
-      "costInputUsd": 0.004633,
-      "costCacheReadUsd": 20.831282,
-      "costCacheWriteUsd": 18.473514,
-      "costOutputUsd": 15.284377,
-      "costStandardUsd": 54.593806,
+      "totalTokens": 223032116,
+      "inputUncached": 2741,
+      "inputCached": 214552129,
+      "cacheWrite": 6542253,
+      "outputTokens": 1929327,
+      "reasoningTokens": 1052612,
+      "cacheHitRatePct": 97.04,
+      "apiCalls": 1306,
+      "sessions": 43,
+      "activeDays": 7,
+      "longestStreakDays": 3,
+      "currentStreakDays": 3,
+      "costUsd": 133.448363,
+      "cacheSavingsUsd": 816.474862,
+      "costInputUsd": 0.010713,
+      "costCacheReadUsd": 44.372175,
+      "costCacheWriteUsd": 50.721938,
+      "costOutputUsd": 38.343537,
+      "costStandardUsd": 133.448363,
       "costFastUsd": 0,
       "costUltrafastUsd": 0,
       "speedPremiumUsd": 0,
       "peakDay": {
-        "date": "2026-12-20",
-        "total": 68100675,
-        "costUsd": 30.235238
+        "date": "2026-12-21",
+        "total": 105292533,
+        "costUsd": 67.248145
       }
     }
   },
@@ -169,6 +189,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 7589231,
+            "inputUncached": 182592,
+            "inputCached": 7354641,
+            "cacheWrite": 0,
+            "output": 51998,
+            "reasoning": 7648,
+            "calls": 138,
+            "sessions": 10,
+            "costUsd": 3.07511,
+            "cacheSavingsUsd": 16.547942,
+            "costInputUsd": 0.45648,
+            "costCacheReadUsd": 1.83866,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.77997,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -209,6 +252,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 7427073,
+            "inputUncached": 179065,
+            "inputCached": 7212572,
+            "cacheWrite": 0,
+            "output": 35436,
+            "reasoning": 7501,
+            "calls": 97,
+            "sessions": 10,
+            "costUsd": 2.782346,
+            "cacheSavingsUsd": 16.228287,
+            "costInputUsd": 0.447663,
+            "costCacheReadUsd": 1.803143,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.53154,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -251,6 +317,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 43367926,
+            "inputUncached": 1047597,
+            "inputCached": 42196311,
+            "cacheWrite": 0,
+            "output": 121299,
+            "reasoning": 43881,
+            "calls": 343,
+            "sessions": 10,
+            "costUsd": 14.987555,
+            "cacheSavingsUsd": 94.9417,
+            "costInputUsd": 2.618992,
+            "costCacheReadUsd": 10.549078,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.819485,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -291,6 +380,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 27025539,
+            "inputUncached": 652585,
+            "inputCached": 26285557,
+            "cacheWrite": 0,
+            "output": 87397,
+            "reasoning": 27335,
+            "calls": 268,
+            "sessions": 10,
+            "costUsd": 9.513807,
+            "cacheSavingsUsd": 59.142503,
+            "costInputUsd": 1.631463,
+            "costCacheReadUsd": 6.571389,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.310955,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -333,6 +445,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 10779080,
+            "inputUncached": 259881,
+            "inputCached": 10467769,
+            "cacheWrite": 0,
+            "output": 51430,
+            "reasoning": 10886,
+            "calls": 173,
+            "sessions": 10,
+            "costUsd": 4.038095,
+            "cacheSavingsUsd": 23.55248,
+            "costInputUsd": 0.649703,
+            "costCacheReadUsd": 2.616942,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.77145,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -373,6 +508,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 32875249,
+            "inputUncached": 793328,
+            "inputCached": 31954570,
+            "cacheWrite": 0,
+            "output": 127351,
+            "reasoning": 33230,
+            "calls": 299,
+            "sessions": 10,
+            "costUsd": 11.882228,
+            "cacheSavingsUsd": 71.897783,
+            "costInputUsd": 1.98332,
+            "costCacheReadUsd": 7.988643,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.910265,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -415,6 +573,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 3698364,
+            "inputUncached": 88769,
+            "inputCached": 3575546,
+            "cacheWrite": 0,
+            "output": 34049,
+            "reasoning": 3718,
+            "calls": 83,
+            "sessions": 10,
+            "costUsd": 1.626545,
+            "cacheSavingsUsd": 8.044979,
+            "costInputUsd": 0.221923,
+            "costCacheReadUsd": 0.893887,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.510735,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -455,6 +636,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 19780880,
+            "inputUncached": 477420,
+            "inputCached": 19230072,
+            "cacheWrite": 0,
+            "output": 73388,
+            "reasoning": 19998,
+            "calls": 200,
+            "sessions": 10,
+            "costUsd": 7.101888,
+            "cacheSavingsUsd": 43.267662,
+            "costInputUsd": 1.19355,
+            "costCacheReadUsd": 4.807518,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.10082,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -497,6 +701,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 2355701,
+            "inputUncached": 56772,
+            "inputCached": 2286709,
+            "cacheWrite": 0,
+            "output": 12220,
+            "reasoning": 2378,
+            "calls": 39,
+            "sessions": 10,
+            "costUsd": 0.896907,
+            "cacheSavingsUsd": 5.145095,
+            "costInputUsd": 0.14193,
+            "costCacheReadUsd": 0.571677,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.1833,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -537,6 +764,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 310809,
+            "inputUncached": 7473,
+            "inputCached": 301022,
+            "cacheWrite": 0,
+            "output": 2314,
+            "reasoning": 313,
+            "calls": 3,
+            "sessions": 10,
+            "costUsd": 0.128648,
+            "cacheSavingsUsd": 0.6773,
+            "costInputUsd": 0.018682,
+            "costCacheReadUsd": 0.075256,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.03471,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -579,6 +829,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 31791953,
+            "inputUncached": 767967,
+            "inputCached": 30933071,
+            "cacheWrite": 0,
+            "output": 64756,
+            "reasoning": 32168,
+            "calls": 266,
+            "sessions": 10,
+            "costUsd": 10.624526,
+            "cacheSavingsUsd": 69.59941,
+            "costInputUsd": 1.919918,
+            "costCacheReadUsd": 7.733268,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.97134,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -619,6 +892,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 78073364,
+            "inputUncached": 1885942,
+            "inputCached": 75964158,
+            "cacheWrite": 0,
+            "output": 196600,
+            "reasoning": 78997,
+            "calls": 680,
+            "sessions": 10,
+            "costUsd": 26.654895,
+            "cacheSavingsUsd": 170.919356,
+            "costInputUsd": 4.714855,
+            "costCacheReadUsd": 18.99104,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.949,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -661,6 +957,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 12130918,
+            "inputUncached": 293035,
+            "inputCached": 11803193,
+            "cacheWrite": 0,
+            "output": 31323,
+            "reasoning": 12274,
+            "calls": 122,
+            "sessions": 10,
+            "costUsd": 4.153231,
+            "cacheSavingsUsd": 26.557184,
+            "costInputUsd": 0.732588,
+            "costCacheReadUsd": 2.950798,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.469845,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -701,6 +1020,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 36786609,
+            "inputUncached": 888618,
+            "inputCached": 35792793,
+            "cacheWrite": 0,
+            "output": 81710,
+            "reasoning": 37222,
+            "calls": 284,
+            "sessions": 10,
+            "costUsd": 12.395393,
+            "cacheSavingsUsd": 80.533784,
+            "costInputUsd": 2.221545,
+            "costCacheReadUsd": 8.948198,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.22565,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -743,6 +1085,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 3937216,
+            "inputUncached": 95039,
+            "inputCached": 3828097,
+            "cacheWrite": 0,
+            "output": 14080,
+            "reasoning": 3981,
+            "calls": 62,
+            "sessions": 10,
+            "costUsd": 1.405822,
+            "cacheSavingsUsd": 8.613218,
+            "costInputUsd": 0.237598,
+            "costCacheReadUsd": 0.957024,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.2112,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -783,6 +1148,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 8081560,
+            "inputUncached": 194959,
+            "inputCached": 7852777,
+            "cacheWrite": 0,
+            "output": 33824,
+            "reasoning": 8166,
+            "calls": 115,
+            "sessions": 10,
+            "costUsd": 2.957952,
+            "cacheSavingsUsd": 17.668748,
+            "costInputUsd": 0.487398,
+            "costCacheReadUsd": 1.963194,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.50736,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -825,6 +1213,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 11662145,
+            "inputUncached": 281613,
+            "inputCached": 11343122,
+            "cacheWrite": 0,
+            "output": 37410,
+            "reasoning": 11796,
+            "calls": 115,
+            "sessions": 10,
+            "costUsd": 4.100964,
+            "cacheSavingsUsd": 25.522024,
+            "costInputUsd": 0.704033,
+            "costCacheReadUsd": 2.835781,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.56115,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -866,6 +1277,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 83314382,
+            "inputUncached": 2012544,
+            "inputCached": 81063586,
+            "cacheWrite": 0,
+            "output": 213769,
+            "reasoning": 84300,
+            "calls": 693,
+            "sessions": 10,
+            "costUsd": 28.503792,
+            "cacheSavingsUsd": 182.393069,
+            "costInputUsd": 5.03136,
+            "costCacheReadUsd": 20.265897,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.206535,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -906,6 +1340,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 47977612,
+            "inputUncached": 1158215,
+            "inputCached": 46651918,
+            "cacheWrite": 0,
+            "output": 167479,
+            "reasoning": 48514,
+            "calls": 399,
+            "sessions": 10,
+            "costUsd": 17.070703,
+            "cacheSavingsUsd": 104.966816,
+            "costInputUsd": 2.895538,
+            "costCacheReadUsd": 11.66298,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.512185,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -967,6 +1424,48 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 23258076,
+            "inputUncached": 561823,
+            "inputCached": 22629743,
+            "cacheWrite": 0,
+            "output": 48672,
+            "reasoning": 23533,
+            "calls": 173,
+            "sessions": 10,
+            "costUsd": 7.792074,
+            "cacheSavingsUsd": 50.916922,
+            "costInputUsd": 1.404558,
+            "costCacheReadUsd": 5.657436,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.73008,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 1341148,
+            "inputUncached": 22,
+            "inputCached": 1303586,
+            "cacheWrite": 29067,
+            "output": 2807,
+            "reasoning": 2807,
+            "calls": 10,
+            "sessions": 3,
+            "costUsd": 0.542248,
+            "cacheSavingsUsd": 3.519682,
+            "costInputUsd": 0.000066,
+            "costCacheReadUsd": 0.391076,
+            "costCacheWriteUsd": 0.109001,
+            "costOutputUsd": 0.042105,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1007,6 +1506,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 35130588,
+            "inputUncached": 848615,
+            "inputCached": 34181511,
+            "cacheWrite": 0,
+            "output": 96013,
+            "reasoning": 35546,
+            "calls": 277,
+            "sessions": 10,
+            "costUsd": 12.107111,
+            "cacheSavingsUsd": 76.9084,
+            "costInputUsd": 2.121538,
+            "costCacheReadUsd": 8.545378,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.440195,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1049,6 +1571,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 49408,
+            "inputUncached": 1194,
+            "inputCached": 48073,
+            "cacheWrite": 0,
+            "output": 58,
+            "reasoning": 50,
+            "calls": 2,
+            "sessions": 10,
+            "costUsd": 0.015873,
+            "cacheSavingsUsd": 0.108164,
+            "costInputUsd": 0.002985,
+            "costCacheReadUsd": 0.012018,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00087,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1089,6 +1634,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 29047179,
+            "inputUncached": 701664,
+            "inputCached": 28262449,
+            "cacheWrite": 0,
+            "output": 82343,
+            "reasoning": 29391,
+            "calls": 248,
+            "sessions": 10,
+            "costUsd": 10.054917,
+            "cacheSavingsUsd": 63.59051,
+            "costInputUsd": 1.75416,
+            "costCacheReadUsd": 7.065612,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.235145,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1131,6 +1699,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 138602544,
+            "inputUncached": 3348087,
+            "inputCached": 134858100,
+            "cacheWrite": 0,
+            "output": 349697,
+            "reasoning": 140242,
+            "calls": 1044,
+            "sessions": 10,
+            "costUsd": 47.330198,
+            "cacheSavingsUsd": 303.430725,
+            "costInputUsd": 8.370218,
+            "costCacheReadUsd": 33.714525,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 5.245455,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1171,6 +1762,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 623044,
+            "inputUncached": 15023,
+            "inputCached": 605115,
+            "cacheWrite": 0,
+            "output": 2906,
+            "reasoning": 629,
+            "calls": 14,
+            "sessions": 10,
+            "costUsd": 0.232427,
+            "cacheSavingsUsd": 1.361509,
+            "costInputUsd": 0.037558,
+            "costCacheReadUsd": 0.151279,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.04359,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1213,6 +1827,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 372426,
+            "inputUncached": 8928,
+            "inputCached": 359622,
+            "cacheWrite": 0,
+            "output": 3876,
+            "reasoning": 374,
+            "calls": 10,
+            "sessions": 10,
+            "costUsd": 0.170366,
+            "cacheSavingsUsd": 0.80915,
+            "costInputUsd": 0.02232,
+            "costCacheReadUsd": 0.089906,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.05814,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1253,6 +1890,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 56247219,
+            "inputUncached": 1358021,
+            "inputCached": 54699917,
+            "cacheWrite": 0,
+            "output": 189281,
+            "reasoning": 56884,
+            "calls": 451,
+            "sessions": 10,
+            "costUsd": 19.909247,
+            "cacheSavingsUsd": 123.074813,
+            "costInputUsd": 3.395053,
+            "costCacheReadUsd": 13.674979,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.839215,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1295,6 +1955,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 53686463,
+            "inputUncached": 1296801,
+            "inputCached": 52234064,
+            "cacheWrite": 0,
+            "output": 155598,
+            "reasoning": 54319,
+            "calls": 433,
+            "sessions": 10,
+            "costUsd": 18.634489,
+            "cacheSavingsUsd": 117.526644,
+            "costInputUsd": 3.242003,
+            "costCacheReadUsd": 13.058516,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.33397,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1335,6 +2018,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 182305091,
+            "inputUncached": 4400182,
+            "inputCached": 177235596,
+            "cacheWrite": 0,
+            "output": 669313,
+            "reasoning": 184312,
+            "calls": 1649,
+            "sessions": 10,
+            "costUsd": 65.349049,
+            "cacheSavingsUsd": 398.780091,
+            "costInputUsd": 11.000455,
+            "costCacheReadUsd": 44.308899,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 10.039695,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1377,6 +2083,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 155716982,
+            "inputUncached": 3756301,
+            "inputCached": 151300619,
+            "cacheWrite": 0,
+            "output": 660062,
+            "reasoning": 157341,
+            "calls": 1460,
+            "sessions": 10,
+            "costUsd": 57.116838,
+            "cacheSavingsUsd": 340.426393,
+            "costInputUsd": 9.390753,
+            "costCacheReadUsd": 37.825155,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 9.90093,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1417,6 +2146,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 54944050,
+            "inputUncached": 1326069,
+            "inputCached": 53412921,
+            "cacheWrite": 0,
+            "output": 205060,
+            "reasoning": 55545,
+            "calls": 600,
+            "sessions": 10,
+            "costUsd": 19.744303,
+            "cacheSavingsUsd": 120.179072,
+            "costInputUsd": 3.315173,
+            "costCacheReadUsd": 13.35323,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.0759,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1459,6 +2211,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 77082100,
+            "inputUncached": 1858941,
+            "inputCached": 74876580,
+            "cacheWrite": 0,
+            "output": 346579,
+            "reasoning": 77866,
+            "calls": 847,
+            "sessions": 10,
+            "costUsd": 28.565183,
+            "cacheSavingsUsd": 168.472305,
+            "costInputUsd": 4.647353,
+            "costCacheReadUsd": 18.719145,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 5.198685,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1499,6 +2274,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 57559714,
+            "inputUncached": 1390414,
+            "inputCached": 56004698,
+            "cacheWrite": 0,
+            "output": 161031,
+            "reasoning": 58241,
+            "calls": 507,
+            "sessions": 10,
+            "costUsd": 19.892675,
+            "cacheSavingsUsd": 126.010571,
+            "costInputUsd": 3.476035,
+            "costCacheReadUsd": 14.001175,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.415465,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1541,6 +2339,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 30508948,
+            "inputUncached": 736975,
+            "inputCached": 29684728,
+            "cacheWrite": 0,
+            "output": 50330,
+            "reasoning": 30870,
+            "calls": 219,
+            "sessions": 10,
+            "costUsd": 10.01857,
+            "cacheSavingsUsd": 66.790638,
+            "costInputUsd": 1.842438,
+            "costCacheReadUsd": 7.421182,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.75495,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1581,6 +2402,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 17921231,
+            "inputUncached": 432659,
+            "inputCached": 17427120,
+            "cacheWrite": 0,
+            "output": 61452,
+            "reasoning": 18123,
+            "calls": 184,
+            "sessions": 10,
+            "costUsd": 6.360208,
+            "cacheSavingsUsd": 39.21102,
+            "costInputUsd": 1.081648,
+            "costCacheReadUsd": 4.35678,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.92178,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1623,6 +2467,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 42892143,
+            "inputUncached": 1035166,
+            "inputCached": 41695618,
+            "cacheWrite": 0,
+            "output": 161359,
+            "reasoning": 43360,
+            "calls": 399,
+            "sessions": 10,
+            "costUsd": 15.432205,
+            "cacheSavingsUsd": 93.815141,
+            "costInputUsd": 2.587915,
+            "costCacheReadUsd": 10.423905,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.420385,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1663,6 +2530,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 48475937,
+            "inputUncached": 1165072,
+            "inputCached": 46928111,
+            "cacheWrite": 0,
+            "output": 382754,
+            "reasoning": 48802,
+            "calls": 751,
+            "sessions": 10,
+            "costUsd": 20.386018,
+            "cacheSavingsUsd": 105.58825,
+            "costInputUsd": 2.91268,
+            "costCacheReadUsd": 11.732028,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 5.74131,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1705,6 +2595,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 686703027,
+            "inputUncached": 16578494,
+            "inputCached": 667767679,
+            "cacheWrite": 0,
+            "output": 2356854,
+            "reasoning": 694428,
+            "calls": 4955,
+            "sessions": 10,
+            "costUsd": 243.740965,
+            "cacheSavingsUsd": 1502.477278,
+            "costInputUsd": 41.446235,
+            "costCacheReadUsd": 166.94192,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 35.35281,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1745,6 +2658,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 1312711300,
+            "inputUncached": 31709890,
+            "inputCached": 1277247490,
+            "cacheWrite": 0,
+            "output": 3378151,
+            "reasoning": 1328240,
+            "calls": 5596,
+            "sessions": 10,
+            "costUsd": 449.258863,
+            "cacheSavingsUsd": 2873.806853,
+            "costInputUsd": 79.274725,
+            "costCacheReadUsd": 319.311873,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 50.672265,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1787,6 +2723,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 204700148,
+            "inputUncached": 4938013,
+            "inputCached": 198898971,
+            "cacheWrite": 0,
+            "output": 863164,
+            "reasoning": 206840,
+            "calls": 1675,
+            "sessions": 10,
+            "costUsd": 75.017235,
+            "cacheSavingsUsd": 447.522685,
+            "costInputUsd": 12.345032,
+            "costCacheReadUsd": 49.724743,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 12.94746,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1827,6 +2786,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 59928406,
+            "inputUncached": 1446845,
+            "inputCached": 58277698,
+            "cacheWrite": 0,
+            "output": 203863,
+            "reasoning": 60604,
+            "calls": 507,
+            "sessions": 10,
+            "costUsd": 21.244482,
+            "cacheSavingsUsd": 131.124821,
+            "costInputUsd": 3.617112,
+            "costCacheReadUsd": 14.569425,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.057945,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1869,6 +2851,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 174939297,
+            "inputUncached": 4225838,
+            "inputCached": 170213190,
+            "cacheWrite": 0,
+            "output": 342300,
+            "reasoning": 177009,
+            "calls": 1356,
+            "sessions": 10,
+            "costUsd": 58.252393,
+            "cacheSavingsUsd": 382.979678,
+            "costInputUsd": 10.564595,
+            "costCacheReadUsd": 42.553298,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 5.1345,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1909,6 +2914,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 14703288,
+            "inputUncached": 354911,
+            "inputCached": 14295529,
+            "cacheWrite": 0,
+            "output": 52848,
+            "reasoning": 14866,
+            "calls": 134,
+            "sessions": 10,
+            "costUsd": 5.25388,
+            "cacheSavingsUsd": 32.16494,
+            "costInputUsd": 0.887277,
+            "costCacheReadUsd": 3.573882,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.79272,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -1951,6 +2979,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 61237350,
+            "inputUncached": 1475708,
+            "inputCached": 59440261,
+            "cacheWrite": 0,
+            "output": 321381,
+            "reasoning": 61813,
+            "calls": 650,
+            "sessions": 10,
+            "costUsd": 23.37005,
+            "cacheSavingsUsd": 133.740587,
+            "costInputUsd": 3.68927,
+            "costCacheReadUsd": 14.860065,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 4.820715,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -1991,6 +3042,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 288805898,
+            "inputUncached": 6973517,
+            "inputCached": 280887371,
+            "cacheWrite": 0,
+            "output": 945010,
+            "reasoning": 292101,
+            "calls": 2370,
+            "sessions": 10,
+            "costUsd": 101.830786,
+            "cacheSavingsUsd": 631.996585,
+            "costInputUsd": 17.433793,
+            "costCacheReadUsd": 70.221843,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 14.17515,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -2033,6 +3107,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 35013937,
+            "inputUncached": 845184,
+            "inputCached": 34043315,
+            "cacheWrite": 0,
+            "output": 125438,
+            "reasoning": 35402,
+            "calls": 383,
+            "sessions": 10,
+            "costUsd": 12.505359,
+            "cacheSavingsUsd": 76.597459,
+            "costInputUsd": 2.11296,
+            "costCacheReadUsd": 8.510829,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.88157,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -2073,6 +3170,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 2175049,
+            "inputUncached": 52353,
+            "inputCached": 2108747,
+            "cacheWrite": 0,
+            "output": 13949,
+            "reasoning": 2193,
+            "calls": 43,
+            "sessions": 10,
+            "costUsd": 0.867304,
+            "cacheSavingsUsd": 4.744681,
+            "costInputUsd": 0.130882,
+            "costCacheReadUsd": 0.527187,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.209235,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -2115,6 +3235,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 48460717,
+            "inputUncached": 1170086,
+            "inputCached": 47130082,
+            "cacheWrite": 0,
+            "output": 160549,
+            "reasoning": 49012,
+            "calls": 434,
+            "sessions": 10,
+            "costUsd": 17.115971,
+            "cacheSavingsUsd": 106.042685,
+            "costInputUsd": 2.925215,
+            "costCacheReadUsd": 11.782521,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.408235,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -2155,6 +3298,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 47040008,
+            "inputUncached": 1134936,
+            "inputCached": 45714246,
+            "cacheWrite": 0,
+            "output": 190826,
+            "reasoning": 47539,
+            "calls": 433,
+            "sessions": 10,
+            "costUsd": 17.128292,
+            "cacheSavingsUsd": 102.857054,
+            "costInputUsd": 2.83734,
+            "costCacheReadUsd": 11.428562,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.86239,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -2197,6 +3363,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 6621836,
+            "inputUncached": 159957,
+            "inputCached": 6442942,
+            "cacheWrite": 0,
+            "output": 18674,
+            "reasoning": 6700,
+            "calls": 60,
+            "sessions": 10,
+            "costUsd": 2.290739,
+            "cacheSavingsUsd": 14.49662,
+            "costInputUsd": 0.399893,
+            "costCacheReadUsd": 1.610736,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.28011,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -2237,6 +3426,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 5724489,
+            "inputUncached": 137754,
+            "inputCached": 5548605,
+            "cacheWrite": 0,
+            "output": 38130,
+            "reasoning": 5770,
+            "calls": 119,
+            "sessions": 10,
+            "costUsd": 2.303486,
+            "cacheSavingsUsd": 12.484361,
+            "costInputUsd": 0.344385,
+            "costCacheReadUsd": 1.387151,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.57195,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -2279,6 +3491,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 1304344,
+            "inputUncached": 31223,
+            "inputCached": 1257655,
+            "cacheWrite": 0,
+            "output": 15466,
+            "reasoning": 1308,
+            "calls": 38,
+            "sessions": 10,
+            "costUsd": 0.624462,
+            "cacheSavingsUsd": 2.829724,
+            "costInputUsd": 0.078058,
+            "costCacheReadUsd": 0.314414,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.23199,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -2319,6 +3554,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 28526540,
+            "inputUncached": 689045,
+            "inputCached": 27754166,
+            "cacheWrite": 0,
+            "output": 83329,
+            "reasoning": 28862,
+            "calls": 289,
+            "sessions": 10,
+            "costUsd": 9.91109,
+            "cacheSavingsUsd": 62.446874,
+            "costInputUsd": 1.722613,
+            "costCacheReadUsd": 6.938542,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.249935,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -2361,6 +3619,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 4.188404
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 16072215,
+            "inputUncached": 732247,
+            "inputCached": 15269504,
+            "cacheWrite": 0,
+            "output": 70464,
+            "reasoning": 36951,
+            "calls": 172,
+            "sessions": 3,
+            "costUsd": 20.520058,
+            "cacheSavingsUsd": 85.96247,
+            "costInputUsd": 7.648472,
+            "costCacheReadUsd": 9.551386,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.3202,
+            "costFastUsd": 8.376808,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 4.188404
+          }
+        }
       }
     },
     {
@@ -2401,6 +3682,29 @@
           "costFastUsd": 15.153495,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 8.933989
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 10039875,
+            "inputUncached": 622980,
+            "inputCached": 9369600,
+            "cacheWrite": 0,
+            "output": 47295,
+            "reasoning": 14328,
+            "calls": 145,
+            "sessions": 4,
+            "costUsd": 15.579546,
+            "cacheSavingsUsd": 74.904544,
+            "costInputUsd": 5.603905,
+            "costCacheReadUsd": 7.497696,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.477945,
+            "costFastUsd": 15.153495,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 8.933989
+          }
         }
       }
     },
@@ -2443,6 +3747,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 2.478819
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 81341935,
+            "inputUncached": 3200172,
+            "inputCached": 77845248,
+            "cacheWrite": 0,
+            "output": 296515,
+            "reasoning": 104561,
+            "calls": 853,
+            "sessions": 20,
+            "costUsd": 19.628838,
+            "cacheSavingsUsd": 166.976742,
+            "costInputUsd": 7.208628,
+            "costCacheReadUsd": 8.78825,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.63196,
+            "costFastUsd": 4.957638,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 2.478819
+          }
+        }
       }
     },
     {
@@ -2483,6 +3810,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 109518944,
+            "inputUncached": 3543583,
+            "inputCached": 105645952,
+            "cacheWrite": 0,
+            "output": 329409,
+            "reasoning": 134380,
+            "calls": 967,
+            "sessions": 15,
+            "costUsd": 20.945851,
+            "cacheSavingsUsd": 200.727309,
+            "costInputUsd": 7.087166,
+            "costCacheReadUsd": 10.564595,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.29409,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -2525,6 +3875,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 6251169,
+            "inputUncached": 214993,
+            "inputCached": 6025728,
+            "cacheWrite": 0,
+            "output": 10448,
+            "reasoning": 3170,
+            "calls": 78,
+            "sessions": 3,
+            "costUsd": 1.137039,
+            "cacheSavingsUsd": 11.448883,
+            "costInputUsd": 0.429986,
+            "costCacheReadUsd": 0.602573,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.10448,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -2565,6 +3938,29 @@
           "costFastUsd": 184.615923,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 92.307962
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 295290062,
+            "inputUncached": 7235682,
+            "inputCached": 286883200,
+            "cacheWrite": 0,
+            "output": 1171180,
+            "reasoning": 398757,
+            "calls": 2993,
+            "sessions": 54,
+            "costUsd": 201.917431,
+            "cacheSavingsUsd": 1656.264282,
+            "costInputUsd": 34.53319,
+            "costCacheReadUsd": 138.846886,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 28.537355,
+            "costFastUsd": 184.615923,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 92.307962
+          }
         }
       }
     },
@@ -2607,6 +4003,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 221.652754
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 474631768,
+            "inputUncached": 10186099,
+            "inputCached": 462485888,
+            "cacheWrite": 0,
+            "output": 1959781,
+            "reasoning": 726289,
+            "calls": 4637,
+            "sessions": 68,
+            "costUsd": 443.63773,
+            "cacheSavingsUsd": 3419.743142,
+            "costInputUsd": 71.41366,
+            "costCacheReadUsd": 303.39209,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 68.83198,
+            "costFastUsd": 443.305507,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 221.652754
+          }
+        }
       }
     },
     {
@@ -2647,6 +4066,29 @@
           "costFastUsd": 50.140837,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 25.070418
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 48886384,
+            "inputUncached": 696830,
+            "inputCached": 48041216,
+            "cacheWrite": 0,
+            "output": 148338,
+            "reasoning": 86953,
+            "calls": 375,
+            "sessions": 11,
+            "costUsd": 50.195404,
+            "cacheSavingsUsd": 422.9168,
+            "costInputUsd": 4.081604,
+            "costCacheReadUsd": 40.0912,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 6.0226,
+            "costFastUsd": 50.140837,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 25.070418
+          }
         }
       }
     },
@@ -2689,6 +4131,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0.410048
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 1673403,
+            "inputUncached": 28084,
+            "inputCached": 1642496,
+            "cacheWrite": 0,
+            "output": 2823,
+            "reasoning": 1988,
+            "calls": 6,
+            "sessions": 1,
+            "costUsd": 0.820096,
+            "cacheSavingsUsd": 10.496998,
+            "costInputUsd": 0.186632,
+            "costCacheReadUsd": 0.552474,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.08099,
+            "costFastUsd": 0.820096,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.410048
+          }
+        }
       }
     },
     {
@@ -2729,6 +4194,29 @@
           "costFastUsd": 5.368854,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 2.684427
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 16611199,
+            "inputUncached": 592927,
+            "inputCached": 15990400,
+            "cacheWrite": 0,
+            "output": 27872,
+            "reasoning": 8192,
+            "calls": 148,
+            "sessions": 5,
+            "costUsd": 5.748041,
+            "cacheSavingsUsd": 59.664013,
+            "costInputUsd": 2.07589,
+            "costCacheReadUsd": 3.140211,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.53194,
+            "costFastUsd": 5.368854,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 2.684427
+          }
         }
       }
     },
@@ -2771,6 +4259,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 228.012353
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 398848661,
+            "inputUncached": 5732577,
+            "inputCached": 391980928,
+            "cacheWrite": 0,
+            "output": 1135156,
+            "reasoning": 419550,
+            "calls": 2564,
+            "sessions": 27,
+            "costUsd": 458.926266,
+            "cacheSavingsUsd": 3594.17193,
+            "costInputUsd": 60.245228,
+            "costCacheReadUsd": 333.753318,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 64.92772,
+            "costFastUsd": 456.024707,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 228.012353
+          }
+        }
       }
     },
     {
@@ -2811,6 +4322,29 @@
           "costFastUsd": 1022.028811,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 511.014406
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 564479221,
+            "inputUncached": 10057484,
+            "inputCached": 552731520,
+            "cacheWrite": 0,
+            "output": 1690217,
+            "reasoning": 654785,
+            "calls": 3725,
+            "sessions": 25,
+            "costUsd": 1052.220044,
+            "cacheSavingsUsd": 7187.778906,
+            "costInputUsd": 138.398152,
+            "costCacheReadUsd": 774.708902,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 139.11299,
+            "costFastUsd": 1022.028811,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 511.014406
+          }
         }
       }
     },
@@ -2853,6 +4387,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 28.221917
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 132700,
+            "inputUncached": 66776,
+            "inputCached": 65792,
+            "cacheWrite": 0,
+            "output": 132,
+            "reasoning": 0,
+            "calls": 4,
+            "sessions": 2,
+            "costUsd": 0.282902,
+            "cacheSavingsUsd": 0.25001,
+            "costInputUsd": 0.267104,
+            "costCacheReadUsd": 0.013158,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00264,
+            "costFastUsd": 0.282902,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.141451
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 45440001,
+            "inputUncached": 986593,
+            "inputCached": 44337024,
+            "cacheWrite": 0,
+            "output": 116384,
+            "reasoning": 31552,
+            "calls": 337,
+            "sessions": 5,
+            "costUsd": 56.196894,
+            "cacheSavingsUsd": 397.522662,
+            "costInputUsd": 12.420154,
+            "costCacheReadUsd": 37.91337,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 5.86337,
+            "costFastUsd": 56.160932,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 28.080466
+          }
+        }
       }
     },
     {
@@ -2893,6 +4471,50 @@
           "costFastUsd": 9.740964,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 4.870482
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 3123919,
+            "inputUncached": 95831,
+            "inputCached": 3023872,
+            "cacheWrite": 0,
+            "output": 4216,
+            "reasoning": 802,
+            "calls": 46,
+            "sessions": 2,
+            "costUsd": 4.783842,
+            "cacheSavingsUsd": 29.052288,
+            "costInputUsd": 1.32021,
+            "costCacheReadUsd": 3.228032,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.2356,
+            "costFastUsd": 1.18172,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.59086
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 43195678,
+            "inputUncached": 1414834,
+            "inputCached": 41634304,
+            "cacheWrite": 0,
+            "output": 146540,
+            "reasoning": 54200,
+            "calls": 418,
+            "sessions": 13,
+            "costUsd": 30.109059,
+            "cacheSavingsUsd": 200.99054,
+            "costInputUsd": 7.165119,
+            "costCacheReadUsd": 18.749108,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 4.194832,
+            "costFastUsd": 8.559244,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 4.279622
+          }
         }
       }
     },
@@ -2935,6 +4557,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 25.745438
         }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 36134978,
+            "inputUncached": 923098,
+            "inputCached": 35056896,
+            "cacheWrite": 0,
+            "output": 154984,
+            "reasoning": 63026,
+            "calls": 369,
+            "sessions": 7,
+            "costUsd": 52.538896,
+            "cacheSavingsUsd": 313.320384,
+            "costInputUsd": 8.49692,
+            "costCacheReadUsd": 34.813376,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 9.2286,
+            "costFastUsd": 51.490876,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 25.745438
+          }
+        }
       }
     },
     {
@@ -2975,6 +4620,50 @@
           "costFastUsd": 46.03091,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 23.015455
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 136764,
+            "inputUncached": 13256,
+            "inputCached": 122880,
+            "cacheWrite": 0,
+            "output": 628,
+            "reasoning": 0,
+            "calls": 4,
+            "sessions": 1,
+            "costUsd": 0.04508,
+            "cacheSavingsUsd": 0.233472,
+            "costInputUsd": 0.026512,
+            "costCacheReadUsd": 0.012288,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00628,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 24093703,
+            "inputUncached": 1174975,
+            "inputCached": 22832768,
+            "cacheWrite": 0,
+            "output": 85960,
+            "reasoning": 36353,
+            "calls": 210,
+            "sessions": 3,
+            "costUsd": 46.539064,
+            "cacheSavingsUsd": 198.202522,
+            "costInputUsd": 20.068884,
+            "costCacheReadUsd": 22.022502,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 4.447678,
+            "costFastUsd": 46.03091,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 23.015455
+          }
         }
       }
     },
@@ -3017,6 +4706,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 12.76192
         }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 16649022,
+            "inputUncached": 921007,
+            "inputCached": 15641984,
+            "cacheWrite": 0,
+            "output": 86031,
+            "reasoning": 40110,
+            "calls": 100,
+            "sessions": 3,
+            "costUsd": 25.523839,
+            "cacheSavingsUsd": 111.591142,
+            "costInputUsd": 10.793219,
+            "costCacheReadUsd": 11.036954,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.693666,
+            "costFastUsd": 25.523839,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 12.76192
+          }
+        }
       }
     },
     {
@@ -3057,6 +4769,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 123890120,
+            "inputUncached": 2375377,
+            "inputCached": 121116032,
+            "cacheWrite": 0,
+            "output": 398711,
+            "reasoning": 103083,
+            "calls": 721,
+            "sessions": 7,
+            "costUsd": 88.439247,
+            "cacheSavingsUsd": 649.85673,
+            "costInputUsd": 14.598874,
+            "costCacheReadUsd": 60.113958,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 13.726415,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -3099,6 +4834,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 36.094553
         }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 119316906,
+            "inputUncached": 2922072,
+            "inputCached": 115792640,
+            "cacheWrite": 0,
+            "output": 602194,
+            "reasoning": 210685,
+            "calls": 1042,
+            "sessions": 34,
+            "costUsd": 175.714794,
+            "cacheSavingsUsd": 1040.455296,
+            "costInputUsd": 27.67724,
+            "costCacheReadUsd": 115.606144,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 32.43141,
+            "costFastUsd": 72.189106,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 36.094553
+          }
+        }
       }
     },
     {
@@ -3139,6 +4897,29 @@
           "costFastUsd": 33.86098,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 16.93049
+        }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 13721601,
+            "inputUncached": 534644,
+            "inputCached": 13109760,
+            "cacheWrite": 0,
+            "output": 77197,
+            "reasoning": 25125,
+            "calls": 122,
+            "sessions": 3,
+            "costUsd": 33.86098,
+            "cacheSavingsUsd": 164.9952,
+            "costInputUsd": 9.49236,
+            "costCacheReadUsd": 18.3328,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 6.03582,
+            "costFastUsd": 33.86098,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 16.93049
+          }
         }
       }
     },
@@ -3181,6 +4962,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 6.89759
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 260291,
+            "inputUncached": 114378,
+            "inputCached": 145536,
+            "cacheWrite": 0,
+            "output": 377,
+            "reasoning": 101,
+            "calls": 5,
+            "sessions": 2,
+            "costUsd": 0.459284,
+            "cacheSavingsUsd": 0.32151,
+            "costInputUsd": 0.437382,
+            "costCacheReadUsd": 0.016922,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00498,
+            "costFastUsd": 0.424408,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.212204
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 4315733,
+            "inputUncached": 170418,
+            "inputCached": 4128256,
+            "cacheWrite": 0,
+            "output": 17059,
+            "reasoning": 7982,
+            "calls": 37,
+            "sessions": 1,
+            "costUsd": 13.370772,
+            "cacheSavingsUsd": 74.308608,
+            "costInputUsd": 3.40836,
+            "costCacheReadUsd": 8.256512,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.7059,
+            "costFastUsd": 13.370772,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 6.685386
+          }
+        }
       }
     },
     {
@@ -3221,6 +5046,29 @@
           "costFastUsd": 203.88505,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 101.942525
+        }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 90085352,
+            "inputUncached": 2752689,
+            "inputCached": 87057664,
+            "cacheWrite": 0,
+            "output": 274999,
+            "reasoning": 93740,
+            "calls": 725,
+            "sessions": 5,
+            "costUsd": 211.938521,
+            "cacheSavingsUsd": 1315.508544,
+            "costInputUsd": 41.678675,
+            "costCacheReadUsd": 146.167616,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 24.09223,
+            "costFastUsd": 203.88505,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 101.942525
+          }
         }
       }
     },
@@ -3263,6 +5111,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 62.529508
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 46967484,
+            "inputUncached": 1150035,
+            "inputCached": 45651328,
+            "cacheWrite": 0,
+            "output": 166121,
+            "reasoning": 63927,
+            "calls": 373,
+            "sessions": 4,
+            "costUsd": 121.983025,
+            "cacheSavingsUsd": 800.31062,
+            "costInputUsd": 16.778829,
+            "costCacheReadUsd": 88.923402,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 16.280794,
+            "costFastUsd": 121.945506,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 60.972753
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 1243207,
+            "inputUncached": 80791,
+            "inputCached": 1143040,
+            "cacheWrite": 0,
+            "output": 19376,
+            "reasoning": 10643,
+            "calls": 37,
+            "sessions": 3,
+            "costUsd": 3.11351,
+            "cacheSavingsUsd": 10.28736,
+            "costInputUsd": 0.80791,
+            "costCacheReadUsd": 1.14304,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.16256,
+            "costFastUsd": 3.11351,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 1.556755
+          }
+        }
       }
     },
     {
@@ -3303,6 +5195,29 @@
           "costFastUsd": 39.5926,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 19.7963
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 17363622,
+            "inputUncached": 648686,
+            "inputCached": 16683264,
+            "cacheWrite": 0,
+            "output": 31672,
+            "reasoning": 19053,
+            "calls": 195,
+            "sessions": 7,
+            "costUsd": 41.348117,
+            "cacheSavingsUsd": 263.371738,
+            "costInputUsd": 9.502499,
+            "costCacheReadUsd": 29.263526,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.582092,
+            "costFastUsd": 39.5926,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 19.7963
+          }
         }
       }
     },
@@ -3345,6 +5260,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 104.266278
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 63578300,
+            "inputUncached": 463353,
+            "inputCached": 63075072,
+            "cacheWrite": 0,
+            "output": 39875,
+            "reasoning": 11697,
+            "calls": 244,
+            "sessions": 3,
+            "costUsd": 209.059768,
+            "cacheSavingsUsd": 1736.001792,
+            "costInputUsd": 11.09953,
+            "costCacheReadUsd": 192.889088,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 5.07115,
+            "costFastUsd": 208.532556,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 104.266278
+          }
+        }
       }
     },
     {
@@ -3385,6 +5323,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 1228757,
+            "inputUncached": 121925,
+            "inputCached": 1102720,
+            "cacheWrite": 0,
+            "output": 4112,
+            "reasoning": 0,
+            "calls": 32,
+            "sessions": 3,
+            "costUsd": 2.52757,
+            "cacheSavingsUsd": 9.92448,
+            "costInputUsd": 1.21925,
+            "costCacheReadUsd": 1.10272,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.2056,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -3427,6 +5388,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 12.932258
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 9660357,
+            "inputUncached": 210719,
+            "inputCached": 9421568,
+            "cacheWrite": 0,
+            "output": 28070,
+            "reasoning": 6777,
+            "calls": 94,
+            "sessions": 2,
+            "costUsd": 25.864516,
+            "cacheSavingsUsd": 169.588224,
+            "costInputUsd": 4.21438,
+            "costCacheReadUsd": 18.843136,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.807,
+            "costFastUsd": 25.864516,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 12.932258
+          }
+        }
       }
     },
     {
@@ -3467,6 +5451,50 @@
           "costFastUsd": 478.652466,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 239.326233
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 87401230,
+            "inputUncached": 1123916,
+            "inputCached": 86084608,
+            "cacheWrite": 0,
+            "output": 192706,
+            "reasoning": 63145,
+            "calls": 581,
+            "sessions": 4,
+            "costUsd": 213.918136,
+            "cacheSavingsUsd": 1549.522944,
+            "costInputUsd": 22.47832,
+            "costCacheReadUsd": 172.169216,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 19.2706,
+            "costFastUsd": 213.918136,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 106.959068
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 187161392,
+            "inputUncached": 4082843,
+            "inputCached": 182386560,
+            "cacheWrite": 0,
+            "output": 691989,
+            "reasoning": 320083,
+            "calls": 1777,
+            "sessions": 75,
+            "costUsd": 264.73433,
+            "cacheSavingsUsd": 1641.47904,
+            "costInputUsd": 40.82843,
+            "costCacheReadUsd": 182.38656,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 41.51934,
+            "costFastUsd": 264.73433,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 132.367165
+          }
         }
       }
     },
@@ -3509,6 +5537,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 316.608536
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 5143228,
+            "inputUncached": 93477,
+            "inputCached": 5017216,
+            "cacheWrite": 0,
+            "output": 32535,
+            "reasoning": 15333,
+            "calls": 78,
+            "sessions": 1,
+            "costUsd": 15.157472,
+            "cacheSavingsUsd": 90.309888,
+            "costInputUsd": 1.86954,
+            "costCacheReadUsd": 10.034432,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.2535,
+            "costFastUsd": 15.157472,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 7.578736
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 637958631,
+            "inputUncached": 7176116,
+            "inputCached": 629440768,
+            "cacheWrite": 0,
+            "output": 1341747,
+            "reasoning": 505040,
+            "calls": 3891,
+            "sessions": 77,
+            "costUsd": 620.211421,
+            "cacheSavingsUsd": 5535.946096,
+            "costInputUsd": 73.012754,
+            "costCacheReadUsd": 480.358441,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 66.840226,
+            "costFastUsd": 618.0596,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 309.0298
+          }
+        }
       }
     },
     {
@@ -3549,6 +5621,29 @@
           "costFastUsd": 431.563483,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 215.781741
+        }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 223010539,
+            "inputUncached": 4377017,
+            "inputCached": 218086016,
+            "cacheWrite": 0,
+            "output": 547506,
+            "reasoning": 176934,
+            "calls": 1649,
+            "sessions": 20,
+            "costUsd": 431.563483,
+            "cacheSavingsUsd": 3150.664115,
+            "costInputUsd": 59.250932,
+            "costCacheReadUsd": 326.628941,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 45.68361,
+            "costFastUsd": 431.563483,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 215.781741
+          }
         }
       }
     },
@@ -3591,6 +5686,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 840.58856
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 59353,
+            "inputUncached": 20380,
+            "inputCached": 38656,
+            "cacheWrite": 0,
+            "output": 317,
+            "reasoning": 0,
+            "calls": 2,
+            "sessions": 1,
+            "costUsd": 0.516612,
+            "cacheSavingsUsd": 0.695808,
+            "costInputUsd": 0.4076,
+            "costCacheReadUsd": 0.077312,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.0317,
+            "costFastUsd": 0.516612,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.258306
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 708846483,
+            "inputUncached": 6548993,
+            "inputCached": 700817024,
+            "cacheWrite": 0,
+            "output": 1480466,
+            "reasoning": 370820,
+            "calls": 5260,
+            "sessions": 62,
+            "costUsd": 1680.660508,
+            "cacheSavingsUsd": 12614.706432,
+            "costInputUsd": 130.97986,
+            "costCacheReadUsd": 1401.634048,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 148.0466,
+            "costFastUsd": 1680.660508,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 840.330254
+          }
+        }
       }
     },
     {
@@ -3631,6 +5770,29 @@
           "costFastUsd": 738.740596,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 369.370298
+        }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 288001945,
+            "inputUncached": 4762945,
+            "inputCached": 282453248,
+            "cacheWrite": 0,
+            "output": 785752,
+            "reasoning": 198625,
+            "calls": 2484,
+            "sessions": 25,
+            "costUsd": 738.740596,
+            "cacheSavingsUsd": 5084.158464,
+            "costInputUsd": 95.2589,
+            "costCacheReadUsd": 564.906496,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 78.5752,
+            "costFastUsd": 738.740596,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 369.370298
+          }
         }
       }
     },
@@ -3673,6 +5835,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0.56594
         }
+      },
+      "byEnv": {
+        "env_2": {
+          "codex": {
+            "total": 4135147,
+            "inputUncached": 136054,
+            "inputCached": 3986944,
+            "cacheWrite": 0,
+            "output": 12149,
+            "reasoning": 3302,
+            "calls": 41,
+            "sessions": 1,
+            "costUsd": 6.520874,
+            "cacheSavingsUsd": 36.965376,
+            "costInputUsd": 1.64466,
+            "costCacheReadUsd": 4.107264,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.76895,
+            "costFastUsd": 1.13188,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.56594
+          }
+        }
       }
     },
     {
@@ -3713,6 +5898,50 @@
           "costFastUsd": 19.243912,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 9.621956
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 3802201,
+            "inputUncached": 501447,
+            "inputCached": 3294976,
+            "cacheWrite": 0,
+            "output": 5778,
+            "reasoning": 1357,
+            "calls": 32,
+            "sessions": 3,
+            "costUsd": 11.360613,
+            "cacheSavingsUsd": 40.249843,
+            "costInputUsd": 6.48789,
+            "costCacheReadUsd": 4.343053,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.52967,
+            "costFastUsd": 10.648716,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 5.324358
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 18791586,
+            "inputUncached": 720404,
+            "inputCached": 18032640,
+            "cacheWrite": 0,
+            "output": 38542,
+            "reasoning": 17899,
+            "calls": 156,
+            "sessions": 4,
+            "costUsd": 28.549378,
+            "cacheSavingsUsd": 176.128512,
+            "costInputUsd": 6.87778,
+            "costCacheReadUsd": 19.533568,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.13803,
+            "costFastUsd": 8.595196,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 4.297598
+          }
         }
       }
     },
@@ -3755,6 +5984,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 82699819,
+            "inputUncached": 1199452,
+            "inputCached": 81393152,
+            "cacheWrite": 0,
+            "output": 107215,
+            "reasoning": 39281,
+            "calls": 472,
+            "sessions": 5,
+            "costUsd": 14.064181,
+            "cacheSavingsUsd": 187.929395,
+            "costInputUsd": 3.06052,
+            "costCacheReadUsd": 9.891021,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.11264,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 12027238,
+            "inputUncached": 391582,
+            "inputCached": 11597312,
+            "cacheWrite": 0,
+            "output": 38344,
+            "reasoning": 11990,
+            "calls": 74,
+            "sessions": 1,
+            "costUsd": 17.430332,
+            "cacheSavingsUsd": 104.375808,
+            "costInputUsd": 3.91582,
+            "costCacheReadUsd": 11.597312,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.9172,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -3795,6 +6068,50 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 7074337,
+            "inputUncached": 266230,
+            "inputCached": 6772864,
+            "cacheWrite": 0,
+            "output": 35243,
+            "reasoning": 7809,
+            "calls": 120,
+            "sessions": 3,
+            "costUsd": 2.663457,
+            "cacheSavingsUsd": 20.972109,
+            "costInputUsd": 1.011392,
+            "costCacheReadUsd": 1.103795,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.54827,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 27239877,
+            "inputUncached": 1013465,
+            "inputCached": 26153984,
+            "cacheWrite": 0,
+            "output": 72428,
+            "reasoning": 8819,
+            "calls": 389,
+            "sessions": 19,
+            "costUsd": 11.952678,
+            "cacheSavingsUsd": 90.552512,
+            "costInputUsd": 3.49735,
+            "costCacheReadUsd": 7.316288,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.13904,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -3837,6 +6154,29 @@
           "costUltrafastUsd": 35.003875,
           "speedPremiumUsd": 23.335916
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 122842085,
+            "inputUncached": 3479764,
+            "inputCached": 119143296,
+            "cacheWrite": 0,
+            "output": 219025,
+            "reasoning": 61071,
+            "calls": 770,
+            "sessions": 10,
+            "costUsd": 51.590734,
+            "cacheSavingsUsd": 462.715238,
+            "costInputUsd": 23.96142,
+            "costCacheReadUsd": 24.353434,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.27588,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 35.003875,
+            "speedPremiumUsd": 23.335916
+          }
+        }
       }
     },
     {
@@ -3877,6 +6217,29 @@
           "costFastUsd": 10.089306,
           "costUltrafastUsd": 16.439168,
           "speedPremiumUsd": 16.004099
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 280308788,
+            "inputUncached": 5989744,
+            "inputCached": 273822464,
+            "cacheWrite": 0,
+            "output": 496580,
+            "reasoning": 81736,
+            "calls": 1976,
+            "sessions": 47,
+            "costUsd": 116.285601,
+            "cacheSavingsUsd": 1334.693043,
+            "costInputUsd": 30.992608,
+            "costCacheReadUsd": 70.416973,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 14.87602,
+            "costFastUsd": 10.089306,
+            "costUltrafastUsd": 16.439168,
+            "speedPremiumUsd": 16.004099
+          }
         }
       }
     },
@@ -3919,6 +6282,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0.500973
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 42863452,
+            "inputUncached": 418503,
+            "inputCached": 42359296,
+            "cacheWrite": 0,
+            "output": 85653,
+            "reasoning": 14861,
+            "calls": 299,
+            "sessions": 5,
+            "costUsd": 24.218835,
+            "cacheSavingsUsd": 324.298445,
+            "costInputUsd": 3.651616,
+            "costCacheReadUsd": 17.068339,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 3.49888,
+            "costFastUsd": 1.001946,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.500973
+          }
+        }
       }
     },
     {
@@ -3959,6 +6345,29 @@
           "costFastUsd": 109.134018,
           "costUltrafastUsd": 7.914565,
           "speedPremiumUsd": 59.843385
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 613433635,
+            "inputUncached": 9369737,
+            "inputCached": 603039744,
+            "cacheWrite": 0,
+            "output": 1024154,
+            "reasoning": 298760,
+            "calls": 4048,
+            "sessions": 82,
+            "costUsd": 180.846219,
+            "cacheSavingsUsd": 2299.624319,
+            "costInputUsd": 39.994798,
+            "costCacheReadUsd": 121.472641,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 19.37878,
+            "costFastUsd": 109.134018,
+            "costUltrafastUsd": 7.914565,
+            "speedPremiumUsd": 59.843385
+          }
         }
       }
     },
@@ -4001,6 +6410,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 17.01063
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 386168547,
+            "inputUncached": 3964171,
+            "inputCached": 381616640,
+            "cacheWrite": 0,
+            "output": 587736,
+            "reasoning": 216260,
+            "calls": 2023,
+            "sessions": 38,
+            "costUsd": 105.005346,
+            "cacheSavingsUsd": 1482.496857,
+            "costInputUsd": 13.9693,
+            "costCacheReadUsd": 78.026151,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 13.009895,
+            "costFastUsd": 34.02126,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 17.01063
+          }
+        }
       }
     },
     {
@@ -4041,6 +6473,50 @@
           "costFastUsd": 12.854813,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 6.427406
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 4349466,
+            "inputUncached": 357920,
+            "inputCached": 3982720,
+            "cacheWrite": 0,
+            "output": 8826,
+            "reasoning": 965,
+            "calls": 56,
+            "sessions": 4,
+            "costUsd": 9.618976,
+            "cacheSavingsUsd": 60.537344,
+            "costInputUsd": 5.72672,
+            "costCacheReadUsd": 3.186176,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.70608,
+            "costFastUsd": 9.618976,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 4.809488
+          }
+        },
+        "env_2": {
+          "codex": {
+            "total": 1779379,
+            "inputUncached": 40491,
+            "inputCached": 1723776,
+            "cacheWrite": 0,
+            "output": 15112,
+            "reasoning": 3301,
+            "calls": 35,
+            "sessions": 1,
+            "costUsd": 3.235837,
+            "cacheSavingsUsd": 26.201395,
+            "costInputUsd": 0.647856,
+            "costCacheReadUsd": 1.379021,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 1.20896,
+            "costFastUsd": 3.235837,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 1.617918
+          }
         }
       }
     },
@@ -4083,6 +6559,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 87.057221
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 159568943,
+            "inputUncached": 1096207,
+            "inputCached": 158096512,
+            "cacheWrite": 0,
+            "output": 376224,
+            "reasoning": 76346,
+            "calls": 1173,
+            "sessions": 19,
+            "costUsd": 174.114442,
+            "cacheSavingsUsd": 2403.066982,
+            "costInputUsd": 17.539312,
+            "costCacheReadUsd": 126.47721,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 30.09792,
+            "costFastUsd": 174.114442,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 87.057221
+          }
+        }
       }
     },
     {
@@ -4123,6 +6622,29 @@
           "costFastUsd": 0.886218,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0.443109
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 166607,
+            "inputUncached": 46466,
+            "inputCached": 119552,
+            "cacheWrite": 0,
+            "output": 589,
+            "reasoning": 0,
+            "calls": 5,
+            "sessions": 2,
+            "costUsd": 0.886218,
+            "cacheSavingsUsd": 1.81719,
+            "costInputUsd": 0.743456,
+            "costCacheReadUsd": 0.095642,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.04712,
+            "costFastUsd": 0.886218,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.443109
+          }
         }
       }
     },
@@ -4165,6 +6687,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 1.014749
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 2136132,
+            "inputUncached": 184215,
+            "inputCached": 1944064,
+            "cacheWrite": 0,
+            "output": 7853,
+            "reasoning": 795,
+            "calls": 49,
+            "sessions": 4,
+            "costUsd": 2.35244,
+            "cacheSavingsUsd": 8.20192,
+            "costInputUsd": 1.66484,
+            "costCacheReadUsd": 0.43168,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.25592,
+            "costFastUsd": 2.029497,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 1.014749
+          }
+        }
       }
     },
     {
@@ -4205,6 +6750,29 @@
           "costFastUsd": 148.052811,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 74.026405
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 209182924,
+            "inputUncached": 2653095,
+            "inputCached": 206234496,
+            "cacheWrite": 0,
+            "output": 295333,
+            "reasoning": 80015,
+            "calls": 1331,
+            "sessions": 29,
+            "costUsd": 159.495088,
+            "cacheSavingsUsd": 2177.569203,
+            "costInputUsd": 26.24746,
+            "costCacheReadUsd": 117.011533,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 16.236095,
+            "costFastUsd": 148.052811,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 74.026405
+          }
         }
       }
     },
@@ -4247,6 +6815,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0.030578
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 29982,
+            "inputUncached": 14172,
+            "inputCached": 15744,
+            "cacheWrite": 0,
+            "output": 66,
+            "reasoning": 0,
+            "calls": 1,
+            "sessions": 1,
+            "costUsd": 0.061157,
+            "cacheSavingsUsd": 0.059827,
+            "costInputUsd": 0.056688,
+            "costCacheReadUsd": 0.003149,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00132,
+            "costFastUsd": 0.061157,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.030578
+          }
+        }
       }
     },
     {
@@ -4287,6 +6878,29 @@
           "costFastUsd": 6.684952,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 3.342476
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 5258517,
+            "inputUncached": 208580,
+            "inputCached": 5041152,
+            "cacheWrite": 0,
+            "output": 8785,
+            "reasoning": 213,
+            "calls": 63,
+            "sessions": 3,
+            "costUsd": 6.838852,
+            "cacheSavingsUsd": 69.86528,
+            "costInputUsd": 2.550662,
+            "costCacheReadUsd": 3.67712,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.61107,
+            "costFastUsd": 6.684952,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 3.342476
+          }
         }
       }
     },
@@ -4329,6 +6943,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 226547,
+            "inputUncached": 136756,
+            "inputCached": 78476,
+            "cacheWrite": 0,
+            "output": 11315,
+            "reasoning": 8616,
+            "calls": 17,
+            "sessions": 16,
+            "costUsd": 0.591764,
+            "cacheSavingsUsd": 0.223657,
+            "costInputUsd": 0.410268,
+            "costCacheReadUsd": 0.011771,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.169725,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        },
+        "env_2": {
+          "antigravity": {
+            "total": 20869236,
+            "inputUncached": 581774,
+            "inputCached": 20149365,
+            "cacheWrite": 0,
+            "output": 138097,
+            "reasoning": 75812,
+            "calls": 165,
+            "sessions": 3,
+            "costUsd": 6.839182,
+            "cacheSavingsUsd": 57.42569,
+            "costInputUsd": 1.745322,
+            "costCacheReadUsd": 3.022405,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 2.071455,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -4370,6 +7028,29 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_2": {
+          "antigravity": {
+            "total": 7844314,
+            "inputUncached": 740172,
+            "inputCached": 7085902,
+            "cacheWrite": 0,
+            "output": 18240,
+            "reasoning": 9306,
+            "calls": 22,
+            "sessions": 1,
+            "costUsd": 3.557001,
+            "cacheSavingsUsd": 20.194821,
+            "costInputUsd": 2.220516,
+            "costCacheReadUsd": 1.062885,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.2736,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -4410,6 +7091,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 145005,
+            "inputUncached": 132591,
+            "inputCached": 0,
+            "cacheWrite": 0,
+            "output": 12414,
+            "reasoning": 10608,
+            "calls": 5,
+            "sessions": 5,
+            "costUsd": 0.583983,
+            "cacheSavingsUsd": 0,
+            "costInputUsd": 0.397773,
+            "costCacheReadUsd": 0,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.18621,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -4470,6 +7174,48 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 1430480,
+            "inputUncached": 277830,
+            "inputCached": 1121797,
+            "cacheWrite": 0,
+            "output": 30853,
+            "reasoning": 19057,
+            "calls": 62,
+            "sessions": 6,
+            "costUsd": 1.365284,
+            "cacheSavingsUsd": 3.098788,
+            "costInputUsd": 0.779775,
+            "costCacheReadUsd": 0.163094,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.422415,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 4712502,
+            "inputUncached": 85,
+            "inputCached": 4545844,
+            "cacheWrite": 149725,
+            "output": 16848,
+            "reasoning": 4663,
+            "calls": 72,
+            "sessions": 3,
+            "costUsd": 3.88388,
+            "cacheSavingsUsd": 20.248979,
+            "costInputUsd": 0.000373,
+            "costCacheReadUsd": 2.249887,
+            "costCacheWriteUsd": 1.23597,
+            "costOutputUsd": 0.39765,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -4550,6 +7296,67 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 69315,
+            "inputUncached": 11857,
+            "inputCached": 57177,
+            "cacheWrite": 0,
+            "output": 281,
+            "reasoning": 0,
+            "calls": 3,
+            "sessions": 1,
+            "costUsd": 0.064483,
+            "cacheSavingsUsd": 0.217273,
+            "costInputUsd": 0.047428,
+            "costCacheReadUsd": 0.011435,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00562,
+            "costFastUsd": 0.064483,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0.032242
+          },
+          "antigravity": {
+            "total": 2480534,
+            "inputUncached": 923467,
+            "inputCached": 1466997,
+            "cacheWrite": 0,
+            "output": 90070,
+            "reasoning": 59774,
+            "calls": 104,
+            "sessions": 20,
+            "costUsd": 3.176229,
+            "cacheSavingsUsd": 3.079097,
+            "costInputUsd": 2.124951,
+            "costCacheReadUsd": 0.162058,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.88922,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 843903,
+            "inputUncached": 110,
+            "inputCached": 652490,
+            "cacheWrite": 172568,
+            "output": 18735,
+            "reasoning": 11669,
+            "calls": 28,
+            "sessions": 8,
+            "costUsd": 1.426642,
+            "cacheSavingsUsd": 2.212026,
+            "costInputUsd": 0.000256,
+            "costCacheReadUsd": 0.126119,
+            "costCacheWriteUsd": 0.940392,
+            "costOutputUsd": 0.359875,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -4591,6 +7398,50 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 122089700,
+            "inputUncached": 7859088,
+            "inputCached": 113121898,
+            "cacheWrite": 0,
+            "output": 1108714,
+            "reasoning": 393127,
+            "calls": 862,
+            "sessions": 35,
+            "costUsd": 56.933114,
+            "cacheSavingsUsd": 320.95135,
+            "costInputUsd": 23.514342,
+            "costCacheReadUsd": 16.892177,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 16.526595,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        },
+        "env_2": {
+          "antigravity": {
+            "total": 18742685,
+            "inputUncached": 1024093,
+            "inputCached": 17668541,
+            "cacheWrite": 0,
+            "output": 50051,
+            "reasoning": 24595,
+            "calls": 63,
+            "sessions": 2,
+            "costUsd": 6.473325,
+            "cacheSavingsUsd": 50.355342,
+            "costInputUsd": 3.072279,
+            "costCacheReadUsd": 2.650281,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.750765,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -4631,6 +7482,29 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 28822,
+            "inputUncached": 16613,
+            "inputCached": 11939,
+            "cacheWrite": 0,
+            "output": 270,
+            "reasoning": 108,
+            "calls": 2,
+            "sessions": 1,
+            "costUsd": 0.05568,
+            "cacheSavingsUsd": 0.034026,
+            "costInputUsd": 0.049839,
+            "costCacheReadUsd": 0.001791,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.00405,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -4692,6 +7566,69 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 422502860,
+            "inputUncached": 29493142,
+            "inputCached": 389819328,
+            "cacheWrite": 0,
+            "output": 3190390,
+            "reasoning": 1522451,
+            "calls": 2952,
+            "sessions": 99,
+            "costUsd": 194.808175,
+            "cacheSavingsUsd": 1110.985085,
+            "costInputUsd": 88.479426,
+            "costCacheReadUsd": 58.472899,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 47.85585,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 17716424,
+            "inputUncached": 222,
+            "inputCached": 17020709,
+            "cacheWrite": 538387,
+            "output": 157106,
+            "reasoning": 82472,
+            "calls": 101,
+            "sessions": 2,
+            "costUsd": 10.854246,
+            "cacheSavingsUsd": 64.678694,
+            "costInputUsd": 0.000888,
+            "costCacheReadUsd": 3.404142,
+            "costCacheWriteUsd": 4.307096,
+            "costOutputUsd": 3.14212,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        },
+        "env_2": {
+          "antigravity": {
+            "total": 178119,
+            "inputUncached": 35555,
+            "inputCached": 136546,
+            "cacheWrite": 0,
+            "output": 6018,
+            "reasoning": 4742,
+            "calls": 9,
+            "sessions": 1,
+            "costUsd": 0.217417,
+            "cacheSavingsUsd": 0.389156,
+            "costInputUsd": 0.106665,
+            "costCacheReadUsd": 0.020482,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.09027,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
@@ -4751,6 +7688,48 @@
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 136295295,
+            "inputUncached": 1264711,
+            "inputCached": 134780572,
+            "cacheWrite": 0,
+            "output": 250012,
+            "reasoning": 29510,
+            "calls": 1086,
+            "sessions": 16,
+            "costUsd": 102.656868,
+            "cacheSavingsUsd": 1267.477768,
+            "costInputUsd": 17.623852,
+            "costCacheReadUsd": 66.709356,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 18.32366,
+            "costFastUsd": 102.656868,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 51.328434
+          },
+          "antigravity": {
+            "total": 419661393,
+            "inputUncached": 41870940,
+            "inputCached": 375071419,
+            "cacheWrite": 0,
+            "output": 2719034,
+            "reasoning": 1311366,
+            "calls": 2286,
+            "sessions": 98,
+            "costUsd": 196.996467,
+            "cacheSavingsUsd": 1028.157618,
+            "costInputUsd": 102.495723,
+            "costCacheReadUsd": 54.113559,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 40.387185,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     },
@@ -4831,84 +7810,308 @@
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 4250792,
+            "inputUncached": 130967,
+            "inputCached": 4112492,
+            "cacheWrite": 0,
+            "output": 7333,
+            "reasoning": 191,
+            "calls": 96,
+            "sessions": 4,
+            "costUsd": 5.960468,
+            "cacheSavingsUsd": 62.312164,
+            "costInputUsd": 2.09484,
+            "costCacheReadUsd": 3.279588,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 0.58604,
+            "costFastUsd": 5.94883,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 2.974415
+          },
+          "antigravity": {
+            "total": 1315220172,
+            "inputUncached": 101506690,
+            "inputCached": 1206811122,
+            "cacheWrite": 0,
+            "output": 6902360,
+            "reasoning": 2783836,
+            "calls": 6345,
+            "sessions": 212,
+            "costUsd": 585.437396,
+            "cacheSavingsUsd": 3431.014678,
+            "costInputUsd": 302.170602,
+            "costCacheReadUsd": 180.579719,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 102.687075,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 68100675,
+            "inputUncached": 662,
+            "inputCached": 66600451,
+            "cacheWrite": 1089895,
+            "output": 409667,
+            "reasoning": 230797,
+            "calls": 315,
+            "sessions": 2,
+            "costUsd": 30.235238,
+            "cacheSavingsUsd": 253.081714,
+            "costInputUsd": 0.002648,
+            "costCacheReadUsd": 13.32009,
+            "costCacheWriteUsd": 8.71916,
+            "costOutputUsd": 8.19334,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
       }
     },
     {
       "date": "2026-12-21",
-      "total": 912851028,
-      "inputUncached": 21128786,
-      "inputCached": 885204255,
-      "cacheWrite": 531558,
-      "output": 5986429,
-      "reasoning": 2089464,
-      "calls": 5905,
-      "sessions": 93,
-      "costUsd": 667.451332,
-      "cacheSavingsUsd": 8946.613406,
-      "costInputUsd": 86.925494,
-      "costCacheReadUsd": 470.874526,
-      "costCacheWriteUsd": 3.161895,
-      "costOutputUsd": 106.489417,
-      "costFastUsd": 465.183179,
+      "total": 1556513059,
+      "inputUncached": 56820216,
+      "inputCached": 1484019660,
+      "cacheWrite": 3392641,
+      "output": 12280542,
+      "reasoning": 4684124,
+      "calls": 9472,
+      "sessions": 213,
+      "costUsd": 1007.153094,
+      "cacheSavingsUsd": 10923.203972,
+      "costInputUsd": 199.894554,
+      "costCacheReadUsd": 574.906363,
+      "costCacheWriteUsd": 26.050559,
+      "costOutputUsd": 206.301618,
+      "costFastUsd": 479.528114,
       "costUltrafastUsd": 0,
-      "speedPremiumUsd": 232.59159,
+      "speedPremiumUsd": 239.764057,
       "providers": {
         "codex": {
-          "total": 521936808,
-          "inputUncached": 1813430,
-          "inputCached": 519869974,
+          "total": 532633701,
+          "inputUncached": 2221881,
+          "inputCached": 530147322,
           "cacheWrite": 0,
-          "output": 253404,
-          "reasoning": 10936,
-          "calls": 3592,
-          "sessions": 7,
-          "costUsd": 465.183179,
-          "cacheSavingsUsd": 7902.023605,
-          "costInputUsd": 29.01488,
-          "costCacheReadUsd": 415.895979,
+          "output": 264498,
+          "reasoning": 11234,
+          "calls": 3722,
+          "sessions": 11,
+          "costUsd": 479.536953,
+          "cacheSavingsUsd": 8056.074635,
+          "costInputUsd": 34.417984,
+          "costCacheReadUsd": 424.004683,
           "costCacheWriteUsd": 0,
-          "costOutputUsd": 20.27232,
-          "costFastUsd": 465.183179,
+          "costOutputUsd": 21.114286,
+          "costFastUsd": 479.528114,
           "costUltrafastUsd": 0,
-          "speedPremiumUsd": 232.59159
+          "speedPremiumUsd": 239.764057
         },
         "antigravity": {
-          "total": 383486753,
-          "inputUncached": 19315236,
-          "inputCached": 358609698,
+          "total": 918586825,
+          "inputUncached": 54597081,
+          "inputCached": 853038988,
           "cacheWrite": 0,
-          "output": 5561819,
-          "reasoning": 1956600,
-          "calls": 2258,
-          "sessions": 83,
-          "costUsd": 194.616601,
-          "cacheSavingsUsd": 1019.133005,
-          "costInputUsd": 57.910212,
-          "costCacheReadUsd": 53.638579,
+          "output": 10950756,
+          "reasoning": 4062192,
+          "calls": 5149,
+          "sessions": 185,
+          "costUsd": 460.367996,
+          "cacheSavingsUsd": 2484.059226,
+          "costInputUsd": 165.471632,
+          "costCacheReadUsd": 130.739959,
           "costCacheWriteUsd": 0,
-          "costOutputUsd": 83.06781,
+          "costOutputUsd": 164.156405,
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
         },
         "claude": {
-          "total": 7427467,
-          "inputUncached": 120,
-          "inputCached": 6724583,
-          "cacheWrite": 531558,
-          "output": 171206,
-          "reasoning": 121928,
-          "calls": 55,
-          "sessions": 3,
-          "costUsd": 7.651552,
-          "cacheSavingsUsd": 25.456796,
-          "costInputUsd": 0.000402,
-          "costCacheReadUsd": 1.339968,
-          "costCacheWriteUsd": 3.161895,
-          "costOutputUsd": 3.149287,
+          "total": 105292533,
+          "inputUncached": 1254,
+          "inputCached": 100833350,
+          "cacheWrite": 3392641,
+          "output": 1065288,
+          "reasoning": 610698,
+          "calls": 601,
+          "sessions": 17,
+          "costUsd": 67.248145,
+          "cacheSavingsUsd": 383.070111,
+          "costInputUsd": 0.004938,
+          "costCacheReadUsd": 20.161721,
+          "costCacheWriteUsd": 26.050559,
+          "costOutputUsd": 21.030927,
           "costFastUsd": 0,
           "costUltrafastUsd": 0,
           "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "codex": {
+            "total": 532633701,
+            "inputUncached": 2221881,
+            "inputCached": 530147322,
+            "cacheWrite": 0,
+            "output": 264498,
+            "reasoning": 11234,
+            "calls": 3722,
+            "sessions": 11,
+            "costUsd": 479.536953,
+            "cacheSavingsUsd": 8056.074635,
+            "costInputUsd": 34.417984,
+            "costCacheReadUsd": 424.004683,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 21.114286,
+            "costFastUsd": 479.528114,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 239.764057
+          },
+          "antigravity": {
+            "total": 918586825,
+            "inputUncached": 54597081,
+            "inputCached": 853038988,
+            "cacheWrite": 0,
+            "output": 10950756,
+            "reasoning": 4062192,
+            "calls": 5149,
+            "sessions": 185,
+            "costUsd": 460.367996,
+            "cacheSavingsUsd": 2484.059226,
+            "costInputUsd": 165.471632,
+            "costCacheReadUsd": 130.739959,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 164.156405,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 105292533,
+            "inputUncached": 1254,
+            "inputCached": 100833350,
+            "cacheWrite": 3392641,
+            "output": 1065288,
+            "reasoning": 610698,
+            "calls": 601,
+            "sessions": 17,
+            "costUsd": 67.248145,
+            "cacheSavingsUsd": 383.070111,
+            "costInputUsd": 0.004938,
+            "costCacheReadUsd": 20.161721,
+            "costCacheWriteUsd": 26.050559,
+            "costOutputUsd": 21.030927,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "total": 136675655,
+      "inputUncached": 7251363,
+      "inputCached": 126639493,
+      "cacheWrite": 1169970,
+      "output": 1614829,
+      "reasoning": 676636,
+      "calls": 859,
+      "sessions": 55,
+      "costUsd": 77.05702,
+      "cacheSavingsUsd": 383.454013,
+      "costInputUsd": 21.965359,
+      "costCacheReadUsd": 20.181791,
+      "costCacheWriteUsd": 9.35976,
+      "costOutputUsd": 25.55011,
+      "costFastUsd": 0,
+      "costUltrafastUsd": 0,
+      "speedPremiumUsd": 0,
+      "providers": {
+        "antigravity": {
+          "total": 111650724,
+          "inputUncached": 7250977,
+          "inputCached": 103043794,
+          "cacheWrite": 0,
+          "output": 1355953,
+          "reasoning": 567130,
+          "calls": 680,
+          "sessions": 47,
+          "costUsd": 57.799056,
+          "cacheSavingsUsd": 293.790357,
+          "costInputUsd": 21.963815,
+          "costCacheReadUsd": 15.462651,
+          "costCacheWriteUsd": 0,
+          "costOutputUsd": 20.37259,
+          "costFastUsd": 0,
+          "costUltrafastUsd": 0,
+          "speedPremiumUsd": 0
+        },
+        "claude": {
+          "total": 25024931,
+          "inputUncached": 386,
+          "inputCached": 23595699,
+          "cacheWrite": 1169970,
+          "output": 258876,
+          "reasoning": 109506,
+          "calls": 179,
+          "sessions": 8,
+          "costUsd": 19.257964,
+          "cacheSavingsUsd": 89.663656,
+          "costInputUsd": 0.001544,
+          "costCacheReadUsd": 4.71914,
+          "costCacheWriteUsd": 9.35976,
+          "costOutputUsd": 5.17752,
+          "costFastUsd": 0,
+          "costUltrafastUsd": 0,
+          "speedPremiumUsd": 0
+        }
+      },
+      "byEnv": {
+        "env_1": {
+          "antigravity": {
+            "total": 111650724,
+            "inputUncached": 7250977,
+            "inputCached": 103043794,
+            "cacheWrite": 0,
+            "output": 1355953,
+            "reasoning": 567130,
+            "calls": 680,
+            "sessions": 47,
+            "costUsd": 57.799056,
+            "cacheSavingsUsd": 293.790357,
+            "costInputUsd": 21.963815,
+            "costCacheReadUsd": 15.462651,
+            "costCacheWriteUsd": 0,
+            "costOutputUsd": 20.37259,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          },
+          "claude": {
+            "total": 25024931,
+            "inputUncached": 386,
+            "inputCached": 23595699,
+            "cacheWrite": 1169970,
+            "output": 258876,
+            "reasoning": 109506,
+            "calls": 179,
+            "sessions": 8,
+            "costUsd": 19.257964,
+            "cacheSavingsUsd": 89.663656,
+            "costInputUsd": 0.001544,
+            "costCacheReadUsd": 4.71914,
+            "costCacheWriteUsd": 9.35976,
+            "costOutputUsd": 5.17752,
+            "costFastUsd": 0,
+            "costUltrafastUsd": 0,
+            "speedPremiumUsd": 0
+          }
         }
       }
     }
