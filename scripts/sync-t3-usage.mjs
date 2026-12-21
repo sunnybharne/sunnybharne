@@ -5,8 +5,9 @@
 // public ledger (data/t3-usage.json).
 //
 // Privacy contract:
-// - Aggregates strictly by (day, provider) — NEVER exports sourcePath, hostId,
-//   usernames, emails, IPs, or internal model codenames.
+// - Aggregates strictly by (day, provider) and anonymized environment IDs (env_1, env_2, ...)
+//   — NEVER exports machineId hashes, sourcePath, hostId, usernames, emails, IPs, or
+//   internal model codenames into data/t3-usage.json.
 // - Runs an automated privacy gate before writing any file to disk.
 
 import { execFileSync } from 'node:child_process';
@@ -51,6 +52,12 @@ const FORBIDDEN_PATTERNS = [
     re: /\b(?:gpt-6|gpt-5\.6|astra|gemini-4|neon-control|helium|hydrogen|carbon|claude-opus-5|claude-sonnet-5|claude-haiku-5|claude-fable)\b/i,
   },
   { name: 'ipv4', re: /\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b/ },
+];
+
+const PUBLIC_LEDGER_FORBIDDEN_PATTERNS = [
+  ...FORBIDDEN_PATTERNS,
+  { name: 'machine-id-hash', re: /\bm_[0-9a-f]{10}\b/i },
+  { name: 'machine-id-key', re: /"machineId"\s*:/ },
 ];
 
 function num(v) {
@@ -319,8 +326,14 @@ function extractShardFromT3Summary(machineId, summary) {
       typeof summary.readAt === 'string' && Number.isFinite(Date.parse(summary.readAt))
         ? new Date(summary.readAt).toISOString()
         : new Date().toISOString(),
-    coveredSince: typeof summary.sinceDay === 'string' ? summary.sinceDay : null,
-    coveredUntil: typeof summary.untilDay === 'string' ? summary.untilDay : null,
+    coveredSince:
+      typeof summary.sinceDay === 'string' && DATE_RE.test(summary.sinceDay)
+        ? summary.sinceDay
+        : null,
+    coveredUntil:
+      typeof summary.untilDay === 'string' && DATE_RE.test(summary.untilDay)
+        ? summary.untilDay
+        : null,
     days,
   };
 }
@@ -390,16 +403,34 @@ function mergeMachineShardMonotonic(existing, fresh) {
     }
   }
 
+  const existingSince = DATE_RE.test(existing.coveredSince || '') ? existing.coveredSince : null;
+  const freshSince = DATE_RE.test(fresh.coveredSince || '') ? fresh.coveredSince : null;
+  const coveredSince =
+    existingSince && freshSince
+      ? existingSince < freshSince
+        ? existingSince
+        : freshSince
+      : existingSince || freshSince || null;
+
+  const existingUntil = DATE_RE.test(existing.coveredUntil || '') ? existing.coveredUntil : null;
+  const freshUntil = DATE_RE.test(fresh.coveredUntil || '') ? fresh.coveredUntil : null;
+  const coveredUntil =
+    existingUntil && freshUntil
+      ? existingUntil > freshUntil
+        ? existingUntil
+        : freshUntil
+      : existingUntil || freshUntil || null;
+
   return {
     schemaVersion: 1,
     source: 't3-code',
     machineId: fresh.machineId,
     updatedAt:
-      Date.parse(fresh.updatedAt) >= Date.parse(existing.updatedAt || 0)
+      (Date.parse(fresh.updatedAt) || 0) >= (Date.parse(existing.updatedAt) || 0)
         ? fresh.updatedAt
         : existing.updatedAt,
-    coveredSince: fresh.coveredSince || existing.coveredSince || null,
-    coveredUntil: fresh.coveredUntil || existing.coveredUntil || null,
+    coveredSince,
+    coveredUntil,
     days: mergedDays,
   };
 }
@@ -656,12 +687,37 @@ function summarizeAgg(agg, activeDates, peakDay, asOfDate, extra = {}) {
 }
 
 function buildMergedLedger(shards, legacyDays) {
+  const primaryMachineId = machineHash('mac-mini-primary');
+  const rankedEnvs = [...shards]
+    .sort((a, b) => {
+      const aPrimary = a.machineId === primaryMachineId ? 0 : 1;
+      const bPrimary = b.machineId === primaryMachineId ? 0 : 1;
+      if (aPrimary !== bPrimary) return aPrimary - bPrimary;
+      const aId = String(a.machineId || '');
+      const bId = String(b.machineId || '');
+      return aId < bId ? -1 : aId > bId ? 1 : 0;
+    })
+    .map((shard, idx) => ({
+      id: `env_${idx + 1}`,
+      label: `Environment ${idx + 1}`,
+      shard,
+      isPrimaryLegacyHost: shard.machineId === primaryMachineId || idx === 0,
+      agg: createEmptyBucket(),
+      activeDates: [],
+    }));
+  const hasExplicitPrimary = rankedEnvs.some((e) => e.shard.machineId === primaryMachineId);
+  if (hasExplicitPrimary) {
+    for (const env of rankedEnvs) {
+      env.isPrimaryLegacyHost = env.shard.machineId === primaryMachineId;
+    }
+  }
+
   const allDatesSet = new Set(Object.keys(legacyDays));
   let latestUpdatedMs = 0;
-  for (const shard of shards) {
-    const ms = Date.parse(shard.updatedAt || 0);
+  for (const env of rankedEnvs) {
+    const ms = Date.parse(env.shard.updatedAt || '') || 0;
     if (ms > latestUpdatedMs) latestUpdatedMs = ms;
-    for (const d of Object.keys(shard.days || {})) allDatesSet.add(d);
+    for (const d of Object.keys(env.shard.days || {})) allDatesSet.add(d);
   }
   const sortedDates = Array.from(allDatesSet).sort();
   const updatedAt = latestUpdatedMs > 0 ? new Date(latestUpdatedMs).toISOString() : new Date().toISOString();
@@ -680,26 +736,52 @@ function buildMergedLedger(shards, legacyDays) {
   const daily = [];
 
   for (const date of sortedDates) {
+    const dayByEnv = {};
+    const pDayMap = Object.fromEntries(PROVIDERS.map((p) => [p, createEmptyBucket()]));
+    const pHasData = Object.fromEntries(PROVIDERS.map((p) => [p, false]));
+
+    for (let envIdx = 0; envIdx < rankedEnvs.length; envIdx += 1) {
+      const env = rankedEnvs[envIdx];
+      const envProviders = {};
+      const envDayAgg = createEmptyBucket();
+
+      for (const provider of PROVIDERS) {
+        const ep = createEmptyBucket();
+        let hasEp = false;
+
+        if (env.isPrimaryLegacyHost && legacyDays[date]?.[provider]) {
+          addBucket(ep, cleanBucket(legacyDays[date][provider]));
+          hasEp = true;
+        }
+        const contrib = env.shard.days?.[date]?.[provider];
+        if (contrib) {
+          addBucket(ep, cleanBucket(contrib));
+          hasEp = true;
+        }
+
+        if (hasEp && (ep.total > 0 || ep.costUsd > 0 || ep.calls > 0)) {
+          const cleanEp = cleanBucket(ep);
+          envProviders[provider] = cleanEp;
+          addBucket(envDayAgg, cleanEp);
+          addBucket(pDayMap[provider], cleanEp);
+          pHasData[provider] = true;
+        }
+      }
+
+      if (Object.keys(envProviders).length > 0) {
+        dayByEnv[env.id] = envProviders;
+        const cleanEnvDay = cleanBucket(envDayAgg);
+        addBucket(env.agg, cleanEnvDay);
+        env.activeDates.push(date);
+      }
+    }
+
     const dayAgg = createEmptyBucket();
     const dayProviders = {};
 
     for (const provider of PROVIDERS) {
-      const pDay = createEmptyBucket();
-      let hasData = false;
-
-      if (legacyDays[date]?.[provider]) {
-        addBucket(pDay, legacyDays[date][provider]);
-        hasData = true;
-      }
-      for (const shard of shards) {
-        const contrib = shard.days?.[date]?.[provider];
-        if (contrib) {
-          addBucket(pDay, contrib);
-          hasData = true;
-        }
-      }
-
-      if (hasData && (pDay.total > 0 || pDay.costUsd > 0 || pDay.calls > 0)) {
+      const pDay = pDayMap[provider];
+      if (pHasData[provider] && (pDay.total > 0 || pDay.costUsd > 0 || pDay.calls > 0)) {
         const cleanP = cleanBucket(pDay);
         dayProviders[provider] = cleanP;
         addBucket(dayAgg, cleanP);
@@ -731,6 +813,7 @@ function buildMergedLedger(shards, legacyDays) {
         date,
         ...cleanDay,
         providers: dayProviders,
+        byEnv: dayByEnv,
       });
     }
   }
@@ -742,7 +825,20 @@ function buildMergedLedger(shards, legacyDays) {
     });
   }
 
-  const envCount = shards.length;
+  const environmentList = rankedEnvs.map((env) => ({
+    id: env.id,
+    label: env.label,
+    updatedAt:
+      typeof env.shard.updatedAt === 'string' && Number.isFinite(Date.parse(env.shard.updatedAt))
+        ? new Date(env.shard.updatedAt).toISOString()
+        : updatedAt,
+    activeDays: env.activeDates.length,
+    sessions: env.agg.sessions,
+    costUsd: roundUsd(env.agg.costUsd),
+    totalTokens: env.agg.total,
+  }));
+
+  const envCount = rankedEnvs.length;
   return {
     schemaVersion: 1,
     source: 't3-code',
@@ -752,6 +848,7 @@ function buildMergedLedger(shards, legacyDays) {
         ? `Live T3 Code usage across ${envCount} environments`
         : 'Live T3 Code usage telemetry',
     environments: envCount,
+    environmentList,
     window: {
       start: sortedDates[0] || asOfDate,
       end: asOfDate,
@@ -762,8 +859,8 @@ function buildMergedLedger(shards, legacyDays) {
   };
 }
 
-function assertPrivacyClean(label, jsonText) {
-  const hits = FORBIDDEN_PATTERNS.filter((p) => p.re.test(jsonText)).map((p) => p.name);
+function assertPrivacyClean(label, jsonText, patterns = FORBIDDEN_PATTERNS) {
+  const hits = patterns.filter((p) => p.re.test(jsonText)).map((p) => p.name);
   if (hits.length > 0) {
     throw new Error(`Privacy check FAILED for ${label}: matched ${hits.join(', ')}`);
   }
@@ -825,7 +922,7 @@ async function main() {
   const legacyDays = await buildPreT3HistoryDays(earliestT3Date);
   const ledger = buildMergedLedger(allShards, legacyDays);
   const ledgerJson = `${JSON.stringify(ledger, null, 2)}\n`;
-  assertPrivacyClean('data/t3-usage.json', ledgerJson);
+  assertPrivacyClean('data/t3-usage.json', ledgerJson, PUBLIC_LEDGER_FORBIDDEN_PATTERNS);
   await fs.writeFile(OUT_LEDGER_PATH, ledgerJson, 'utf8');
 
   console.log(
