@@ -14,6 +14,22 @@
 
 ---
 
+### AI coding activity
+
+<!-- TOKENHEAT:START -->
+<a href="https://www.sunnybharne.com/#ai-activity">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ai-usage-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/ai-usage-light.svg">
+    <img src="assets/ai-usage-light.svg" alt="AI coding usage dashboard across Codex, Claude Code, and Antigravity: $11,261.71 API estimate, 14.05B tokens over 112 active days (Jul–Dec 2026)" width="100%">
+  </picture>
+</a>
+
+<sub>$11,261.71 API estimate · 14.05B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/#ai-activity">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>
+<!-- TOKENHEAT:END -->
+
+---
+
 ### Work
 
 | Area | Stack & focus |
@@ -29,22 +45,6 @@
 - **[tokenheat](https://github.com/sunnybharne/tokenheat)** — Zero-dependency CLI and GitHub Action that builds a daily AI coding heatmap from local Codex, Claude, and Antigravity logs.
 - **[AzureProbe](https://github.com/sunnybharne/robotframework-azureprobe)** — Open-source Robot Framework library for verifying Azure VMs through PowerShell.
 - **[Neovim](https://github.com/sunnybharne/nvim)** & **[pi-agent.nvim](https://github.com/sunnybharne/pi-agent.nvim)** — Editor config and coding-agent plugin in Lua.
-
----
-
-### AI coding activity
-
-<!-- TOKENHEAT:START -->
-<a href="https://www.sunnybharne.com/#ai-activity">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ai-usage-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/ai-usage-light.svg">
-    <img src="assets/ai-usage-light.svg" alt="AI coding usage dashboard across Codex, Claude, and Antigravity: $4,280.80 API estimate, 11.66B tokens over 102 active days (Jul–Dec 2026)" width="100%">
-  </picture>
-</a>
-
-<sub>$4,280.80 API estimate · 11.66B tokens across Codex, Claude, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/#ai-activity">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Generated with <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a></sub>
-<!-- TOKENHEAT:END -->
 
 ---
 

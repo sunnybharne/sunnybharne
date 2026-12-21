@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-const usageData = JSON.parse(readFileSync('data/ai-usage.json', 'utf8'));
+const usageData = JSON.parse(readFileSync('data/t3-usage.json', 'utf8'));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function formatTokens(n: number): string {
@@ -11,6 +11,11 @@ function formatTokens(n: number): string {
   if (n >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
   if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
   return String(Math.round(n));
+}
+
+function formatUsd(n: number): string {
+  const safe = Number.isFinite(n) && n > 0 ? n : 0;
+  return `$${safe.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function formatDateShort(iso: string): string {
@@ -30,6 +35,12 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'I’m Sunny. I build Azure landing zones.', exact: true })).toBeVisible();
   await expect(page.locator('canvas, .home-intro svg')).toHaveCount(0);
   await expect(page.locator('.article-list-item')).toHaveCount(6);
+  await expect(page.locator('#recent-title')).toHaveText('Latest notes & architecture labs');
+  const aiBox = await page.locator('#ai-activity').boundingBox();
+  const recentBox = await page.locator('#recent-title').boundingBox();
+  expect(aiBox).not.toBeNull();
+  expect(recentBox).not.toBeNull();
+  expect(aiBox!.y).toBeLessThan(recentBox!.y);
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByText('Articles').click();
@@ -46,17 +57,30 @@ test('homepage AI coding activity dashboard switches Cost/Tokens tabs, filters p
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   const section = page.locator('#ai-activity');
+  const fullCost = formatUsd(usageData.totals.costUsd);
   const fullTokens = formatTokens(usageData.totals.totalTokens);
 
   await expect(section.getByRole('heading', { name: 'AI coding activity', exact: true })).toBeVisible();
+  await expect(page.locator('#recent-title')).toHaveText('Latest notes & architecture labs');
+  const aiBox = await section.boundingBox();
+  const recentBox = await page.locator('#recent-title').boundingBox();
+  expect(aiBox).not.toBeNull();
+  expect(recentBox).not.toBeNull();
+  expect(aiBox!.y).toBeLessThan(recentBox!.y);
 
-  // Default view is Cost tab (T3 Code Usage look with API estimate & Cache savings)
+  // Default view is Cost tab and Lifetime timeframe
   const metricGroup = section.getByRole('group', { name: 'Metric view' });
   const costTab = metricGroup.getByRole('button', { name: 'Cost', exact: true });
   const tokensTab = metricGroup.getByRole('button', { name: 'Tokens', exact: true });
+  const timeframeGroup = section.locator('[aria-label="Activity timeframe"]');
+  const lifetimeBtn = timeframeGroup.getByRole('button', { name: 'Lifetime', exact: true });
+  const ninetyDaysBtn = timeframeGroup.getByRole('button', { name: '90 days', exact: true });
+  const sixtyDaysBtn = timeframeGroup.getByRole('button', { name: '60 days', exact: true });
+  const thirtyDaysBtn = timeframeGroup.getByRole('button', { name: '30 days', exact: true });
 
   await expect(costTab).toHaveAttribute('aria-pressed', 'true');
-  await expect(section.locator('.ai-usage-total')).toContainText('$');
+  await expect(lifetimeBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect(section.locator('.ai-usage-total')).toHaveText(fullCost);
   await expect(section.locator('.ai-usage-sub')).toContainText('API estimate');
   await expect(section.locator('.ai-usage-sub')).toContainText(`${usageData.totals.activeDays} active days`);
   await expect(section.locator('.ai-usage-sub')).toContainText('sessions');
@@ -71,12 +95,16 @@ test('homepage AI coding activity dashboard switches Cost/Tokens tabs, filters p
   await expect(totalsSection).toContainText('Cache savings');
   await expect(totalsSection).toContainText('$');
 
+  const barsGrid = section.locator('.ai-bars-grid');
+  await expect(barsGrid).toContainText('Cost by type');
+  await expect(barsGrid).toContainText('Cost by speed');
+  await expect(barsGrid).toContainText('Standard');
+  await expect(barsGrid).toContainText('Fast');
+  await expect(barsGrid).toContainText('Ultrafast');
+  await expect(barsGrid).toContainText('Premium');
+
   await expect(section.locator('.ai-usage-footnote')).not.toContainText('NaN');
   await expect(section.locator('.ai-usage-footnote')).not.toContainText('undefined');
-  await expect(section.locator('.ai-usage-footnote').getByRole('link', { name: 'tokenheat', exact: true })).toHaveAttribute(
-    'href',
-    'https://github.com/sunnybharne/tokenheat'
-  );
 
   // Switch to Tokens tab and verify full token metrics
   await tokensTab.click();
@@ -85,12 +113,7 @@ test('homepage AI coding activity dashboard switches Cost/Tokens tabs, filters p
   await expect(section.locator('.ai-chart-header')).toContainText('Daily tokens');
   await expect(totalsSection).toContainText('Cache hit rate');
   await expect(totalsSection).toContainText(`${usageData.totals.cacheHitRatePct.toFixed(1)}%`);
-
-  const timeframeGroup = section.locator('[aria-label="Activity timeframe"]');
-  const lifetimeBtn = timeframeGroup.getByRole('button', { name: 'Lifetime', exact: true });
-  const ninetyDaysBtn = timeframeGroup.getByRole('button', { name: '90 days', exact: true });
-  const sixtyDaysBtn = timeframeGroup.getByRole('button', { name: '60 days', exact: true });
-  const thirtyDaysBtn = timeframeGroup.getByRole('button', { name: '30 days', exact: true });
+  await expect(barsGrid).toContainText('Output breakdown');
 
   await expect(lifetimeBtn).toHaveAttribute('aria-pressed', 'true');
   await ninetyDaysBtn.click();
@@ -112,7 +135,7 @@ test('homepage AI coding activity dashboard switches Cost/Tokens tabs, filters p
   await expect(section.locator('.ai-usage-total')).toHaveText(fullTokens);
 
   const filterGroup = section.getByRole('group', { name: 'Filter by AI provider' });
-  await filterGroup.getByRole('button', { name: 'Claude', exact: true }).click();
+  await filterGroup.getByRole('button', { name: 'Claude Code', exact: true }).click();
   await expect(section.locator('.ai-usage-total')).toHaveText(
     formatTokens(usageData.providers.claude.totalTokens)
   );
@@ -148,7 +171,8 @@ test('homepage AI coding activity dashboard switches Cost/Tokens tabs, filters p
   await expect(section.locator('.ai-breakdown-table tbody')).toContainText(peakDayLabel);
 
   const sortedDays = [...usageData.daily].sort(
-    (a: { total: number }, b: { total: number }) => b.total - a.total
+    (a: { costUsd: number; total: number }, b: { costUsd: number; total: number }) =>
+      b.costUsd - a.costUsd || b.total - a.total
   );
   const targetDayLabel = formatDateShort((sortedDays[1] ?? usageData.totals.peakDay).date);
   await section

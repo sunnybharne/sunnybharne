@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders GitHub-Camo-safe dark & light usage dashboard SVGs from data/ai-usage.json
+// Renders GitHub-Camo-safe dark & light usage dashboard SVGs from data/t3-usage.json
 // and updates README.md strictly inside <!-- TOKENHEAT:START --> ... <!-- TOKENHEAT:END -->.
 // Zero external dependencies; pure static SVG (no <script>, no external URLs/fonts, no animations).
 
@@ -10,12 +10,11 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const LEDGER_PATH = path.join(ROOT, 'data', 'ai-usage.json');
+const LEDGER_PATH = path.join(ROOT, 'data', 't3-usage.json');
 const DARK_SVG_PATH = path.join(ROOT, 'assets', 'ai-usage-dark.svg');
 const LIGHT_SVG_PATH = path.join(ROOT, 'assets', 'ai-usage-light.svg');
 const README_PATH = path.join(ROOT, 'README.md');
 const SITE_URL = 'https://www.sunnybharne.com/#ai-activity';
-const TOKENHEAT_URL = 'https://github.com/sunnybharne/tokenheat';
 
 const WIDTH = 900;
 const PAD_X = 28;
@@ -26,14 +25,6 @@ const MS_PER_DAY = 86_400_000;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const PROVIDER_KEYS = ['codex', 'antigravity', 'claude'];
 const README_PROVIDER_ORDER = ['codex', 'claude', 'antigravity'];
-
-// Standard public API list rates ($ per 1M tokens) used strictly at render time
-// for API cost estimates (data/ai-usage.json remains strictly counter-only).
-const API_RATES_PER_M = {
-  codex: { input: 2.5, cacheRead: 0.25, cacheWrite: 2.5, output: 15.0 },
-  antigravity: { input: 2.0, cacheRead: 0.2, cacheWrite: 2.0, output: 12.0 },
-  claude: { input: 3.0, cacheRead: 0.3, cacheWrite: 3.75, output: 15.0 },
-};
 
 const SANS =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
@@ -134,69 +125,6 @@ function formatUsdAxisTick(raw) {
   return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-function computeProviderCosts(ledger) {
-  const providersMap = ledger.providers || {};
-  const byProvider = {};
-  let totalCost = 0;
-  let totalSavings = 0;
-  let costInput = 0;
-  let costCacheRead = 0;
-  let costCacheWrite = 0;
-  let costOutput = 0;
-  let costThinking = 0;
-
-  for (const key of PROVIDER_KEYS) {
-    const p = providersMap[key] || {};
-    const r = API_RATES_PER_M[key];
-    const inputUncached = num(p.inputUncached);
-    const inputCached = num(p.inputCached);
-    const cacheWrite = num(p.cacheWrite);
-    const outputTokens = num(p.outputTokens);
-    const thinkingTokens = Math.min(outputTokens, Math.max(0, num(p.thinkingTokens)));
-    const totalTokens = num(p.totalTokens);
-
-    const cIn = (inputUncached / 1e6) * r.input;
-    const cRead = (inputCached / 1e6) * r.cacheRead;
-    const cWrite = (cacheWrite / 1e6) * r.cacheWrite;
-    const cOut = (outputTokens / 1e6) * r.output;
-    const cThink = (thinkingTokens / 1e6) * r.output;
-    const cost = cIn + cRead + cWrite + cOut;
-    const savings = (inputCached / 1e6) * Math.max(0, r.input - r.cacheRead);
-    const blendedPerToken = totalTokens > 0 ? cost / totalTokens : 0;
-
-    byProvider[key] = {
-      cost,
-      savings,
-      costInput: cIn,
-      costCacheRead: cRead,
-      costCacheWrite: cWrite,
-      costOutput: cOut,
-      costThinking: cThink,
-      blendedPerToken,
-    };
-
-    totalCost += cost;
-    totalSavings += savings;
-    costInput += cIn;
-    costCacheRead += cRead;
-    costCacheWrite += cWrite;
-    costOutput += cOut;
-    costThinking += cThink;
-  }
-
-  return {
-    byProvider,
-    totalCost,
-    totalSavings,
-    costInput,
-    costCacheRead,
-    costCacheWrite,
-    costOutput,
-    costThinking,
-    costResponse: Math.max(0, costOutput - costThinking),
-  };
-}
-
 function parseIsoParts(iso) {
   const [y, m, d] = String(iso || '1970-01-01')
     .slice(0, 10)
@@ -252,26 +180,47 @@ function formatMonthYear(ym) {
   return `${MONTHS[(m || 1) - 1]} ${y}`;
 }
 
+function emptyDailyEntry(date) {
+  return {
+    date,
+    total: 0,
+    costUsd: 0,
+    calls: 0,
+    sessions: 0,
+    codexCost: 0,
+    antigravityCost: 0,
+    claudeCost: 0,
+    codexTokens: 0,
+    antigravityTokens: 0,
+    claudeTokens: 0,
+  };
+}
+
 function buildContinuousDaily(dailyRaw) {
   const sorted = [...(Array.isArray(dailyRaw) ? dailyRaw : [])]
     .filter((entry) => entry && typeof entry.date === 'string')
     .sort((a, b) => a.date.localeCompare(b.date));
 
   if (sorted.length === 0) {
-    const fallback = '2026-01-01';
-    return [{ date: fallback, total: 0, codex: 0, antigravity: 0, claude: 0, calls: 0 }];
+    return [emptyDailyEntry('2026-01-01')];
   }
 
   const byDate = new Map();
   for (const entry of sorted) {
     const key = entry.date.slice(0, 10);
+    const provs = entry.providers || {};
     byDate.set(key, {
       date: key,
       total: num(entry.total),
-      codex: num(entry.codex),
-      antigravity: num(entry.antigravity),
-      claude: num(entry.claude),
+      costUsd: num(entry.costUsd),
       calls: num(entry.calls),
+      sessions: num(entry.sessions),
+      codexCost: num(provs.codex?.costUsd),
+      antigravityCost: num(provs.antigravity?.costUsd),
+      claudeCost: num(provs.claude?.costUsd),
+      codexTokens: num(provs.codex?.total),
+      antigravityTokens: num(provs.antigravity?.total),
+      claudeTokens: num(provs.claude?.total),
     });
   }
 
@@ -280,16 +229,7 @@ function buildContinuousDaily(dailyRaw) {
   const out = [];
   for (let d = startNum; d <= endNum; d += 1) {
     const iso = dayNumToIso(d);
-    out.push(
-      byDate.get(iso) || {
-        date: iso,
-        total: 0,
-        codex: 0,
-        antigravity: 0,
-        claude: 0,
-        calls: 0,
-      },
-    );
+    out.push(byDate.get(iso) || emptyDailyEntry(iso));
   }
   return out;
 }
@@ -512,12 +452,13 @@ function allocateSegmentWidths(segments, totalWidth, gap = 3, minWidth = 10) {
   });
 }
 
-function buildMonthlyBreakdown(dailyRaw, costModel) {
+function buildMonthlyBreakdown(dailyRaw, totalCostUsd) {
   const byMonth = new Map();
   for (const entry of Array.isArray(dailyRaw) ? dailyRaw : []) {
     if (!entry || typeof entry.date !== 'string') continue;
     const ym = entry.date.slice(0, 7);
     const total = num(entry.total);
+    const cost = num(entry.costUsd);
     if (!byMonth.has(ym)) {
       byMonth.set(ym, {
         ym,
@@ -526,36 +467,35 @@ function buildMonthlyBreakdown(dailyRaw, costModel) {
         cost: 0,
         calls: 0,
         activeDays: 0,
-        codex: 0,
-        antigravity: 0,
-        claude: 0,
+        providerCost: { codex: 0, antigravity: 0, claude: 0 },
+        providerTokens: { codex: 0, antigravity: 0, claude: 0 },
       });
     }
     const bucket = byMonth.get(ym);
-    const codexT = num(entry.codex);
-    const agyT = num(entry.antigravity);
-    const claudeT = num(entry.claude);
+    const provs = entry.providers || {};
     bucket.total += total;
+    bucket.cost += cost;
     bucket.calls += num(entry.calls);
-    bucket.codex += codexT;
-    bucket.antigravity += agyT;
-    bucket.claude += claudeT;
-    bucket.cost +=
-      codexT * costModel.byProvider.codex.blendedPerToken +
-      agyT * costModel.byProvider.antigravity.blendedPerToken +
-      claudeT * costModel.byProvider.claude.blendedPerToken;
-    if (total > 0) bucket.activeDays += 1;
+    for (const key of PROVIDER_KEYS) {
+      bucket.providerCost[key] += num(provs[key]?.costUsd);
+      bucket.providerTokens[key] += num(provs[key]?.total);
+    }
+    if (total > 0 || cost > 0) bucket.activeDays += 1;
   }
 
-  const totalCostDenom = Math.max(1e-6, costModel.totalCost);
+  const totalCostDenom = Math.max(1e-6, num(totalCostUsd));
   return Array.from(byMonth.values())
-    .filter((row) => row.total > 0)
+    .filter((row) => row.total > 0 || row.cost > 0)
     .map((row) => {
       let dominant = 'codex';
-      let best = -1;
+      let bestCost = -1;
+      let bestTokens = -1;
       for (const key of PROVIDER_KEYS) {
-        if (row[key] > best) {
-          best = row[key];
+        const c = row.providerCost[key];
+        const t = row.providerTokens[key];
+        if (c > bestCost || (c === bestCost && t > bestTokens)) {
+          bestCost = c;
+          bestTokens = t;
           dominant = key;
         }
       }
@@ -667,45 +607,53 @@ function renderSvg(ledger, theme) {
   const activeDays = num(totals.activeDays);
   const longestStreakDays = num(totals.longestStreakDays);
 
-  const costModel = computeProviderCosts(ledger);
+  const totalCostUsd = num(totals.costUsd);
+  const cacheSavingsUsd = num(totals.cacheSavingsUsd);
+  const costInputUsd = num(totals.costInputUsd);
+  const costCacheReadUsd = num(totals.costCacheReadUsd);
+  const costCacheWriteUsd = num(totals.costCacheWriteUsd);
+  const costOutputUsd = num(totals.costOutputUsd);
+  const costStandardUsd = num(totals.costStandardUsd);
+  const costFastUsd = num(totals.costFastUsd);
+  const costUltrafastUsd = num(totals.costUltrafastUsd);
+  const speedPremiumUsd = num(totals.speedPremiumUsd);
+
   const continuousDaily = buildContinuousDaily(ledger.daily);
   const firstIso = continuousDaily[0].date;
   const lastIso = continuousDaily[continuousDaily.length - 1].date;
   const midIso = continuousDaily[Math.floor((continuousDaily.length - 1) / 2)].date;
   const dateRangeLabel = formatDateRange(firstIso, lastIso);
 
-  // Per-day cost per provider using each provider's exact blended rate
-  const dailyCosts = continuousDaily.map((d) => {
-    const codex = d.codex * costModel.byProvider.codex.blendedPerToken;
-    const antigravity = d.antigravity * costModel.byProvider.antigravity.blendedPerToken;
-    const claude = d.claude * costModel.byProvider.claude.blendedPerToken;
-    return { date: d.date, codex, antigravity, claude, total: codex + antigravity + claude };
-  });
-
-  let peakCostDay = dailyCosts[0] || { date: lastIso, total: 0 };
-  for (const dc of dailyCosts) {
-    if (dc.total > peakCostDay.total) peakCostDay = dc;
+  let peakCostDay =
+    totals.peakDay && typeof totals.peakDay.date === 'string'
+      ? { date: totals.peakDay.date, total: num(totals.peakDay.costUsd) }
+      : null;
+  if (!peakCostDay) {
+    peakCostDay = continuousDaily.reduce(
+      (best, d) => (d.costUsd > best.total ? { date: d.date, total: d.costUsd } : best),
+      { date: lastIso, total: 0 },
+    );
   }
 
-  // Sorted providers (descending by estimated cost)
+  // Sorted providers (descending by exact costUsd)
   const providerRows = PROVIDER_KEYS.map((key) => {
     const raw = providersMap[key] || {};
     const tokens = num(raw.totalTokens);
-    const pCost = costModel.byProvider[key].cost;
+    const pCost = num(raw.costUsd);
     return {
       key,
       label: raw.label || key[0].toUpperCase() + key.slice(1),
       totalTokens: tokens,
       cost: pCost,
-      costSharePct: costModel.totalCost > 0 ? (pCost / costModel.totalCost) * 100 : 0,
+      costSharePct: totalCostUsd > 0 ? (pCost / totalCostUsd) * 100 : 0,
       sessions: num(raw.sessions),
       color: theme.providers[key].color,
       fillOpacity: theme.providers[key].fillOpacity,
     };
   }).sort((a, b) => b.cost - a.cost || b.totalTokens - a.totalTokens);
 
-  // Monthly breakdown (sorted by estimated cost)
-  const monthlyRows = buildMonthlyBreakdown(ledger.daily, costModel);
+  // Monthly breakdown (sorted by exact monthly costUsd)
+  const monthlyRows = buildMonthlyBreakdown(ledger.daily, totalCostUsd);
   const maxMonthCost = Math.max(1e-6, ...monthlyRows.map((r) => r.cost));
 
   // Vertical layout coordinates (exact 900 x 720 for 6 rows)
@@ -739,15 +687,21 @@ function renderSvg(ledger, theme) {
   const footerTextY = tableBottomY + 23;
   const height = tableBottomY + 35; // 720 when 6 rows
 
-  // Chart math (Daily cost per provider)
-  const dayCount = dailyCosts.length;
-  const xs = dailyCosts.map((_, idx) =>
+  // Chart math (exact daily costUsd per provider)
+  const dayCount = continuousDaily.length;
+  const xs = continuousDaily.map((_, idx) =>
     dayCount > 1 ? plotX + (idx / (dayCount - 1)) * plotW : plotX + plotW / 2,
   );
+  const providerCostField = {
+    codex: 'codexCost',
+    antigravity: 'antigravityCost',
+    claude: 'claudeCost',
+  };
   let maxDailyProviderCost = 0;
-  for (const day of dailyCosts) {
+  for (const day of continuousDaily) {
     for (const key of PROVIDER_KEYS) {
-      if (day[key] > maxDailyProviderCost) maxDailyProviderCost = day[key];
+      const val = day[providerCostField[key]];
+      if (val > maxDailyProviderCost) maxDailyProviderCost = val;
     }
   }
   const { yMax, ticks } = computeNiceYAxis(maxDailyProviderCost);
@@ -755,7 +709,7 @@ function renderSvg(ledger, theme) {
   // Draw order: Codex first, then Claude, then Antigravity so accent spikes stay crisp
   const chartOrder = ['codex', 'claude', 'antigravity'];
   const seriesPaths = chartOrder.map((key) => {
-    const vals = dailyCosts.map((d) => d[key]);
+    const vals = continuousDaily.map((d) => d[providerCostField[key]]);
     const { strokePath, areaPath } = buildMonotoneSplinePaths(
       xs,
       vals,
@@ -779,7 +733,7 @@ function renderSvg(ledger, theme) {
     { label: 'Cached input', value: formatTokens(inputCached) },
     { label: 'Uncached input', value: formatTokens(inputUncached) },
     { label: 'Output', value: formatTokens(outputTokens) },
-    { label: 'Cache savings', value: formatUsd(costModel.totalSavings) },
+    { label: 'Cache savings', value: formatUsd(cacheSavingsUsd) },
   ];
 
   // Segmented bars (two 406px columns: x=28..434 and x=466..872)
@@ -789,20 +743,21 @@ function renderSvg(ledger, theme) {
 
   const typeSegments = allocateSegmentWidths(
     [
-      { label: 'Input', value: costModel.costInput, color: theme.segments[1] },
-      { label: 'Cache read', value: costModel.costCacheRead, color: theme.segments[0] },
-      { label: 'Cache write', value: costModel.costCacheWrite, color: theme.segments[2] },
-      { label: 'Output', value: costModel.costOutput, color: theme.segments[3] },
+      { label: 'Input', value: costInputUsd, color: theme.segments[1] },
+      { label: 'Cache read', value: costCacheReadUsd, color: theme.segments[0] },
+      { label: 'Cache write', value: costCacheWriteUsd, color: theme.segments[2] },
+      { label: 'Output', value: costOutputUsd, color: theme.segments[3] },
     ],
     colW,
     3,
     12,
   );
 
-  const outputSegments = allocateSegmentWidths(
+  const speedSegments = allocateSegmentWidths(
     [
-      { label: 'Response', value: costModel.costResponse, color: theme.segments[1] },
-      { label: 'Thinking', value: costModel.costThinking, color: theme.segments[3] },
+      { label: 'Standard', value: costStandardUsd, color: theme.segments[0] },
+      { label: 'Fast', value: costFastUsd, color: theme.segments[1] },
+      { label: 'Ultrafast', value: costUltrafastUsd, color: theme.segments[3] },
     ],
     colW,
     3,
@@ -810,19 +765,21 @@ function renderSvg(ledger, theme) {
   );
 
   const typeLegendItems = [
-    { label: 'Input', value: formatUsd(costModel.costInput), color: theme.segments[1], x: leftBarX, y: legendRow1Y },
-    { label: 'Cache read', value: formatUsd(costModel.costCacheRead), color: theme.segments[0], x: leftBarX + 188, y: legendRow1Y },
-    { label: 'Cache write', value: formatUsd(costModel.costCacheWrite), color: theme.segments[2], x: leftBarX, y: legendRow2Y },
-    { label: 'Output', value: formatUsd(costModel.costOutput), color: theme.segments[3], x: leftBarX + 188, y: legendRow2Y },
+    { label: 'Input', value: formatUsd(costInputUsd), color: theme.segments[1], x: leftBarX, y: legendRow1Y },
+    { label: 'Cache read', value: formatUsd(costCacheReadUsd), color: theme.segments[0], x: leftBarX + 188, y: legendRow1Y },
+    { label: 'Cache write', value: formatUsd(costCacheWriteUsd), color: theme.segments[2], x: leftBarX, y: legendRow2Y },
+    { label: 'Output', value: formatUsd(costOutputUsd), color: theme.segments[3], x: leftBarX + 188, y: legendRow2Y },
   ];
 
-  const outputLegendItems = [
-    { label: 'Response', value: formatUsd(costModel.costResponse), color: theme.segments[1], x: rightBarX, y: legendRow1Y },
-    { label: 'Thinking', value: formatUsd(costModel.costThinking), color: theme.segments[3], x: rightBarX + 196, y: legendRow1Y },
+  const speedLegendItems = [
+    { label: 'Standard', value: formatUsd(costStandardUsd), color: theme.segments[0], x: rightBarX, y: legendRow1Y },
+    { label: 'Fast', value: formatUsd(costFastUsd), color: theme.segments[1], x: rightBarX + 146, y: legendRow1Y },
+    { label: 'Ultrafast', value: formatUsd(costUltrafastUsd), color: theme.segments[3], x: rightBarX + 274, y: legendRow1Y },
   ];
 
+  const scopeNote = ledger.scopeNote || 'Live T3 Code usage telemetry';
   const updatedLabel = ledger.updatedAt ? formatDateFull(ledger.updatedAt) : formatDateFull(lastIso);
-  const ariaLabel = `AI usage dashboard across all providers: ${formatUsd(costModel.totalCost)} API estimate, ${formatTokens(totalTokens)} tokens across ${formatInt(sessions)} sessions (${dateRangeLabel})`;
+  const ariaLabel = `AI usage dashboard across all providers: ${formatUsd(totalCostUsd)} API estimate, ${formatTokens(totalTokens)} tokens across ${formatInt(sessions)} sessions (${dateRangeLabel})`;
 
   const lines = [];
   lines.push(
@@ -830,7 +787,7 @@ function renderSvg(ledger, theme) {
   );
   lines.push(`  <title>${esc(ariaLabel)}</title>`);
   lines.push(
-    `  <desc>${esc(`Estimated API cost ${formatUsd(costModel.totalCost)} across ${formatTokens(totalTokens)} tokens, ${formatUsd(costModel.totalSavings)} cache savings, ${formatInt(activeDays)} active days.`)}</desc>`,
+    `  <desc>${esc(`Estimated API cost ${formatUsd(totalCostUsd)} across ${formatTokens(totalTokens)} tokens, ${formatUsd(cacheSavingsUsd)} cache savings, ${formatInt(activeDays)} active days.`)}</desc>`,
   );
 
   // Defs: card clip, plot clip, provider area gradients
@@ -892,7 +849,7 @@ function renderSvg(ledger, theme) {
 
   // 2. Hero Left Column (x=28..308)
   lines.push(
-    `    <text x="${PAD_X}" y="86" font-family="${SANS}" font-size="34" font-weight="700" letter-spacing="-0.03em" fill="${theme.text}">${esc(formatUsd(costModel.totalCost))}</text>`,
+    `    <text x="${PAD_X}" y="86" font-family="${SANS}" font-size="34" font-weight="700" letter-spacing="-0.03em" fill="${theme.text}">${esc(formatUsd(totalCostUsd))}</text>`,
   );
   lines.push(
     `    <text x="${PAD_X}" y="106" font-family="${SANS}" font-size="11.5" fill="${theme.muted}">${esc(`${formatInt(sessions)} sessions · API estimate · ${formatTokens(totalTokens)} tokens`)}</text>`,
@@ -1016,19 +973,19 @@ function renderSvg(ledger, theme) {
     );
   }
 
-  // Right: Output cost
+  // Right: Cost by speed
   lines.push(
-    `    <text x="${rightBarX}" y="${barsTitleY}" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${theme.text}">Output cost</text>`,
+    `    <text x="${rightBarX}" y="${barsTitleY}" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${theme.text}">Cost by speed</text>`,
   );
   lines.push(
-    `    <text x="${RIGHT_X}" y="${barsTitleY}" text-anchor="end" font-family="${SANS}" font-size="11.5" fill="${theme.muted}">${esc(`Output ${formatUsd(costModel.costOutput)}`)}</text>`,
+    `    <text x="${RIGHT_X}" y="${barsTitleY}" text-anchor="end" font-family="${SANS}" font-size="11.5" fill="${theme.muted}">${esc(`Premium ${formatUsd(speedPremiumUsd)}`)}</text>`,
   );
-  for (const seg of outputSegments) {
+  for (const seg of speedSegments) {
     lines.push(
       `    <rect x="${fmtNum(rightBarX + seg.x)}" y="${barsY}" width="${fmtNum(seg.width)}" height="${barH}" rx="4" fill="${seg.color}"/>`,
     );
   }
-  for (const item of outputLegendItems) {
+  for (const item of speedLegendItems) {
     lines.push(
       `    <rect x="${fmtNum(item.x)}" y="${fmtNum(item.y - 7.5)}" width="7" height="7" rx="1.5" fill="${item.color}"/>`,
     );
@@ -1040,7 +997,7 @@ function renderSvg(ledger, theme) {
     `    <text x="${rightBarX}" y="${legendRow2Y}" font-family="${SANS}" font-size="11" fill="${theme.muted}">Active days<tspan font-family="${MONO}" font-weight="500" fill="${theme.text}" dx="6">${esc(`${formatInt(activeDays)}d`)}</tspan></text>`,
   );
   lines.push(
-    `    <text x="${rightBarX + 196}" y="${legendRow2Y}" font-family="${SANS}" font-size="11" fill="${theme.muted}">Best streak<tspan font-family="${MONO}" font-weight="500" fill="${theme.text}" dx="6">${esc(`${formatInt(longestStreakDays)}d`)}</tspan></text>`,
+    `    <text x="${rightBarX + 146}" y="${legendRow2Y}" font-family="${SANS}" font-size="11" fill="${theme.muted}">Best streak<tspan font-family="${MONO}" font-weight="500" fill="${theme.text}" dx="6">${esc(`${formatInt(longestStreakDays)}d`)}</tspan></text>`,
   );
 
   // 5. Breakdown Table
@@ -1121,10 +1078,10 @@ function renderSvg(ledger, theme) {
     `    <line x1="1" y1="${footerDividerY}" x2="${WIDTH - 1}" y2="${footerDividerY}" stroke="${theme.divider}" stroke-width="1"/>`,
   );
   lines.push(
-    `    <text x="${PAD_X}" y="${footerTextY}" font-family="${SANS}" font-size="10.5" fill="${theme.mutedSoft}">${esc(`API estimate from public list rates · Local telemetry · Updated ${updatedLabel}`)}</text>`,
+    `    <text x="${PAD_X}" y="${footerTextY}" font-family="${SANS}" font-size="10.5" fill="${theme.mutedSoft}">${esc(`${scopeNote} · Updated ${updatedLabel}`)}</text>`,
   );
   lines.push(
-    `    <text x="${RIGHT_X}" y="${footerTextY}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${theme.mutedSoft}">tokenheat</text>`,
+    `    <text x="${RIGHT_X}" y="${footerTextY}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${theme.mutedSoft}">T3 Code</text>`,
   );
 
   lines.push('  </g>');
@@ -1145,14 +1102,13 @@ function formatProviderList(providersMap) {
 
 function renderReadmeBlock(ledger) {
   const totals = ledger.totals || {};
-  const costModel = computeProviderCosts(ledger);
   const continuousDaily = buildContinuousDaily(ledger.daily);
   const span = formatReadmeSpan(
     continuousDaily[0].date,
     continuousDaily[continuousDaily.length - 1].date,
   );
   const totalLabel = formatTokens(totals.totalTokens);
-  const costLabel = formatUsd(costModel.totalCost);
+  const costLabel = formatUsd(totals.costUsd);
   const activeDays = formatInt(totals.activeDays);
   const providerList = formatProviderList(ledger.providers);
   const alt = `AI coding usage dashboard across ${providerList}: ${costLabel} API estimate, ${totalLabel} tokens over ${activeDays} active days (${span})`;
@@ -1166,7 +1122,7 @@ function renderReadmeBlock(ledger) {
     '  </picture>',
     '</a>',
     '',
-    `<sub>${esc(costLabel)} API estimate · ${esc(totalLabel)} tokens across ${esc(providerList)} (${esc(span)}) · <a href="${SITE_URL}">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Generated with <a href="${TOKENHEAT_URL}">tokenheat</a></sub>`,
+    `<sub>${esc(costLabel)} API estimate · ${esc(totalLabel)} tokens across ${esc(providerList)} (${esc(span)}) · <a href="${SITE_URL}">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>`,
   ].join('\n');
 }
 

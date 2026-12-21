@@ -102,20 +102,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="recent-title">
-        <div className="section-heading">
-          <h2 id="recent-title">Latest notes &amp; architecture labs</h2>
-          <Link className="text-link" href="/articles/">All {articles.length} articles →</Link>
-        </div>
-        <ArticleList articles={articles.slice(0, 6)} compact />
-      </section>
-
       <section className="home-section" id="ai-activity" aria-labelledby="ai-activity-title">
         <div className="section-heading">
           <h2 id="ai-activity-title">AI coding activity</h2>
           <a className="text-link" href="https://github.com/sunnybharne/tokenheat">tokenheat →</a>
         </div>
         <AiUsageHeatmap />
+      </section>
+
+      <section className="home-section" aria-labelledby="recent-title">
+        <div className="section-heading">
+          <h2 id="recent-title">Latest notes &amp; architecture labs</h2>
+          <Link className="text-link" href="/articles/">All {articles.length} articles →</Link>
+        </div>
+        <ArticleList articles={articles.slice(0, 6)} compact />
       </section>
 
       {videos.length > 0 ? (

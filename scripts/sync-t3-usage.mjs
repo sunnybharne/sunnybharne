@@ -1,0 +1,756 @@
+#!/usr/bin/env node
+// Syncs live usage metrics from T3 Code's local usage-summary-cache-v1.json on Mac mini
+// and reachable Tailscale peers (tuf-asus, sunnys-macbook-pro) into privacy-safe,
+// monotonic per-machine shards (data/t3-usage/machines/m_<10hex>.json) and the merged
+// public ledger (data/t3-usage.json).
+//
+// Privacy contract:
+// - Aggregates strictly by (day, provider) — NEVER exports sourcePath, hostId,
+//   usernames, emails, IPs, or internal model codenames.
+// - Runs an automated privacy gate before writing any file to disk.
+
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+const LEGACY_TOKENHEAT_PATH = path.join(ROOT, 'data', 'ai-usage.json');
+const MACHINES_DIR = path.join(ROOT, 'data', 't3-usage', 'machines');
+const OUT_LEDGER_PATH = path.join(ROOT, 'data', 't3-usage.json');
+
+const PROVIDERS = ['codex', 'antigravity', 'claude'];
+const PROVIDER_LABELS = {
+  codex: 'Codex',
+  antigravity: 'Antigravity',
+  claude: 'Claude Code',
+};
+
+// Standard public API list rates ($ per 1M tokens) used ONLY for optional
+// pre-T3 historical days seeded from data/ai-usage.json before T3 Code's earliest day.
+const LEGACY_RATES_PER_M = {
+  codex: { input: 2.5, cacheRead: 0.25, cacheWrite: 2.5, output: 15.0 },
+  antigravity: { input: 2.0, cacheRead: 0.2, cacheWrite: 2.0, output: 12.0 },
+  claude: { input: 3.0, cacheRead: 0.3, cacheWrite: 3.75, output: 15.0 },
+};
+
+const MS_PER_DAY = 86_400_000;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const FORBIDDEN_PATTERNS = [
+  { name: 'filesystem-path', re: /(?:\/Users\/|\/home\/|\/Volumes\/|[A-Za-z]:\\Users\\|~\/)/i },
+  { name: 'email', re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/ },
+  { name: 'local-hostname', re: /\b[A-Za-z0-9-]+\.(?:local|ts\.net)\b/i },
+  { name: 'identity', re: /(?:sunnybharne|sunnys-mac-mini|sunnys-macbook-pro|tuf-asus|papliba)/i },
+  {
+    name: 'internal-codename',
+    re: /\b(?:gpt-6|gpt-5\.6|astra|gemini-4|neon-control|helium|hydrogen|carbon|claude-opus-5|claude-sonnet-5|claude-haiku-5|claude-fable)\b/i,
+  },
+  { name: 'ipv4', re: /\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b/ },
+];
+
+function num(v) {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+function roundInt(v) {
+  return Math.max(0, Math.round(num(v)));
+}
+
+function roundUsd(v) {
+  return Math.round(Math.max(0, num(v)) * 1_000_000) / 1_000_000;
+}
+
+function isoToDayNum(iso) {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / MS_PER_DAY);
+}
+
+function machineHash(seed) {
+  const hex = createHash('sha256').update(`t3-usage-v1\0${seed}`).digest('hex').slice(0, 10);
+  return `m_${hex}`;
+}
+
+function normalizeProvider(raw) {
+  const s = String(raw || '').toLowerCase();
+  if (s === 'codex' || s === 'openai') return 'codex';
+  if (s === 'antigravity' || s === 'gemini') return 'antigravity';
+  if (s === 'claude' || s === 'claudeagent' || s === 'anthropic') return 'claude';
+  return null;
+}
+
+function createEmptyBucket() {
+  return {
+    total: 0,
+    inputUncached: 0,
+    inputCached: 0,
+    cacheWrite: 0,
+    output: 0,
+    reasoning: 0,
+    calls: 0,
+    sessions: 0,
+    costUsd: 0,
+    cacheSavingsUsd: 0,
+    costInputUsd: 0,
+    costCacheReadUsd: 0,
+    costCacheWriteUsd: 0,
+    costOutputUsd: 0,
+    costFastUsd: 0,
+    costUltrafastUsd: 0,
+    speedPremiumUsd: 0,
+  };
+}
+
+function addBucket(target, src) {
+  target.total += roundInt(src.total);
+  target.inputUncached += roundInt(src.inputUncached);
+  target.inputCached += roundInt(src.inputCached);
+  target.cacheWrite += roundInt(src.cacheWrite);
+  target.output += roundInt(src.output);
+  target.reasoning += roundInt(src.reasoning);
+  target.calls += roundInt(src.calls);
+  target.sessions += roundInt(src.sessions);
+  target.costUsd = roundUsd(target.costUsd + num(src.costUsd));
+  target.cacheSavingsUsd = roundUsd(target.cacheSavingsUsd + num(src.cacheSavingsUsd));
+  target.costInputUsd = roundUsd(target.costInputUsd + num(src.costInputUsd));
+  target.costCacheReadUsd = roundUsd(target.costCacheReadUsd + num(src.costCacheReadUsd));
+  target.costCacheWriteUsd = roundUsd(target.costCacheWriteUsd + num(src.costCacheWriteUsd));
+  target.costOutputUsd = roundUsd(target.costOutputUsd + num(src.costOutputUsd));
+  target.costFastUsd = roundUsd(target.costFastUsd + num(src.costFastUsd));
+  target.costUltrafastUsd = roundUsd(target.costUltrafastUsd + num(src.costUltrafastUsd));
+  target.speedPremiumUsd = roundUsd(target.speedPremiumUsd + num(src.speedPremiumUsd));
+}
+
+function cleanBucket(raw) {
+  const inputUncached = roundInt(raw?.inputUncached);
+  const inputCached = roundInt(raw?.inputCached);
+  const cacheWrite = roundInt(raw?.cacheWrite);
+  const output = roundInt(raw?.output);
+  const reasoning = Math.min(output, roundInt(raw?.reasoning));
+  const total = Math.max(roundInt(raw?.total), inputUncached + inputCached + cacheWrite + output);
+
+  const costInputUsd = roundUsd(raw?.costInputUsd);
+  const costCacheReadUsd = roundUsd(raw?.costCacheReadUsd);
+  const costCacheWriteUsd = roundUsd(raw?.costCacheWriteUsd);
+  const costOutputUsd = roundUsd(raw?.costOutputUsd);
+  const catSum = roundUsd(costInputUsd + costCacheReadUsd + costCacheWriteUsd + costOutputUsd);
+  const costUsd = roundUsd(Math.max(num(raw?.costUsd), catSum));
+  const costFastUsd = Math.min(costUsd, roundUsd(raw?.costFastUsd));
+  const costUltrafastUsd = Math.min(Math.max(0, roundUsd(costUsd - costFastUsd)), roundUsd(raw?.costUltrafastUsd));
+  const speedPremiumUsd = Math.min(costUsd, roundUsd(raw?.speedPremiumUsd));
+
+  return {
+    total,
+    inputUncached,
+    inputCached,
+    cacheWrite,
+    output,
+    reasoning,
+    calls: roundInt(raw?.calls),
+    sessions: roundInt(raw?.sessions),
+    costUsd,
+    cacheSavingsUsd: roundUsd(raw?.cacheSavingsUsd),
+    costInputUsd,
+    costCacheReadUsd,
+    costCacheWriteUsd,
+    costOutputUsd,
+    costFastUsd,
+    costUltrafastUsd,
+    speedPremiumUsd,
+  };
+}
+
+/**
+ * Picks the freshest full-window (day granularity, all providers) summary entry
+ * from a T3 Code usage-summary-cache-v1.json payload.
+ */
+function pickBestSummaryEntry(cacheObj) {
+  const entries = Array.isArray(cacheObj?.entries) ? cacheObj.entries : [];
+  const candidates = [];
+
+  for (const entry of entries) {
+    const summary = entry?.summary;
+    if (!summary || !Array.isArray(summary.buckets)) continue;
+    let granularity = 'day';
+    let providerFilter = null;
+    if (typeof entry.key === 'string') {
+      try {
+        const parsedKey = JSON.parse(entry.key);
+        if (Array.isArray(parsedKey)) {
+          granularity = parsedKey[3] ?? 'day';
+          providerFilter = parsedKey[4] ?? null;
+        }
+      } catch {
+        // Ignore unparseable key.
+      }
+    }
+    if (granularity !== 'day' || providerFilter !== null) continue;
+    const since = typeof summary.sinceDay === 'string' ? summary.sinceDay : '';
+    const until = typeof summary.untilDay === 'string' ? summary.untilDay : '';
+    const spanDays =
+      DATE_RE.test(since) && DATE_RE.test(until)
+        ? Math.max(0, isoToDayNum(until) - isoToDayNum(since) + 1)
+        : 0;
+    const readAtMs = Date.parse(summary.readAt || '') || 0;
+    candidates.push({ summary, spanDays, readAtMs });
+  }
+
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => {
+    const aFull = a.spanDays >= 85 ? 1 : 0;
+    const bFull = b.spanDays >= 85 ? 1 : 0;
+    if (bFull !== aFull) return bFull - aFull;
+    if (b.readAtMs !== a.readAtMs) return b.readAtMs - a.readAtMs;
+    return b.spanDays - a.spanDays;
+  });
+  return candidates[0].summary;
+}
+
+/**
+ * Extracts strictly privacy-safe per-(day, provider) aggregates from a T3 Code summary.
+ */
+function extractShardFromT3Summary(machineId, summary) {
+  const days = {};
+  for (const b of summary.buckets || []) {
+    const day = typeof b?.day === 'string' ? b.day.slice(0, 10) : '';
+    if (!DATE_RE.test(day)) continue;
+    const provider = normalizeProvider(b.provider);
+    if (!provider) continue;
+
+    const t = b.totals || {};
+    const inputUncached = roundInt(t.uncachedInputTokens);
+    const inputCached = roundInt(t.cachedInputTokens);
+    const cacheWrite = roundInt(t.cacheCreationTokens);
+    const output = roundInt(t.outputTokens);
+    const reasoning = Math.min(output, roundInt(t.reasoningTokens));
+    const total = inputUncached + inputCached + cacheWrite + output;
+    if (total <= 0 && num(b.costUsd) <= 0 && roundInt(b.records) <= 0) continue;
+
+    const cat = b.categoryCostUsd || {};
+    const piece = cleanBucket({
+      total,
+      inputUncached,
+      inputCached,
+      cacheWrite,
+      output,
+      reasoning,
+      calls: roundInt(b.records),
+      sessions: roundInt(b.sessions),
+      costUsd: num(b.costUsd),
+      cacheSavingsUsd: num(b.cacheSavingsUsd),
+      costInputUsd: num(cat.input),
+      costCacheReadUsd: num(cat.cacheRead),
+      costCacheWriteUsd: num(cat.cacheWrite),
+      costOutputUsd: num(cat.output),
+      costFastUsd: num(b.fastCostUsd),
+      costUltrafastUsd: num(b.ultrafastCostUsd),
+      speedPremiumUsd: num(b.speedPremiumUsd),
+    });
+
+    if (!days[day]) days[day] = {};
+    if (!days[day][provider]) days[day][provider] = createEmptyBucket();
+    addBucket(days[day][provider], piece);
+  }
+
+  return {
+    schemaVersion: 1,
+    source: 't3-code',
+    machineId,
+    updatedAt:
+      typeof summary.readAt === 'string' && Number.isFinite(Date.parse(summary.readAt))
+        ? new Date(summary.readAt).toISOString()
+        : new Date().toISOString(),
+    coveredSince: typeof summary.sinceDay === 'string' ? summary.sinceDay : null,
+    coveredUntil: typeof summary.untilDay === 'string' ? summary.untilDay : null,
+    days,
+  };
+}
+
+/**
+ * Monotonically merges a freshly scanned machine shard with its previously stored shard:
+ * - Days strictly older than `fresh.coveredSince` are preserved untouched (protects Lifetime
+ *   when T3 Code's 90-day rolling cache moves forward).
+ * - Days inside the fresh window take fresh values when fresh >= existing (or monotonic max
+ *   if a local transcript was pruned/deleted).
+ */
+function mergeMachineShardMonotonic(existing, fresh) {
+  if (!existing) return fresh;
+  const allDates = new Set([
+    ...Object.keys(existing.days || {}),
+    ...Object.keys(fresh.days || {}),
+  ]);
+  const sortedDates = Array.from(allDates).sort();
+  const mergedDays = {};
+
+  for (const date of sortedDates) {
+    const eDay = existing.days?.[date] || {};
+    const fDay = fresh.days?.[date] || {};
+    const insideFreshWindow =
+      Boolean(fresh.coveredSince) &&
+      date >= fresh.coveredSince &&
+      (!fresh.coveredUntil || date <= fresh.coveredUntil);
+
+    const outDay = {};
+    for (const provider of PROVIDERS) {
+      const e = eDay[provider] ? cleanBucket(eDay[provider]) : null;
+      const f = fDay[provider] ? cleanBucket(fDay[provider]) : null;
+      if (e && !f) {
+        outDay[provider] = e;
+      } else if (!e && f) {
+        outDay[provider] = f;
+      } else if (e && f) {
+        if (insideFreshWindow && f.total >= e.total && f.costUsd >= e.costUsd) {
+          outDay[provider] = f;
+        } else {
+          // High-water monotonic guard
+          const best = cleanBucket({
+            total: Math.max(e.total, f.total),
+            inputUncached: Math.max(e.inputUncached, f.inputUncached),
+            inputCached: Math.max(e.inputCached, f.inputCached),
+            cacheWrite: Math.max(e.cacheWrite, f.cacheWrite),
+            output: Math.max(e.output, f.output),
+            reasoning: Math.max(e.reasoning, f.reasoning),
+            calls: Math.max(e.calls, f.calls),
+            sessions: Math.max(e.sessions, f.sessions),
+            costUsd: Math.max(e.costUsd, f.costUsd),
+            cacheSavingsUsd: Math.max(e.cacheSavingsUsd, f.cacheSavingsUsd),
+            costInputUsd: Math.max(e.costInputUsd, f.costInputUsd),
+            costCacheReadUsd: Math.max(e.costCacheReadUsd, f.costCacheReadUsd),
+            costCacheWriteUsd: Math.max(e.costCacheWriteUsd, f.costCacheWriteUsd),
+            costOutputUsd: Math.max(e.costOutputUsd, f.costOutputUsd),
+            costFastUsd: Math.max(e.costFastUsd, f.costFastUsd),
+            costUltrafastUsd: Math.max(e.costUltrafastUsd, f.costUltrafastUsd),
+            speedPremiumUsd: Math.max(e.speedPremiumUsd, f.speedPremiumUsd),
+          });
+          outDay[provider] = best;
+        }
+      }
+    }
+    if (Object.keys(outDay).length > 0) {
+      mergedDays[date] = outDay;
+    }
+  }
+
+  return {
+    schemaVersion: 1,
+    source: 't3-code',
+    machineId: fresh.machineId,
+    updatedAt:
+      Date.parse(fresh.updatedAt) >= Date.parse(existing.updatedAt || 0)
+        ? fresh.updatedAt
+        : existing.updatedAt,
+    coveredSince: fresh.coveredSince || existing.coveredSince || null,
+    coveredUntil: fresh.coveredUntil || existing.coveredUntil || null,
+    days: mergedDays,
+  };
+}
+
+function readRemoteJsonViaSsh(sshArgs, remoteCmd) {
+  try {
+    const out = execFileSync(
+      'ssh',
+      ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', ...sshArgs, remoteCmd],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    return JSON.parse(out);
+  } catch {
+    return null;
+  }
+}
+
+async function fetchSourceCaches() {
+  const results = [];
+
+  // 1. Local Mac mini T3 Code usage cache
+  const localPath = path.join(os.homedir(), '.t3', 'userdata', 'usage-summary-cache-v1.json');
+  try {
+    const raw = await fs.readFile(localPath, 'utf8');
+    const summary = pickBestSummaryEntry(JSON.parse(raw));
+    if (summary) {
+      results.push({
+        label: 'local-mac-mini',
+        machineId: machineHash('mac-mini-primary'),
+        summary,
+      });
+    }
+  } catch (err) {
+    console.warn(`[sync-t3-usage] local T3 cache unreadable: ${err.message}`);
+  }
+
+  // 2. Windows GPU workstation (tuf-asus via Tailscale, fallback tuf-lan)
+  let tufCache = readRemoteJsonViaSsh(
+    ['tuf-asus'],
+    'type C:\\Users\\sunny\\.t3\\userdata\\usage-summary-cache-v1.json',
+  );
+  if (!tufCache) {
+    tufCache = readRemoteJsonViaSsh(
+      ['tuf-lan'],
+      'type C:\\Users\\sunny\\.t3\\userdata\\usage-summary-cache-v1.json',
+    );
+  }
+  if (tufCache) {
+    const summary = pickBestSummaryEntry(tufCache);
+    if (summary) {
+      results.push({
+        label: 'remote-tuf',
+        machineId: machineHash('tuf-asus-workstation'),
+        summary,
+      });
+    }
+  } else {
+    console.log('[sync-t3-usage] remote Windows peer unreachable; preserving existing shard');
+  }
+
+  // 3. MacBook Pro over Tailscale SSH (if Remote Login is enabled & laptop is awake)
+  const mbpCache = readRemoteJsonViaSsh(
+    ['-i', path.join(os.homedir(), '.ssh', 'id_ed25519'), 'sunnybharne@100.72.181.43'],
+    'cat ~/.t3/userdata/usage-summary-cache-v1.json',
+  );
+  if (mbpCache) {
+    const summary = pickBestSummaryEntry(mbpCache);
+    if (summary) {
+      results.push({
+        label: 'remote-mbp',
+        machineId: machineHash('macbook-pro-portable'),
+        summary,
+      });
+    }
+  } else {
+    console.log('[sync-t3-usage] remote MacBook peer unreachable; preserving existing shard');
+  }
+
+  return results;
+}
+
+/**
+ * Seeds historical pre-T3 days (strictly earlier than `cutoffDate`) from data/ai-usage.json
+ * so Lifetime preserves the earlier Jul–Sep 2026 coding history without touching T3 Code's
+ * exact 90-day window.
+ */
+async function buildPreT3HistoryDays(cutoffDate) {
+  if (!cutoffDate) return {};
+  try {
+    const legacy = JSON.parse(await fs.readFile(LEGACY_TOKENHEAT_PATH, 'utf8'));
+    const out = {};
+    const provRatios = {};
+    for (const p of PROVIDERS) {
+      const lp = legacy.providers?.[p];
+      const tot = num(lp?.totalTokens);
+      provRatios[p] =
+        tot > 0
+          ? {
+              uncached: num(lp.inputUncached) / tot,
+              cached: num(lp.inputCached) / tot,
+              write: num(lp.cacheWrite) / tot,
+              output: num(lp.outputTokens) / tot,
+              reasoning: num(lp.thinkingTokens) / tot,
+              sessionsPerDay: num(lp.activeDays) > 0 ? num(lp.sessions) / num(lp.activeDays) : 1,
+            }
+          : null;
+    }
+
+    for (const row of legacy.daily || []) {
+      const date = typeof row?.date === 'string' ? row.date.slice(0, 10) : '';
+      if (!DATE_RE.test(date) || date >= cutoffDate) continue;
+      const dayTotal = num(row.total);
+      if (dayTotal <= 0) continue;
+
+      const dayEntry = {};
+      for (const p of PROVIDERS) {
+        const tok = num(row[p]);
+        if (tok <= 0) continue;
+        const ratios = provRatios[p];
+        const r = LEGACY_RATES_PER_M[p];
+        const share = dayTotal > 0 ? tok / dayTotal : 0;
+
+        const inputUncached = ratios ? Math.round(tok * ratios.uncached) : 0;
+        const inputCached = ratios ? Math.round(tok * ratios.cached) : 0;
+        const cacheWrite = ratios ? Math.round(tok * ratios.write) : 0;
+        const output = Math.round(num(row.output) * share) || (ratios ? Math.round(tok * ratios.output) : 0);
+        const reasoning = ratios ? Math.min(output, Math.round(tok * ratios.reasoning)) : 0;
+
+        const costInputUsd = (inputUncached / 1e6) * r.input;
+        const costCacheReadUsd = (inputCached / 1e6) * r.cacheRead;
+        const costCacheWriteUsd = (cacheWrite / 1e6) * r.cacheWrite;
+        const costOutputUsd = (output / 1e6) * r.output;
+        const costUsd = costInputUsd + costCacheReadUsd + costCacheWriteUsd + costOutputUsd;
+        const cacheSavingsUsd = (inputCached / 1e6) * Math.max(0, r.input - r.cacheRead);
+
+        dayEntry[p] = cleanBucket({
+          total: tok,
+          inputUncached,
+          inputCached,
+          cacheWrite,
+          output,
+          reasoning,
+          calls: Math.max(1, Math.round(num(row.calls) * share)),
+          sessions: Math.max(1, Math.round(ratios?.sessionsPerDay || 1)),
+          costUsd,
+          cacheSavingsUsd,
+          costInputUsd,
+          costCacheReadUsd,
+          costCacheWriteUsd,
+          costOutputUsd,
+          costFastUsd: 0,
+          costUltrafastUsd: 0,
+          speedPremiumUsd: 0,
+        });
+      }
+
+      if (Object.keys(dayEntry).length > 0) {
+        out[date] = dayEntry;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function computeStreaks(sortedDates, asOfDate) {
+  if (sortedDates.length === 0) {
+    return { activeDays: 0, longestStreakDays: 0, currentStreakDays: 0 };
+  }
+  const nums = Array.from(new Set(sortedDates)).sort().map(isoToDayNum);
+  const set = new Set(nums);
+  let longest = 1;
+  let run = 1;
+  for (let i = 1; i < nums.length; i += 1) {
+    if (nums[i] === nums[i - 1] + 1) {
+      run += 1;
+      if (run > longest) longest = run;
+    } else {
+      run = 1;
+    }
+  }
+  const ref = DATE_RE.test(asOfDate || '') ? isoToDayNum(asOfDate) : nums[nums.length - 1];
+  let current = 0;
+  let cursor = set.has(ref) ? ref : set.has(ref - 1) ? ref - 1 : null;
+  while (cursor !== null && set.has(cursor)) {
+    current += 1;
+    cursor -= 1;
+  }
+  return { activeDays: nums.length, longestStreakDays: longest, currentStreakDays: current };
+}
+
+function summarizeAgg(agg, activeDates, peakDay, asOfDate, extra = {}) {
+  const denom = agg.inputCached + agg.inputUncached + agg.cacheWrite;
+  const cacheHitRatePct = denom > 0 ? Math.round((agg.inputCached / denom) * 10000) / 100 : 0;
+  const streaks = computeStreaks(activeDates, asOfDate);
+  const costStandardUsd = roundUsd(Math.max(0, agg.costUsd - agg.costFastUsd - agg.costUltrafastUsd));
+
+  return {
+    ...extra,
+    totalTokens: agg.total,
+    inputUncached: agg.inputUncached,
+    inputCached: agg.inputCached,
+    cacheWrite: agg.cacheWrite,
+    outputTokens: agg.output,
+    reasoningTokens: agg.reasoning,
+    cacheHitRatePct,
+    apiCalls: agg.calls,
+    sessions: agg.sessions,
+    activeDays: streaks.activeDays,
+    longestStreakDays: streaks.longestStreakDays,
+    currentStreakDays: streaks.currentStreakDays,
+    costUsd: roundUsd(agg.costUsd),
+    cacheSavingsUsd: roundUsd(agg.cacheSavingsUsd),
+    costInputUsd: roundUsd(agg.costInputUsd),
+    costCacheReadUsd: roundUsd(agg.costCacheReadUsd),
+    costCacheWriteUsd: roundUsd(agg.costCacheWriteUsd),
+    costOutputUsd: roundUsd(agg.costOutputUsd),
+    costStandardUsd,
+    costFastUsd: roundUsd(agg.costFastUsd),
+    costUltrafastUsd: roundUsd(agg.costUltrafastUsd),
+    speedPremiumUsd: roundUsd(agg.speedPremiumUsd),
+    peakDay,
+  };
+}
+
+function buildMergedLedger(shards, legacyDays) {
+  const allDatesSet = new Set(Object.keys(legacyDays));
+  let latestUpdatedMs = 0;
+  for (const shard of shards) {
+    const ms = Date.parse(shard.updatedAt || 0);
+    if (ms > latestUpdatedMs) latestUpdatedMs = ms;
+    for (const d of Object.keys(shard.days || {})) allDatesSet.add(d);
+  }
+  const sortedDates = Array.from(allDatesSet).sort();
+  const updatedAt = latestUpdatedMs > 0 ? new Date(latestUpdatedMs).toISOString() : new Date().toISOString();
+  const asOfDate = sortedDates[sortedDates.length - 1] || updatedAt.slice(0, 10);
+
+  const totalAgg = createEmptyBucket();
+  const overallActiveDates = [];
+  let overallPeak = { date: null, total: 0, costUsd: 0 };
+
+  const provAgg = Object.fromEntries(PROVIDERS.map((p) => [p, createEmptyBucket()]));
+  const provActiveDates = Object.fromEntries(PROVIDERS.map((p) => [p, []]));
+  const provPeak = Object.fromEntries(
+    PROVIDERS.map((p) => [p, { date: null, total: 0, costUsd: 0 }]),
+  );
+
+  const daily = [];
+
+  for (const date of sortedDates) {
+    const dayAgg = createEmptyBucket();
+    const dayProviders = {};
+
+    for (const provider of PROVIDERS) {
+      const pDay = createEmptyBucket();
+      let hasData = false;
+
+      if (legacyDays[date]?.[provider]) {
+        addBucket(pDay, legacyDays[date][provider]);
+        hasData = true;
+      }
+      for (const shard of shards) {
+        const contrib = shard.days?.[date]?.[provider];
+        if (contrib) {
+          addBucket(pDay, contrib);
+          hasData = true;
+        }
+      }
+
+      if (hasData && (pDay.total > 0 || pDay.costUsd > 0 || pDay.calls > 0)) {
+        const cleanP = cleanBucket(pDay);
+        dayProviders[provider] = cleanP;
+        addBucket(dayAgg, cleanP);
+        addBucket(provAgg[provider], cleanP);
+        if (cleanP.total > 0 || cleanP.costUsd > 0) {
+          provActiveDates[provider].push(date);
+          if (
+            cleanP.costUsd > provPeak[provider].costUsd ||
+            (cleanP.costUsd === provPeak[provider].costUsd && cleanP.total > provPeak[provider].total)
+          ) {
+            provPeak[provider] = { date, total: cleanP.total, costUsd: cleanP.costUsd };
+          }
+        }
+      }
+    }
+
+    if (dayAgg.total > 0 || dayAgg.costUsd > 0 || dayAgg.calls > 0) {
+      const cleanDay = cleanBucket(dayAgg);
+      addBucket(totalAgg, cleanDay);
+      overallActiveDates.push(date);
+      if (
+        cleanDay.costUsd > overallPeak.costUsd ||
+        (cleanDay.costUsd === overallPeak.costUsd && cleanDay.total > overallPeak.total)
+      ) {
+        overallPeak = { date, total: cleanDay.total, costUsd: cleanDay.costUsd };
+      }
+
+      daily.push({
+        date,
+        ...cleanDay,
+        providers: dayProviders,
+      });
+    }
+  }
+
+  const providers = {};
+  for (const p of PROVIDERS) {
+    providers[p] = summarizeAgg(provAgg[p], provActiveDates[p], provPeak[p], asOfDate, {
+      label: PROVIDER_LABELS[p],
+    });
+  }
+
+  const envCount = shards.length;
+  return {
+    schemaVersion: 1,
+    source: 't3-code',
+    updatedAt,
+    scopeNote:
+      envCount > 1
+        ? `Live T3 Code usage across ${envCount} environments`
+        : 'Live T3 Code usage telemetry',
+    environments: envCount,
+    window: {
+      start: sortedDates[0] || asOfDate,
+      end: asOfDate,
+    },
+    totals: summarizeAgg(totalAgg, overallActiveDates, overallPeak, asOfDate),
+    providers,
+    daily,
+  };
+}
+
+function assertPrivacyClean(label, jsonText) {
+  const hits = FORBIDDEN_PATTERNS.filter((p) => p.re.test(jsonText)).map((p) => p.name);
+  if (hits.length > 0) {
+    throw new Error(`Privacy check FAILED for ${label}: matched ${hits.join(', ')}`);
+  }
+}
+
+async function loadExistingShards() {
+  const map = new Map();
+  try {
+    const names = (await fs.readdir(MACHINES_DIR)).filter((n) => n.endsWith('.json')).sort();
+    for (const name of names) {
+      const full = path.join(MACHINES_DIR, name);
+      const obj = JSON.parse(await fs.readFile(full, 'utf8'));
+      if (obj?.machineId) {
+        map.set(obj.machineId, obj);
+      }
+    }
+  } catch {
+    // Directory may not exist yet.
+  }
+  return map;
+}
+
+async function main() {
+  await fs.mkdir(MACHINES_DIR, { recursive: true });
+  const existingShards = await loadExistingShards();
+  const fetched = await fetchSourceCaches();
+
+  if (fetched.length === 0 && existingShards.size === 0) {
+    throw new Error('No T3 Code usage-summary-cache-v1.json sources found locally or remotely');
+  }
+
+  for (const item of fetched) {
+    const freshShard = extractShardFromT3Summary(item.machineId, item.summary);
+    const mergedShard = mergeMachineShardMonotonic(existingShards.get(item.machineId), freshShard);
+    const serialized = `${JSON.stringify(mergedShard, null, 2)}\n`;
+    assertPrivacyClean(`shard:${item.machineId}`, serialized);
+    await fs.writeFile(path.join(MACHINES_DIR, `${item.machineId}.json`), serialized, 'utf8');
+    existingShards.set(item.machineId, mergedShard);
+    console.log(
+      `[sync-t3-usage] updated ${item.label} -> ${item.machineId}.json (${Object.keys(mergedShard.days).length} days)`,
+    );
+  }
+
+  const allShards = Array.from(existingShards.values()).sort((a, b) =>
+    a.machineId.localeCompare(b.machineId),
+  );
+
+  // Determine earliest T3 Code covered date across all shards so legacy pre-T3 seed never overlaps.
+  let earliestT3Date = null;
+  for (const shard of allShards) {
+    const candidates = [shard.coveredSince, ...Object.keys(shard.days || {})].filter((d) =>
+      DATE_RE.test(d || ''),
+    );
+    for (const d of candidates) {
+      if (!earliestT3Date || d < earliestT3Date) earliestT3Date = d;
+    }
+  }
+
+  const legacyDays = await buildPreT3HistoryDays(earliestT3Date);
+  const ledger = buildMergedLedger(allShards, legacyDays);
+  const ledgerJson = `${JSON.stringify(ledger, null, 2)}\n`;
+  assertPrivacyClean('data/t3-usage.json', ledgerJson);
+  await fs.writeFile(OUT_LEDGER_PATH, ledgerJson, 'utf8');
+
+  console.log(
+    `[sync-t3-usage] wrote data/t3-usage.json (${ledger.environments} envs, ${ledger.daily.length} active days, $${ledger.totals.costUsd.toFixed(2)}, ${(ledger.totals.totalTokens / 1e9).toFixed(2)}B tokens, privacy audit OK)`,
+  );
+}
+
+main().catch((err) => {
+  console.error('[sync-t3-usage] failed:', err);
+  process.exit(1);
+});

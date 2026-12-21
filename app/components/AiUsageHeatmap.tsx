@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import usageData from '@/data/ai-usage.json';
+import usageData from '@/data/t3-usage.json';
 
 type ProviderKey = 'all' | 'codex' | 'antigravity' | 'claude';
 type ConcreteProvider = Exclude<ProviderKey, 'all'>;
@@ -9,14 +9,37 @@ type TimeRange = '30d' | '60d' | '90d' | 'lifetime';
 type MetricMode = 'cost' | 'tokens';
 type BreakdownMode = 'month' | 'day';
 
-type DailyEntry = {
-  date: string;
+type DailyBucket = {
   total: number;
-  codex: number;
-  claude: number;
-  antigravity: number;
-  calls: number;
+  inputUncached: number;
+  inputCached: number;
+  cacheWrite: number;
   output: number;
+  reasoning: number;
+  calls: number;
+  sessions: number;
+  costUsd: number;
+  cacheSavingsUsd: number;
+  costInputUsd: number;
+  costCacheReadUsd: number;
+  costCacheWriteUsd: number;
+  costOutputUsd: number;
+  costFastUsd: number;
+  costUltrafastUsd: number;
+  speedPremiumUsd: number;
+};
+
+type DailyEntry = DailyBucket & {
+  date: string;
+  providers?: Partial<Record<ConcreteProvider, DailyBucket>>;
+};
+
+type ProviderRangeStats = {
+  tokens: number;
+  cost: number;
+  sessions: number;
+  calls: number;
+  activeDays: number;
 };
 
 type SeriesPoint = {
@@ -38,7 +61,7 @@ type UsageSummary = {
   inputUncached: number;
   cacheWrite: number;
   outputTokens: number;
-  thinkingTokens: number;
+  reasoningTokens: number;
   cacheHitRatePct: number;
   apiCalls: number;
   sessions: number;
@@ -47,29 +70,21 @@ type UsageSummary = {
   peakTokens: number;
   peakCostDate: string | null;
   peakCost: number;
-  totalCost: number;
-  cacheSavings: number;
-  costInput: number;
-  costCacheRead: number;
-  costCacheWrite: number;
-  costOutput: number;
-  costThinking: number;
+  costUsd: number;
+  cacheSavingsUsd: number;
+  costInputUsd: number;
+  costCacheReadUsd: number;
+  costCacheWriteUsd: number;
+  costOutputUsd: number;
+  costStandardUsd: number;
+  costFastUsd: number;
+  costUltrafastUsd: number;
+  speedPremiumUsd: number;
 };
 
 type PillSegment = {
   className: string;
   value: number;
-};
-
-// Standard public API list rates ($ per 1M tokens) used strictly at render time
-// for API cost estimates; data/ai-usage.json remains strictly counter-only.
-const API_RATES_PER_M: Record<
-  ConcreteProvider,
-  { input: number; cacheRead: number; cacheWrite: number; output: number }
-> = {
-  codex: { input: 2.5, cacheRead: 0.25, cacheWrite: 2.5, output: 15.0 },
-  antigravity: { input: 2.0, cacheRead: 0.2, cacheWrite: 2.0, output: 12.0 },
-  claude: { input: 3.0, cacheRead: 0.3, cacheWrite: 3.75, output: 15.0 },
 };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -86,9 +101,9 @@ const PLOT_HEIGHT = PLOT_BOTTOM - PLOT_TOP;
 
 const FILTER_BUTTONS: { key: ProviderKey; label: string; dotClass?: string }[] = [
   { key: 'all', label: 'All providers' },
-  { key: 'codex', label: 'Codex', dotClass: 'ai-dot-codex' },
-  { key: 'antigravity', label: 'Antigravity', dotClass: 'ai-dot-antigravity' },
-  { key: 'claude', label: 'Claude', dotClass: 'ai-dot-claude' },
+  { key: 'codex', label: usageData.providers.codex.label, dotClass: 'ai-dot-codex' },
+  { key: 'antigravity', label: usageData.providers.antigravity.label, dotClass: 'ai-dot-antigravity' },
+  { key: 'claude', label: usageData.providers.claude.label, dotClass: 'ai-dot-claude' },
 ];
 
 const RANGE_OPTIONS: { key: TimeRange; label: string }[] = [
@@ -128,6 +143,9 @@ function formatCount(n: number): string {
 function formatAxisTick(n: number, metricMode: MetricMode): string {
   if (n <= 0) return '0';
   if (metricMode === 'cost') {
+    if (n >= 100 && Number.isInteger(n)) {
+      return `$${n.toLocaleString('en-US')}`;
+    }
     return formatUsd(n);
   }
   if (n >= 1e9) {
@@ -179,9 +197,18 @@ function getWeekdayShort(iso: string): string {
   return DAYS[dt.getUTCDay()];
 }
 
-function getValueForFilter(entry: DailyEntry | null, filter: ProviderKey): number {
-  if (!entry) return 0;
-  return filter === 'all' ? entry.total : entry[filter];
+function getProviderBucket(entry: DailyEntry | null, provider: ConcreteProvider): DailyBucket | null {
+  return entry?.providers?.[provider] ?? null;
+}
+
+function getBucketForFilter(entry: DailyEntry | null, filter: ProviderKey): DailyBucket | null {
+  if (!entry) return null;
+  if (filter === 'all') return entry;
+  return entry.providers?.[filter] ?? null;
+}
+
+function hasActivity(bucket: DailyBucket | null): bucket is DailyBucket {
+  return bucket !== null && (bucket.total > 0 || bucket.costUsd > 0 || bucket.calls > 0);
 }
 
 function getDominantProvider(
@@ -462,46 +489,6 @@ export default function AiUsageHeatmap() {
 
   const dailyMap = useMemo(() => new Map(dailyList.map((d) => [d.date, d])), [dailyList]);
 
-  // Precompute exact per-provider all-time API cost estimates & blended per-token rates
-  const providerCostMeta = useMemo(() => {
-    const out = {} as Record<
-      ConcreteProvider,
-      {
-        cost: number;
-        savings: number;
-        costInput: number;
-        costCacheRead: number;
-        costCacheWrite: number;
-        costOutput: number;
-        costThinking: number;
-        blendedPerToken: number;
-      }
-    >;
-
-    for (const key of PROVIDER_ORDER) {
-      const p = usageData.providers[key];
-      const r = API_RATES_PER_M[key];
-      const cIn = (p.inputUncached / 1e6) * r.input;
-      const cRead = (p.inputCached / 1e6) * r.cacheRead;
-      const cWrite = (p.cacheWrite / 1e6) * r.cacheWrite;
-      const cOut = (p.outputTokens / 1e6) * r.output;
-      const cThink = (Math.min(p.outputTokens, p.thinkingTokens) / 1e6) * r.output;
-      const cost = cIn + cRead + cWrite + cOut;
-      const savings = (p.inputCached / 1e6) * Math.max(0, r.input - r.cacheRead);
-      out[key] = {
-        cost,
-        savings,
-        costInput: cIn,
-        costCacheRead: cRead,
-        costCacheWrite: cWrite,
-        costOutput: cOut,
-        costThinking: cThink,
-        blendedPerToken: p.totalTokens > 0 ? cost / p.totalTokens : 0,
-      };
-    }
-    return out;
-  }, []);
-
   const dateBounds = useMemo(() => {
     const firstIso = dailyList.length > 0 ? dailyList[0].date : usageData.window.start;
     const lastIso = dailyList.length > 0 ? dailyList[dailyList.length - 1].date : usageData.window.end;
@@ -523,51 +510,78 @@ export default function AiUsageHeatmap() {
     [dailyList, dateBounds.endIso, dateBounds.startIso]
   );
 
-  const rangeTotals = useMemo(() => {
+  const rangeStats = useMemo<Record<ProviderKey, ProviderRangeStats>>(() => {
     if (range === 'lifetime') {
+      const t = usageData.totals;
+      const pCodex = usageData.providers.codex;
+      const pAntigravity = usageData.providers.antigravity;
+      const pClaude = usageData.providers.claude;
       return {
-        all: usageData.totals.totalTokens,
-        codex: usageData.providers.codex.totalTokens,
-        antigravity: usageData.providers.antigravity.totalTokens,
-        claude: usageData.providers.claude.totalTokens,
+        all: {
+          tokens: t.totalTokens,
+          cost: t.costUsd,
+          sessions: t.sessions,
+          calls: t.apiCalls,
+          activeDays: t.activeDays,
+        },
+        codex: {
+          tokens: pCodex.totalTokens,
+          cost: pCodex.costUsd,
+          sessions: pCodex.sessions,
+          calls: pCodex.apiCalls,
+          activeDays: pCodex.activeDays,
+        },
+        antigravity: {
+          tokens: pAntigravity.totalTokens,
+          cost: pAntigravity.costUsd,
+          sessions: pAntigravity.sessions,
+          calls: pAntigravity.apiCalls,
+          activeDays: pAntigravity.activeDays,
+        },
+        claude: {
+          tokens: pClaude.totalTokens,
+          cost: pClaude.costUsd,
+          sessions: pClaude.sessions,
+          calls: pClaude.apiCalls,
+          activeDays: pClaude.activeDays,
+        },
       };
     }
-    const acc = { all: 0, codex: 0, antigravity: 0, claude: 0 };
-    for (const d of scopedDaily) {
-      acc.all += d.total;
-      acc.codex += d.codex;
-      acc.antigravity += d.antigravity;
-      acc.claude += d.claude;
-    }
-    return acc;
-  }, [range, scopedDaily]);
 
-  const rangeCosts = useMemo(() => {
-    const codex = rangeTotals.codex * providerCostMeta.codex.blendedPerToken;
-    const antigravity = rangeTotals.antigravity * providerCostMeta.antigravity.blendedPerToken;
-    const claude = rangeTotals.claude * providerCostMeta.claude.blendedPerToken;
-    return {
-      all: codex + antigravity + claude,
-      codex,
-      antigravity,
-      claude,
+    const empty = (): ProviderRangeStats => ({
+      tokens: 0,
+      cost: 0,
+      sessions: 0,
+      calls: 0,
+      activeDays: 0,
+    });
+    const acc: Record<ProviderKey, ProviderRangeStats> = {
+      all: empty(),
+      codex: empty(),
+      antigravity: empty(),
+      claude: empty(),
     };
-  }, [providerCostMeta, rangeTotals]);
 
-  const providerActiveDays = useMemo(() => {
-    if (range === 'lifetime') {
-      return {
-        codex: usageData.providers.codex.activeDays,
-        antigravity: usageData.providers.antigravity.activeDays,
-        claude: usageData.providers.claude.activeDays,
-      };
-    }
-    const acc = { codex: 0, antigravity: 0, claude: 0 };
     for (const d of scopedDaily) {
-      if (d.codex > 0) acc.codex += 1;
-      if (d.antigravity > 0) acc.antigravity += 1;
-      if (d.claude > 0) acc.claude += 1;
+      if (hasActivity(d)) {
+        acc.all.tokens += d.total;
+        acc.all.cost += d.costUsd;
+        acc.all.sessions += d.sessions;
+        acc.all.calls += d.calls;
+        acc.all.activeDays += 1;
+      }
+      for (const key of PROVIDER_ORDER) {
+        const pb = getProviderBucket(d, key);
+        if (hasActivity(pb)) {
+          acc[key].tokens += pb.total;
+          acc[key].cost += pb.costUsd;
+          acc[key].sessions += pb.sessions;
+          acc[key].calls += pb.calls;
+          acc[key].activeDays += 1;
+        }
+      }
     }
+
     return acc;
   }, [range, scopedDaily]);
 
@@ -575,168 +589,108 @@ export default function AiUsageHeatmap() {
     return [...PROVIDER_ORDER].sort((a, b) => {
       const diff =
         metricMode === 'cost'
-          ? rangeCosts[b] - rangeCosts[a]
-          : rangeTotals[b] - rangeTotals[a];
+          ? rangeStats[b].cost - rangeStats[a].cost
+          : rangeStats[b].tokens - rangeStats[a].tokens;
       if (diff !== 0) return diff;
       return PROVIDER_ORDER.indexOf(a) - PROVIDER_ORDER.indexOf(b);
     });
-  }, [metricMode, rangeCosts, rangeTotals]);
+  }, [metricMode, rangeStats]);
 
   const summary: UsageSummary = useMemo(() => {
+    let peakTokenDate: string | null = null;
+    let peakTokens = 0;
     let peakCostDate: string | null = null;
     let peakCost = 0;
+
     for (const d of scopedDaily) {
-      const dayCost =
-        filter === 'all'
-          ? d.codex * providerCostMeta.codex.blendedPerToken +
-            d.antigravity * providerCostMeta.antigravity.blendedPerToken +
-            d.claude * providerCostMeta.claude.blendedPerToken
-          : d[filter] * providerCostMeta[filter].blendedPerToken;
-      if (dayCost > peakCost) {
-        peakCost = dayCost;
+      const bucket = getBucketForFilter(d, filter);
+      if (!bucket) continue;
+      if (bucket.total > peakTokens) {
+        peakTokens = bucket.total;
+        peakTokenDate = d.date;
+      }
+      if (bucket.costUsd > peakCost) {
+        peakCost = bucket.costUsd;
         peakCostDate = d.date;
       }
     }
 
     if (range === 'lifetime') {
-      if (filter === 'all') {
-        const t = usageData.totals;
-        let totalCost = 0;
-        let cacheSavings = 0;
-        let costInput = 0;
-        let costCacheRead = 0;
-        let costCacheWrite = 0;
-        let costOutput = 0;
-        let costThinking = 0;
-        for (const key of PROVIDER_ORDER) {
-          const pm = providerCostMeta[key];
-          totalCost += pm.cost;
-          cacheSavings += pm.savings;
-          costInput += pm.costInput;
-          costCacheRead += pm.costCacheRead;
-          costCacheWrite += pm.costCacheWrite;
-          costOutput += pm.costOutput;
-          costThinking += pm.costThinking;
-        }
-        return {
-          totalTokens: t.totalTokens,
-          inputCached: t.inputCached,
-          inputUncached: t.inputUncached,
-          cacheWrite: t.cacheWrite,
-          outputTokens: t.outputTokens,
-          thinkingTokens: t.thinkingTokens,
-          cacheHitRatePct: t.cacheHitRatePct,
-          apiCalls: t.apiCalls,
-          sessions: t.sessions,
-          activeDays: t.activeDays,
-          peakTokenDate: t.peakDay.date,
-          peakTokens: t.peakDay.total,
-          peakCostDate,
-          peakCost,
-          totalCost,
-          cacheSavings,
-          costInput,
-          costCacheRead,
-          costCacheWrite,
-          costOutput,
-          costThinking,
-        };
-      }
-      const p = usageData.providers[filter];
-      const pm = providerCostMeta[filter];
+      const src = filter === 'all' ? usageData.totals : usageData.providers[filter];
       return {
-        totalTokens: p.totalTokens,
-        inputCached: p.inputCached,
-        inputUncached: p.inputUncached,
-        cacheWrite: p.cacheWrite,
-        outputTokens: p.outputTokens,
-        thinkingTokens: p.thinkingTokens,
-        cacheHitRatePct: p.cacheHitRatePct,
-        apiCalls: p.apiCalls,
-        sessions: p.sessions,
-        activeDays: p.activeDays,
-        peakTokenDate: p.peakDay.date,
-        peakTokens: p.peakDay.total,
-        peakCostDate,
-        peakCost,
-        totalCost: pm.cost,
-        cacheSavings: pm.savings,
-        costInput: pm.costInput,
-        costCacheRead: pm.costCacheRead,
-        costCacheWrite: pm.costCacheWrite,
-        costOutput: pm.costOutput,
-        costThinking: pm.costThinking,
+        totalTokens: src.totalTokens,
+        inputCached: src.inputCached,
+        inputUncached: src.inputUncached,
+        cacheWrite: src.cacheWrite,
+        outputTokens: src.outputTokens,
+        reasoningTokens: src.reasoningTokens,
+        cacheHitRatePct: src.cacheHitRatePct,
+        apiCalls: src.apiCalls,
+        sessions: src.sessions,
+        activeDays: src.activeDays,
+        peakTokenDate,
+        peakTokens,
+        peakCostDate: peakCostDate ?? src.peakDay.date,
+        peakCost: peakCost > 0 ? peakCost : src.peakDay.costUsd,
+        costUsd: src.costUsd,
+        cacheSavingsUsd: src.cacheSavingsUsd,
+        costInputUsd: src.costInputUsd,
+        costCacheReadUsd: src.costCacheReadUsd,
+        costCacheWriteUsd: src.costCacheWriteUsd,
+        costOutputUsd: src.costOutputUsd,
+        costStandardUsd: src.costStandardUsd,
+        costFastUsd: src.costFastUsd,
+        costUltrafastUsd: src.costUltrafastUsd,
+        speedPremiumUsd: src.speedPremiumUsd,
       };
     }
 
     let totalTokens = 0;
-    let rawCalls = 0;
-    let rawOutput = 0;
+    let inputCached = 0;
+    let inputUncached = 0;
+    let cacheWrite = 0;
+    let outputTokens = 0;
+    let reasoningTokens = 0;
+    let apiCalls = 0;
+    let sessions = 0;
     let activeDays = 0;
-    let peakTokenDate: string | null = null;
-    let peakTokens = 0;
+    let costUsd = 0;
+    let cacheSavingsUsd = 0;
+    let costInputUsd = 0;
+    let costCacheReadUsd = 0;
+    let costCacheWriteUsd = 0;
+    let costOutputUsd = 0;
+    let costFastUsd = 0;
+    let costUltrafastUsd = 0;
+    let speedPremiumUsd = 0;
 
     for (const d of scopedDaily) {
-      const val = getValueForFilter(d, filter);
-      if (val <= 0) continue;
-      totalTokens += val;
+      const bucket = getBucketForFilter(d, filter);
+      if (!hasActivity(bucket)) continue;
+      totalTokens += bucket.total;
+      inputCached += bucket.inputCached;
+      inputUncached += bucket.inputUncached;
+      cacheWrite += bucket.cacheWrite;
+      outputTokens += bucket.output;
+      reasoningTokens += bucket.reasoning;
+      apiCalls += bucket.calls;
+      sessions += bucket.sessions;
       activeDays += 1;
-      if (filter === 'all') {
-        rawCalls += d.calls;
-        rawOutput += d.output;
-      } else if (d.total > 0) {
-        const dayShare = val / d.total;
-        rawCalls += d.calls * dayShare;
-        rawOutput += d.output * dayShare;
-      }
-      if (val > peakTokens) {
-        peakTokens = val;
-        peakTokenDate = d.date;
-      }
+      costUsd += bucket.costUsd;
+      cacheSavingsUsd += bucket.cacheSavingsUsd;
+      costInputUsd += bucket.costInputUsd;
+      costCacheReadUsd += bucket.costCacheReadUsd;
+      costCacheWriteUsd += bucket.costCacheWriteUsd;
+      costOutputUsd += bucket.costOutputUsd;
+      costFastUsd += bucket.costFastUsd;
+      costUltrafastUsd += bucket.costUltrafastUsd;
+      speedPremiumUsd += bucket.speedPremiumUsd;
     }
 
-    const outputTokens = Math.round(rawOutput);
-    const apiCalls = Math.round(rawCalls);
-    const activeProviders: ConcreteProvider[] = filter === 'all' ? PROVIDER_ORDER : [filter];
-
-    let rawCached = 0;
-    let rawUncached = 0;
-    let rawCacheWrite = 0;
-    let rawThinking = 0;
-    let totalCost = 0;
-    let cacheSavings = 0;
-    let costInput = 0;
-    let costCacheRead = 0;
-    let costCacheWrite = 0;
-    let costOutput = 0;
-    let costThinking = 0;
-
-    for (const key of activeProviders) {
-      const prov = usageData.providers[key];
-      const pm = providerCostMeta[key];
-      const provTokens = rangeTotals[key];
-      if (prov.totalTokens > 0 && provTokens > 0) {
-        const scale = provTokens / prov.totalTokens;
-        rawCached += prov.inputCached * scale;
-        rawUncached += prov.inputUncached * scale;
-        rawCacheWrite += prov.cacheWrite * scale;
-        rawThinking += prov.thinkingTokens * scale;
-        totalCost += pm.cost * scale;
-        cacheSavings += pm.savings * scale;
-        costInput += pm.costInput * scale;
-        costCacheRead += pm.costCacheRead * scale;
-        costCacheWrite += pm.costCacheWrite * scale;
-        costOutput += pm.costOutput * scale;
-        costThinking += pm.costThinking * scale;
-      }
-    }
-
-    const inputCached = Math.round(rawCached);
-    const inputUncached = Math.round(rawUncached);
-    const cacheWrite = Math.round(rawCacheWrite);
-    const thinkingTokens = Math.min(outputTokens, Math.round(rawThinking));
+    const clampedReasoning = Math.min(outputTokens, reasoningTokens);
     const inputDenom = inputCached + inputUncached + cacheWrite;
     const cacheHitRatePct = inputDenom > 0 ? (inputCached / inputDenom) * 100 : 0;
+    const costStandardUsd = Math.max(0, costUsd - costFastUsd - costUltrafastUsd);
 
     return {
       totalTokens,
@@ -744,51 +698,51 @@ export default function AiUsageHeatmap() {
       inputUncached,
       cacheWrite,
       outputTokens,
-      thinkingTokens,
+      reasoningTokens: clampedReasoning,
       cacheHitRatePct,
       apiCalls,
-      sessions: 0,
+      sessions,
       activeDays,
       peakTokenDate,
       peakTokens,
       peakCostDate,
       peakCost,
-      totalCost,
-      cacheSavings,
-      costInput,
-      costCacheRead,
-      costCacheWrite,
-      costOutput,
-      costThinking,
+      costUsd,
+      cacheSavingsUsd,
+      costInputUsd,
+      costCacheReadUsd,
+      costCacheWriteUsd,
+      costOutputUsd,
+      costStandardUsd,
+      costFastUsd,
+      costUltrafastUsd,
+      speedPremiumUsd,
     };
-  }, [filter, providerCostMeta, range, rangeTotals, scopedDaily]);
+  }, [filter, range, scopedDaily]);
 
   const series: SeriesPoint[] = useMemo(() => {
     const points: SeriesPoint[] = [];
     for (let dayNum = dateBounds.startNum; dayNum <= dateBounds.endNum; dayNum += 1) {
       const iso = dayNumToIso(dayNum);
       const entry = dailyMap.get(iso) ?? null;
-      const codex = entry ? entry.codex : 0;
-      const antigravity = entry ? entry.antigravity : 0;
-      const claude = entry ? entry.claude : 0;
-      const costCodex = codex * providerCostMeta.codex.blendedPerToken;
-      const costAntigravity = antigravity * providerCostMeta.antigravity.blendedPerToken;
-      const costClaude = claude * providerCostMeta.claude.blendedPerToken;
+      const codexBucket = getProviderBucket(entry, 'codex');
+      const antigravityBucket = getProviderBucket(entry, 'antigravity');
+      const claudeBucket = getProviderBucket(entry, 'claude');
       points.push({
         iso,
         entry,
         total: entry ? entry.total : 0,
-        codex,
-        antigravity,
-        claude,
-        costCodex,
-        costAntigravity,
-        costClaude,
-        costTotal: costCodex + costAntigravity + costClaude,
+        codex: codexBucket ? codexBucket.total : 0,
+        antigravity: antigravityBucket ? antigravityBucket.total : 0,
+        claude: claudeBucket ? claudeBucket.total : 0,
+        costTotal: entry ? entry.costUsd : 0,
+        costCodex: codexBucket ? codexBucket.costUsd : 0,
+        costAntigravity: antigravityBucket ? antigravityBucket.costUsd : 0,
+        costClaude: claudeBucket ? claudeBucket.costUsd : 0,
       });
     }
     return points;
-  }, [dailyMap, dateBounds.endNum, dateBounds.startNum, providerCostMeta]);
+  }, [dailyMap, dateBounds.endNum, dateBounds.startNum]);
 
   const seriesByIso = useMemo(() => {
     const map = new Map<string, { point: SeriesPoint; index: number }>();
@@ -904,12 +858,20 @@ export default function AiUsageHeatmap() {
         return base;
       }
 
-      const val = getValueForFilter(point.entry, filter);
+      const val =
+        filter === 'all'
+          ? point.total
+          : filter === 'codex'
+            ? point.codex
+            : filter === 'antigravity'
+              ? point.antigravity
+              : point.claude;
       const base = `${formatDateFull(point.iso)} — ${formatTokens(val)} tokens`;
       if (filter === 'all' && point.entry) {
-        const parts = PROVIDER_ORDER.filter((key) => point.entry![key] > 0)
-          .sort((a, b) => point.entry![b] - point.entry![a])
-          .map((key) => `${usageData.providers[key].label} ${formatTokens(point.entry![key])}`);
+        const parts = PROVIDER_ORDER.map((key) => ({ key, val: point[key] }))
+          .filter((item) => item.val > 0)
+          .sort((a, b) => b.val - a.val)
+          .map((item) => `${usageData.providers[item.key].label} ${formatTokens(item.val)}`);
         if (parts.length > 0) return `${base} (${parts.join(' · ')})`;
       }
       return base;
@@ -939,10 +901,10 @@ export default function AiUsageHeatmap() {
   const typePills = useMemo(() => {
     if (metricMode === 'cost') {
       return computePillWidths([
-        { className: 'ai-pill-seg-2', value: summary.costInput },
-        { className: 'ai-pill-seg-1', value: summary.costCacheRead },
-        { className: 'ai-pill-seg-3', value: summary.costCacheWrite },
-        { className: 'ai-pill-seg-4', value: summary.costOutput },
+        { className: 'ai-pill-seg-2', value: summary.costInputUsd },
+        { className: 'ai-pill-seg-1', value: summary.costCacheReadUsd },
+        { className: 'ai-pill-seg-3', value: summary.costCacheWriteUsd },
+        { className: 'ai-pill-seg-4', value: summary.costOutputUsd },
       ]);
     }
     return computePillWidths([
@@ -954,32 +916,39 @@ export default function AiUsageHeatmap() {
   }, [
     metricMode,
     summary.cacheWrite,
-    summary.costCacheRead,
-    summary.costCacheWrite,
-    summary.costInput,
-    summary.costOutput,
+    summary.costCacheReadUsd,
+    summary.costCacheWriteUsd,
+    summary.costInputUsd,
+    summary.costOutputUsd,
     summary.inputCached,
     summary.inputUncached,
     summary.outputTokens,
   ]);
 
-  const responseTokens = Math.max(0, summary.outputTokens - summary.thinkingTokens);
-  const costResponse = Math.max(0, summary.costOutput - summary.costThinking);
+  const responseTokens = Math.max(0, summary.outputTokens - summary.reasoningTokens);
   const thinkingPct =
-    summary.outputTokens > 0 ? (summary.thinkingTokens / summary.outputTokens) * 100 : 0;
+    summary.outputTokens > 0 ? (summary.reasoningTokens / summary.outputTokens) * 100 : 0;
 
-  const outputPills = useMemo(() => {
+  const rightPills = useMemo(() => {
     if (metricMode === 'cost') {
       return computePillWidths([
-        { className: 'ai-pill-seg-2', value: costResponse },
-        { className: 'ai-pill-seg-4', value: summary.costThinking },
+        { className: 'ai-pill-seg-1', value: summary.costStandardUsd },
+        { className: 'ai-pill-seg-2', value: summary.costFastUsd },
+        { className: 'ai-pill-seg-4', value: summary.costUltrafastUsd },
       ]);
     }
     return computePillWidths([
       { className: 'ai-pill-seg-2', value: responseTokens },
-      { className: 'ai-pill-seg-4', value: summary.thinkingTokens },
+      { className: 'ai-pill-seg-4', value: summary.reasoningTokens },
     ]);
-  }, [costResponse, metricMode, responseTokens, summary.costThinking, summary.thinkingTokens]);
+  }, [
+    metricMode,
+    responseTokens,
+    summary.costFastUsd,
+    summary.costStandardUsd,
+    summary.costUltrafastUsd,
+    summary.reasoningTokens,
+  ]);
 
   const monthRows = useMemo(() => {
     const buckets = new Map<
@@ -990,40 +959,37 @@ export default function AiUsageHeatmap() {
         cost: number;
         calls: number;
         activeDays: number;
-        providers: Record<ConcreteProvider, number>;
+        providerMetric: Record<ConcreteProvider, number>;
       }
     >();
 
     for (const d of scopedDaily) {
-      const val = getValueForFilter(d, filter);
-      if (val <= 0) continue;
-      const dayCost =
-        filter === 'all'
-          ? d.codex * providerCostMeta.codex.blendedPerToken +
-            d.antigravity * providerCostMeta.antigravity.blendedPerToken +
-            d.claude * providerCostMeta.claude.blendedPerToken
-          : d[filter] * providerCostMeta[filter].blendedPerToken;
+      const bucket = getBucketForFilter(d, filter);
+      if (!hasActivity(bucket)) continue;
 
       const ym = d.date.slice(0, 7);
-      let bucket = buckets.get(ym);
-      if (!bucket) {
-        bucket = {
+      let monthBucket = buckets.get(ym);
+      if (!monthBucket) {
+        monthBucket = {
           ym,
           tokens: 0,
           cost: 0,
           calls: 0,
           activeDays: 0,
-          providers: { codex: 0, antigravity: 0, claude: 0 },
+          providerMetric: { codex: 0, antigravity: 0, claude: 0 },
         };
-        buckets.set(ym, bucket);
+        buckets.set(ym, monthBucket);
       }
-      bucket.tokens += val;
-      bucket.cost += dayCost;
-      bucket.activeDays += 1;
-      bucket.calls += filter === 'all' ? d.calls : d.total > 0 ? d.calls * (val / d.total) : 0;
-      bucket.providers.codex += d.codex;
-      bucket.providers.antigravity += d.antigravity;
-      bucket.providers.claude += d.claude;
+      monthBucket.tokens += bucket.total;
+      monthBucket.cost += bucket.costUsd;
+      monthBucket.activeDays += 1;
+      monthBucket.calls += bucket.calls;
+      for (const key of PROVIDER_ORDER) {
+        const pb = getProviderBucket(d, key);
+        if (pb) {
+          monthBucket.providerMetric[key] += metricMode === 'cost' ? pb.costUsd : pb.total;
+        }
+      }
     }
 
     const sorted = Array.from(buckets.values())
@@ -1042,75 +1008,71 @@ export default function AiUsageHeatmap() {
 
     return sorted.map((b) => {
       const primary = metricMode === 'cost' ? b.cost : b.tokens;
-      const denom = metricMode === 'cost' ? summary.totalCost : summary.totalTokens;
+      const denom = metricMode === 'cost' ? summary.costUsd : summary.totalTokens;
       return {
         ym: b.ym,
         label: formatMonthYear(b.ym),
         activeDays: b.activeDays,
-        calls: Math.round(b.calls),
+        calls: b.calls,
         cost: b.cost,
         tokens: b.tokens,
         sharePct: denom > 0 ? (primary / denom) * 100 : 0,
         barPct: maxPrimary > 0 ? Math.max(2, (primary / maxPrimary) * 100) : 0,
-        dominantProvider: getDominantProvider(b.providers, filter),
+        dominantProvider: getDominantProvider(b.providerMetric, filter),
       };
     });
-  }, [filter, metricMode, providerCostMeta, scopedDaily, summary.totalCost, summary.totalTokens]);
+  }, [filter, metricMode, scopedDaily, summary.costUsd, summary.totalTokens]);
 
   const dayRows = useMemo(() => {
     const filtered = scopedDaily
       .map((d) => {
-        const tokens = getValueForFilter(d, filter);
-        const cost =
-          filter === 'all'
-            ? d.codex * providerCostMeta.codex.blendedPerToken +
-              d.antigravity * providerCostMeta.antigravity.blendedPerToken +
-              d.claude * providerCostMeta.claude.blendedPerToken
-            : d[filter] * providerCostMeta[filter].blendedPerToken;
-        return { entry: d, tokens, cost };
+        const bucket = getBucketForFilter(d, filter);
+        return { entry: d, bucket };
       })
-      .filter((item) => item.tokens > 0)
+      .filter((item): item is { entry: DailyEntry; bucket: DailyBucket } => hasActivity(item.bucket))
       .sort((a, b) =>
         metricMode === 'cost'
-          ? b.cost - a.cost || b.tokens - a.tokens
-          : b.tokens - a.tokens || b.entry.date.localeCompare(a.entry.date)
+          ? b.bucket.costUsd - a.bucket.costUsd || b.bucket.total - a.bucket.total
+          : b.bucket.total - a.bucket.total || b.entry.date.localeCompare(a.entry.date)
       )
       .slice(0, 8);
 
     const maxPrimary = filtered[0]
       ? metricMode === 'cost'
-        ? filtered[0].cost
-        : filtered[0].tokens
+        ? filtered[0].bucket.costUsd
+        : filtered[0].bucket.total
       : 1;
 
-    return filtered.map(({ entry, tokens, cost }) => {
-      const primary = metricMode === 'cost' ? cost : tokens;
-      const denom = metricMode === 'cost' ? summary.totalCost : summary.totalTokens;
+    return filtered.map(({ entry, bucket }) => {
+      const primary = metricMode === 'cost' ? bucket.costUsd : bucket.total;
+      const denom = metricMode === 'cost' ? summary.costUsd : summary.totalTokens;
+      const codexBucket = getProviderBucket(entry, 'codex');
+      const antigravityBucket = getProviderBucket(entry, 'antigravity');
+      const claudeBucket = getProviderBucket(entry, 'claude');
       return {
         iso: entry.date,
         label: `${formatMonthDay(entry.date)}, ${entry.date.slice(0, 4)}`,
         weekday: getWeekdayShort(entry.date),
-        calls:
-          filter === 'all'
-            ? entry.calls
-            : entry.total > 0
-              ? Math.max(1, Math.round(entry.calls * (tokens / entry.total)))
-              : 0,
-        cost,
-        tokens,
+        calls: bucket.calls,
+        cost: bucket.costUsd,
+        tokens: bucket.total,
         sharePct: denom > 0 ? (primary / denom) * 100 : 0,
         barPct: maxPrimary > 0 ? Math.max(2, (primary / maxPrimary) * 100) : 0,
         dominantProvider: getDominantProvider(
           {
-            codex: entry.codex,
-            antigravity: entry.antigravity,
-            claude: entry.claude,
+            codex: codexBucket ? (metricMode === 'cost' ? codexBucket.costUsd : codexBucket.total) : 0,
+            antigravity: antigravityBucket
+              ? metricMode === 'cost'
+                ? antigravityBucket.costUsd
+                : antigravityBucket.total
+              : 0,
+            claude: claudeBucket ? (metricMode === 'cost' ? claudeBucket.costUsd : claudeBucket.total) : 0,
           },
           filter
         ),
       };
     });
-  }, [filter, metricMode, providerCostMeta, scopedDaily, summary.totalCost, summary.totalTokens]);
+  }, [filter, metricMode, scopedDaily, summary.costUsd, summary.totalTokens]);
 
   const handleFilterChange = (next: ProviderKey) => {
     setFilter(next);
@@ -1130,6 +1092,9 @@ export default function AiUsageHeatmap() {
 
   const toSvgY = (val: number) =>
     PLOT_BOTTOM - (Math.max(0, Math.min(chartGeometry.yMax, val)) / chartGeometry.yMax) * PLOT_HEIGHT;
+
+  const sessionsLabel = `${summary.sessions.toLocaleString('en-US')} ${summary.sessions === 1 ? 'session' : 'sessions'}`;
+  const activeDaysLabel = `${summary.activeDays} active ${summary.activeDays === 1 ? 'day' : 'days'}`;
 
   return (
     <div className="ai-usage-card">
@@ -1200,36 +1165,34 @@ export default function AiUsageHeatmap() {
         <div className="ai-summary-col">
           <div className="ai-hero-metric">
             <span className="ai-usage-total">
-              {metricMode === 'cost' ? formatUsd(summary.totalCost) : formatTokens(summary.totalTokens)}
+              {metricMode === 'cost' ? formatUsd(summary.costUsd) : formatTokens(summary.totalTokens)}
             </span>
             {metricMode === 'tokens' ? <span className="ai-usage-unit">tokens</span> : null}
           </div>
           <p className="ai-usage-sub">
             {metricMode === 'cost'
               ? range === 'lifetime'
-                ? `${summary.sessions.toLocaleString('en-US')} sessions · API estimate · ${summary.activeDays} active ${summary.activeDays === 1 ? 'day' : 'days'}`
-                : `${formatCount(summary.apiCalls)} calls · API estimate · ${summary.activeDays} active ${summary.activeDays === 1 ? 'day' : 'days'} · ${RANGE_LABELS[range]}`
+                ? `${sessionsLabel} · API estimate · ${activeDaysLabel}`
+                : `${sessionsLabel} · API estimate · ${activeDaysLabel} · ${RANGE_LABELS[range]}`
               : range === 'lifetime'
-                ? `${summary.sessions.toLocaleString('en-US')} sessions · ${formatCount(summary.apiCalls)} calls · ${summary.activeDays} active ${summary.activeDays === 1 ? 'day' : 'days'}`
-                : `${formatCount(summary.apiCalls)} calls · ${summary.activeDays} active ${summary.activeDays === 1 ? 'day' : 'days'} · ${RANGE_LABELS[range]}`}
+                ? `${sessionsLabel} · ${formatCount(summary.apiCalls)} calls · ${activeDaysLabel}`
+                : `${sessionsLabel} · ${formatCount(summary.apiCalls)} calls · ${activeDaysLabel} · ${RANGE_LABELS[range]}`}
           </p>
 
           <div className="ai-provider-list">
             {sortedProviders.map((key) => {
               const prov = usageData.providers[key];
-              const tokens = rangeTotals[key];
-              const cost = rangeCosts[key];
+              const stats = rangeStats[key];
               const sharePct =
                 metricMode === 'cost'
-                  ? rangeCosts.all > 0
-                    ? ((cost / rangeCosts.all) * 100).toFixed(1)
+                  ? rangeStats.all.cost > 0
+                    ? ((stats.cost / rangeStats.all.cost) * 100).toFixed(1)
                     : '0.0'
-                  : rangeTotals.all > 0
-                    ? ((tokens / rangeTotals.all) * 100).toFixed(1)
+                  : rangeStats.all.tokens > 0
+                    ? ((stats.tokens / rangeStats.all.tokens) * 100).toFixed(1)
                     : '0.0';
               const isActive = filter === key;
               const isDim = filter !== 'all' && !isActive;
-              const daysCount = providerActiveDays[key];
 
               return (
                 <button
@@ -1245,19 +1208,18 @@ export default function AiUsageHeatmap() {
                       <ProviderIcon provider={key} />
                       <span className="ai-provider-name">{prov.label}</span>
                       <span className="ai-provider-meta">
-                        {range === 'lifetime'
-                          ? `${prov.sessions.toLocaleString('en-US')} sessions`
-                          : `${daysCount}d`}
+                        {stats.sessions.toLocaleString('en-US')}{' '}
+                        {stats.sessions === 1 ? 'session' : 'sessions'}
                       </span>
                     </span>
                     <span className="ai-provider-value">
-                      {metricMode === 'cost' ? formatUsd(cost) : formatTokens(tokens)}
+                      {metricMode === 'cost' ? formatUsd(stats.cost) : formatTokens(stats.tokens)}
                     </span>
                   </div>
                   <div className="ai-provider-row-sub">
                     {metricMode === 'cost'
-                      ? `${sharePct}% of cost · ${formatTokens(tokens)} tokens`
-                      : `${sharePct}% of tokens · ${range === 'lifetime' ? `${formatCount(prov.apiCalls)} calls` : `${daysCount} active ${daysCount === 1 ? 'day' : 'days'}`}`}
+                      ? `${sharePct}% of cost · ${formatTokens(stats.tokens)} tokens`
+                      : `${sharePct}% of tokens · ${formatCount(stats.calls)} calls`}
                   </div>
                 </button>
               );
@@ -1436,7 +1398,7 @@ export default function AiUsageHeatmap() {
             <dt>{metricMode === 'cost' ? 'Cache savings' : 'Cache hit rate'}</dt>
             <dd>
               {metricMode === 'cost'
-                ? formatUsd(summary.cacheSavings)
+                ? formatUsd(summary.cacheSavingsUsd)
                 : `${summary.cacheHitRatePct.toFixed(1)}%`}
             </dd>
           </div>
@@ -1465,22 +1427,22 @@ export default function AiUsageHeatmap() {
               <li>
                 <span className="ai-swatch ai-swatch-2" aria-hidden="true" />
                 <span>Input</span>
-                <span className="ai-legend-val">{formatUsd(summary.costInput)}</span>
+                <span className="ai-legend-val">{formatUsd(summary.costInputUsd)}</span>
               </li>
               <li>
                 <span className="ai-swatch ai-swatch-1" aria-hidden="true" />
                 <span>Cache read</span>
-                <span className="ai-legend-val">{formatUsd(summary.costCacheRead)}</span>
+                <span className="ai-legend-val">{formatUsd(summary.costCacheReadUsd)}</span>
               </li>
               <li>
                 <span className="ai-swatch ai-swatch-3" aria-hidden="true" />
                 <span>Cache write</span>
-                <span className="ai-legend-val">{formatUsd(summary.costCacheWrite)}</span>
+                <span className="ai-legend-val">{formatUsd(summary.costCacheWriteUsd)}</span>
               </li>
               <li>
                 <span className="ai-swatch ai-swatch-4" aria-hidden="true" />
                 <span>Output</span>
-                <span className="ai-legend-val">{formatUsd(summary.costOutput)}</span>
+                <span className="ai-legend-val">{formatUsd(summary.costOutputUsd)}</span>
               </li>
             </ul>
           ) : (
@@ -1512,16 +1474,16 @@ export default function AiUsageHeatmap() {
         <div className="ai-bar-block">
           <div className="ai-bar-header">
             <span className="ai-section-label">
-              {metricMode === 'cost' ? 'Output cost' : 'Output breakdown'}
+              {metricMode === 'cost' ? 'Cost by speed' : 'Output breakdown'}
             </span>
             <span className="ai-bar-badge">
               {metricMode === 'cost'
-                ? `Output ${formatUsd(summary.costOutput)}`
+                ? `Premium ${formatUsd(summary.speedPremiumUsd)}`
                 : `${thinkingPct.toFixed(1)}% thinking`}
             </span>
           </div>
           <div className="ai-pill-bar" aria-hidden="true">
-            {outputPills.map((seg) => (
+            {rightPills.map((seg) => (
               <span
                 key={seg.className}
                 className={`ai-pill-seg ${seg.className}`}
@@ -1529,24 +1491,38 @@ export default function AiUsageHeatmap() {
               />
             ))}
           </div>
-          <ul className="ai-bar-legend">
-            <li>
-              <span className="ai-swatch ai-swatch-2" aria-hidden="true" />
-              <span>Response</span>
-              <span className="ai-legend-val">
-                {metricMode === 'cost' ? formatUsd(costResponse) : formatTokens(responseTokens)}
-              </span>
-            </li>
-            <li>
-              <span className="ai-swatch ai-swatch-4" aria-hidden="true" />
-              <span>Thinking</span>
-              <span className="ai-legend-val">
-                {metricMode === 'cost'
-                  ? formatUsd(summary.costThinking)
-                  : formatTokens(summary.thinkingTokens)}
-              </span>
-            </li>
-          </ul>
+          {metricMode === 'cost' ? (
+            <ul className="ai-bar-legend">
+              <li>
+                <span className="ai-swatch ai-swatch-1" aria-hidden="true" />
+                <span>Standard</span>
+                <span className="ai-legend-val">{formatUsd(summary.costStandardUsd)}</span>
+              </li>
+              <li>
+                <span className="ai-swatch ai-swatch-2" aria-hidden="true" />
+                <span>Fast</span>
+                <span className="ai-legend-val">{formatUsd(summary.costFastUsd)}</span>
+              </li>
+              <li>
+                <span className="ai-swatch ai-swatch-4" aria-hidden="true" />
+                <span>Ultrafast</span>
+                <span className="ai-legend-val">{formatUsd(summary.costUltrafastUsd)}</span>
+              </li>
+            </ul>
+          ) : (
+            <ul className="ai-bar-legend">
+              <li>
+                <span className="ai-swatch ai-swatch-2" aria-hidden="true" />
+                <span>Response</span>
+                <span className="ai-legend-val">{formatTokens(responseTokens)}</span>
+              </li>
+              <li>
+                <span className="ai-swatch ai-swatch-4" aria-hidden="true" />
+                <span>Thinking</span>
+                <span className="ai-legend-val">{formatTokens(summary.reasoningTokens)}</span>
+              </li>
+            </ul>
+          )}
         </div>
       </div>
 
@@ -1686,9 +1662,6 @@ export default function AiUsageHeatmap() {
 
       <div className="ai-usage-footer">
         <p className="ai-usage-footnote">
-          {metricMode === 'cost'
-            ? 'API estimate from public list rates · '
-            : ''}
           {usageData.scopeNote} · Updated {formatMonthDay(usageData.updatedAt)},{' '}
           {usageData.updatedAt.slice(0, 4)} ·{' '}
           <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a>
