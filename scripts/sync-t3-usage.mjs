@@ -4,6 +4,10 @@
 // monotonic per-machine shards (data/t3-usage/machines/m_<10hex>.json) and the merged
 // public ledger (data/t3-usage.json).
 //
+// A machine that T3 Code can see but this script cannot reach is read from a local snapshot of
+// T3 Code's own Usage page instead (see t3-usage-page.mjs). When that snapshot is fresh, the
+// finished ledger is also compared with the total T3 Code shows for all machines.
+//
 // Privacy contract:
 // - Aggregates strictly by (day, provider) and anonymized environment IDs (env_1, env_2, ...)
 //   — NEVER exports machineId hashes, sourcePath, hostId, usernames, emails, IPs, or
@@ -17,12 +21,23 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  compareWithPage,
+  daysFromPage,
+  loadPageSnapshot,
+  pageMachine,
+  sessionsFromPage,
+  spreadSessions,
+} from './t3-usage-page.mjs';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const LEGACY_TOKENHEAT_PATH = path.join(ROOT, 'data', 'ai-usage.json');
 const MACHINES_DIR = path.join(ROOT, 'data', 't3-usage', 'machines');
 const OUT_LEDGER_PATH = path.join(ROOT, 'data', 't3-usage.json');
+// Written by a reader outside this repo; never committed.
+const PAGE_SNAPSHOT_PATH = path.join(os.homedir(), '.local', 'share', 't3-usage-sync', 'page.json');
 
 const PROVIDERS = ['codex', 'antigravity', 'claude'];
 const PROVIDER_LABELS = {
@@ -82,6 +97,13 @@ function machineHash(seed) {
   const hex = createHash('sha256').update(`t3-usage-v1\0${seed}`).digest('hex').slice(0, 10);
   return `m_${hex}`;
 }
+
+// How T3 Code names the machines whose shards this script writes.
+const MACHINE_NAMES = [
+  { id: machineHash('mac-mini-primary'), pattern: /mac mini/i },
+  { id: machineHash('tuf-asus-workstation'), pattern: /tuf/i },
+  { id: machineHash('macbook-pro-portable'), pattern: /macbook/i },
+];
 
 function normalizeProvider(raw) {
   const s = String(raw || '').toLowerCase();
@@ -273,9 +295,29 @@ function pickBestSummaryEntry(cacheObj) {
 }
 
 /**
+ * Sessions per provider as T3 Code shows them (each session once per window), for every
+ * 7, 30 or 90 day window in the cache that ends on `untilDay`.
+ */
+function sessionCountsFromCache(cacheObj, untilDay) {
+  const out = {};
+  for (const { summary } of cacheObj?.entries ?? []) {
+    if (summary?.untilDay !== untilDay || !DATE_RE.test(summary.sinceDay || '')) continue;
+    const span = isoToDayNum(untilDay) - isoToDayNum(summary.sinceDay) + 1;
+    if (![7, 30, 90].includes(span) || !Array.isArray(summary.sources)) continue;
+    const counts = Object.fromEntries(PROVIDERS.map((p) => [p, 0]));
+    for (const source of summary.sources) {
+      const provider = normalizeProvider(source?.fingerprint?.provider);
+      if (provider) counts[provider] += roundInt(source.distinctSessions);
+    }
+    out[span] = counts;
+  }
+  return out;
+}
+
+/**
  * Extracts strictly privacy-safe per-(day, provider) aggregates from a T3 Code summary.
  */
-function extractShardFromT3Summary(machineId, summary) {
+function extractShardFromT3Summary(machineId, summary, sessionCounts = {}) {
   const days = {};
   for (const b of summary.buckets || []) {
     const day = typeof b?.day === 'string' ? b.day.slice(0, 10) : '';
@@ -317,6 +359,7 @@ function extractShardFromT3Summary(machineId, summary) {
     if (!days[day][provider]) days[day][provider] = createEmptyBucket();
     addBucket(days[day][provider], piece);
   }
+  if (sessionCounts[90]) spreadSessions(days, sessionCounts, summary.untilDay);
 
   return {
     schemaVersion: 1,
@@ -342,11 +385,16 @@ function extractShardFromT3Summary(machineId, summary) {
  * Monotonically merges a freshly scanned machine shard with its previously stored shard:
  * - Days strictly older than `fresh.coveredSince` are preserved untouched (protects Lifetime
  *   when T3 Code's 90-day rolling cache moves forward).
- * - Days inside the fresh window take fresh values when fresh >= existing (or monotonic max
- *   if a local transcript was pruned/deleted).
+ * - Days inside the fresh window take fresh values unless their token count shrank, which means a
+ *   local transcript was pruned/deleted. Cost alone may go down: T3 Code re-prices past days when
+ *   a model's rate changes, and the site has to follow it.
+ * - Shards read off the Usage page (`basis: 'usage-page'`) have rounded token counts. A day is then
+ *   taken from one side as a whole, never mixed field by field, and exact cache data wins a tie.
  */
 function mergeMachineShardMonotonic(existing, fresh) {
   if (!existing) return fresh;
+  const freshIsPage = fresh.basis === 'usage-page';
+  const existingIsPage = existing.basis === 'usage-page';
   const allDates = new Set([
     ...Object.keys(existing.days || {}),
     ...Object.keys(fresh.days || {}),
@@ -371,7 +419,11 @@ function mergeMachineShardMonotonic(existing, fresh) {
       } else if (!e && f) {
         outDay[provider] = f;
       } else if (e && f) {
-        if (insideFreshWindow && f.total >= e.total && f.costUsd >= e.costUsd) {
+        if (freshIsPage || existingIsPage) {
+          const shrank = f.total < e.total * 0.99;
+          const sameDay = Math.abs(f.costUsd - e.costUsd) <= 0.01 && Math.abs(f.total - e.total) <= e.total * 0.01;
+          outDay[provider] = shrank || (sameDay && !existingIsPage) ? e : f;
+        } else if (insideFreshWindow && f.total >= e.total) {
           outDay[provider] = f;
         } else {
           // High-water monotonic guard
@@ -424,6 +476,7 @@ function mergeMachineShardMonotonic(existing, fresh) {
   return {
     schemaVersion: 1,
     source: 't3-code',
+    ...(freshIsPage ? { basis: 'usage-page' } : {}),
     machineId: fresh.machineId,
     updatedAt:
       (Date.parse(fresh.updatedAt) || 0) >= (Date.parse(existing.updatedAt) || 0)
@@ -471,21 +524,30 @@ function resolveLocalMachineIdentity() {
   };
 }
 
-async function fetchSourceCaches() {
+async function fetchSourceCaches(page) {
   const localOnly = process.argv.includes('--local-only');
   const results = [];
+  // T3 Code's own page fills in session counts for windows a cache no longer holds.
+  const sessionCounts = (cache, summary, namePattern) => ({
+    ...(page?.untilDay === summary.untilDay ? sessionsFromPage(pageMachine(page, namePattern)) : {}),
+    ...sessionCountsFromCache(cache, summary.untilDay),
+  });
 
   // 1. Local T3 Code usage cache on this machine
   const localPath = path.join(os.homedir(), '.t3', 'userdata', 'usage-summary-cache-v1.json');
   const localIdentity = resolveLocalMachineIdentity();
   try {
-    const raw = await fs.readFile(localPath, 'utf8');
-    const summary = pickBestSummaryEntry(JSON.parse(raw));
+    const cache = JSON.parse(await fs.readFile(localPath, 'utf8'));
+    const summary = pickBestSummaryEntry(cache);
     if (summary) {
       results.push({
         label: localIdentity.label,
         machineId: localIdentity.machineId,
-        summary,
+        shard: extractShardFromT3Summary(
+          localIdentity.machineId,
+          summary,
+          sessionCounts(cache, summary, /mac mini/i),
+        ),
       });
     }
   } catch (err) {
@@ -513,14 +575,19 @@ async function fetchSourceCaches() {
       results.push({
         label: 'remote-tuf',
         machineId: machineHash('tuf-asus-workstation'),
-        summary,
+        shard: extractShardFromT3Summary(
+          machineHash('tuf-asus-workstation'),
+          summary,
+          sessionCounts(tufCache, summary, /tuf/i),
+        ),
       });
     }
   } else {
     console.log('[sync-t3-usage] remote Windows peer unreachable; preserving existing shard');
   }
 
-  // 3. MacBook Pro over Tailscale SSH (if Remote Login is enabled & laptop is awake)
+  // 3. MacBook Pro: its own cache over SSH if Remote Login is on, otherwise T3 Code's Usage page
+  const mbpId = machineHash('macbook-pro-portable');
   const mbpCache = readRemoteJsonViaSsh(
     ['-i', path.join(os.homedir(), '.ssh', 'id_ed25519'), 'sunnybharne@100.72.181.43'],
     'cat ~/.t3/userdata/usage-summary-cache-v1.json',
@@ -530,12 +597,42 @@ async function fetchSourceCaches() {
     if (summary) {
       results.push({
         label: 'remote-mbp',
-        machineId: machineHash('macbook-pro-portable'),
-        summary,
+        machineId: mbpId,
+        shard: extractShardFromT3Summary(mbpId, summary, sessionCounts(mbpCache, summary, /macbook/i)),
       });
     }
   } else {
-    console.log('[sync-t3-usage] remote MacBook peer unreachable; preserving existing shard');
+    const machine = pageMachine(page, /macbook/i);
+    let read = null;
+    try {
+      read = machine ? daysFromPage(page, machine, results.map((r) => r.shard.days)) : null;
+    } catch (err) {
+      console.warn(`[sync-t3-usage] Usage page snapshot not usable: ${err.message}`);
+    }
+    if (read) {
+      const days = Object.fromEntries(
+        Object.entries(read.days).map(([date, day]) => [
+          date,
+          Object.fromEntries(Object.entries(day).map(([p, b]) => [p, cleanBucket(b)])),
+        ]),
+      );
+      results.push({
+        label: 'usage-page-mbp',
+        machineId: mbpId,
+        shard: {
+          schemaVersion: 1,
+          source: 't3-code',
+          basis: 'usage-page',
+          machineId: mbpId,
+          updatedAt: new Date(page.readAt).toISOString(),
+          coveredSince: read.since,
+          coveredUntil: read.until,
+          days,
+        },
+      });
+    } else {
+      console.log('[sync-t3-usage] MacBook not reachable and not on the Usage page; preserving existing shard');
+    }
   }
 
   return results;
@@ -721,7 +818,12 @@ function buildMergedLedger(shards, legacyDays) {
   }
   const sortedDates = Array.from(allDatesSet).sort();
   const updatedAt = latestUpdatedMs > 0 ? new Date(latestUpdatedMs).toISOString() : new Date().toISOString();
-  const asOfDate = sortedDates[sortedDates.length - 1] || updatedAt.slice(0, 10);
+  // T3 Code counts its windows back from the day it was read, also when that day has no usage yet.
+  const asOfDate =
+    [sortedDates[sortedDates.length - 1], ...rankedEnvs.map((e) => e.shard.coveredUntil)]
+      .filter((d) => DATE_RE.test(d || ''))
+      .sort()
+      .pop() || updatedAt.slice(0, 10);
 
   const totalAgg = createEmptyBucket();
   const overallActiveDates = [];
@@ -886,15 +988,15 @@ async function loadExistingShards() {
 async function main() {
   await fs.mkdir(MACHINES_DIR, { recursive: true });
   const existingShards = await loadExistingShards();
-  const fetched = await fetchSourceCaches();
+  const page = await loadPageSnapshot(PAGE_SNAPSHOT_PATH);
+  const fetched = await fetchSourceCaches(page);
 
   if (fetched.length === 0 && existingShards.size === 0) {
     throw new Error('No T3 Code usage-summary-cache-v1.json sources found locally or remotely');
   }
 
   for (const item of fetched) {
-    const freshShard = extractShardFromT3Summary(item.machineId, item.summary);
-    const mergedShard = mergeMachineShardMonotonic(existingShards.get(item.machineId), freshShard);
+    const mergedShard = mergeMachineShardMonotonic(existingShards.get(item.machineId), item.shard);
     const serialized = `${JSON.stringify(mergedShard, null, 2)}\n`;
     assertPrivacyClean(`shard:${item.machineId}`, serialized);
     await fs.writeFile(path.join(MACHINES_DIR, `${item.machineId}.json`), serialized, 'utf8');
@@ -928,6 +1030,20 @@ async function main() {
   console.log(
     `[sync-t3-usage] wrote data/t3-usage.json (${ledger.environments} envs, ${ledger.daily.length} active days, $${ledger.totals.costUsd.toFixed(2)}, ${(ledger.totals.totalTokens / 1e9).toFixed(2)}B tokens, privacy audit OK)`,
   );
+
+  const onPage = (id) => MACHINE_NAMES.some((m) => m.id === id && pageMachine(page, m.pattern));
+  const check =
+    page && !process.argv.includes('--local-only')
+      ? compareWithPage(page, ledger, allShards.filter((s) => !onPage(s.machineId)).map((s) => s.days))
+      : null;
+  if (check) {
+    if (check.leftOut) console.log('[sync-t3-usage] a machine was offline in T3 Code; compared without it');
+    console.log(
+      `[sync-t3-usage] 90 day check: ${check.ok ? 'MATCH' : 'MISMATCH'}, site $${check.site.cost.toFixed(2)} / ${check.site.sessions} sessions, T3 Code $${check.t3.cost.toFixed(2)} / ${check.t3.sessions} sessions`,
+    );
+  } else {
+    console.log('[sync-t3-usage] 90 day check: skipped, no fresh Usage page snapshot');
+  }
 }
 
 main().catch((err) => {

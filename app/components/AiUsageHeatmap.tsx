@@ -1239,7 +1239,8 @@ export default function AiUsageHeatmap() {
 
   const dateBounds = useMemo(() => {
     const firstIso = dailyList.length > 0 ? dailyList[0].date : DATA.window.start;
-    const lastIso = dailyList.length > 0 ? dailyList[dailyList.length - 1].date : DATA.window.end;
+    // Windows count back from the day of the last sync, like T3 Code, even if that day has no usage.
+    const lastIso = DATA.window.end;
     const endNum = isoToDayNum(lastIso);
     let startNum = isoToDayNum(firstIso);
 
