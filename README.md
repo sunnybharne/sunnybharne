@@ -21,11 +21,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/ai-usage-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/ai-usage-light.svg">
-    <img src="assets/ai-usage-light.svg" alt="AI coding usage dashboard across Codex, Claude Code, and Antigravity: $22,774.45 API estimate, 25.4B tokens over 139 active days (Jul–Dec 2026)" width="100%">
+    <img src="assets/ai-usage-light.svg" alt="AI coding usage dashboard across Codex, Claude Code, and Antigravity: $22,923.10 API estimate, 25.8B tokens over 139 active days (Jul–Dec 2026)" width="100%">
   </picture>
 </a>
 
-<sub>$22,774.45 API estimate · 25.4B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/#ai-activity">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>
+<sub>$22,923.10 API estimate · 25.8B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/#ai-activity">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>
 <!-- TOKENHEAT:END -->
 
 ---
