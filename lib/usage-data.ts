@@ -13,7 +13,7 @@ type ByMachine = Record<string, Partial<Record<(typeof order)[number], Amounts>>
 export const usageData: UsageData = {
   start,
   days: dayOf(ledger.window.end) + 1,
-  machines: ledger.environmentList.map((machine, i) => ({ label: `Machine ${i + 1}`, synced: machine.updatedAt })),
+  machines: ledger.environmentList.map((machine, i) => ({ label: `Computer ${i + 1}`, synced: machine.updatedAt })),
   rows: ledger.daily.flatMap((day) =>
     ledger.environmentList.flatMap(({ id }, machine) =>
       order.flatMap((name, provider) => {
@@ -29,3 +29,4 @@ export const usageData: UsageData = {
 };
 
 export const usageTotals = ledger.totals;
+export const usageUpdated = new Date(ledger.updatedAt);

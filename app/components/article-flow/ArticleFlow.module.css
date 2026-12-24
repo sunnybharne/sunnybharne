@@ -1,22 +1,20 @@
 .wrap {
   --accent: var(--link);
   --border: var(--line);
-  --panel: var(--page);
-  --quiet-surface: var(--code);
+  --quiet-surface: var(--field);
   --text: var(--ink);
-  --network-connected: #086b51;
+  --network-connected: #047857;
   --network-warning: #9a5b00;
   --hub: #6a4bb8;
   --private: #b3362b;
-  --shadow: 0 4px 16px rgb(13 58 107 / 10%);
+  --shadow: 0 4px 16px rgb(15 23 42 / 10%);
   width: 100%;
   color: var(--text);
   container-type: inline-size;
 }
 
 :global([data-theme='dark']) .wrap {
-  --panel: #0f223e;
-  --network-connected: #3bd1a5;
+  --network-connected: #34d399;
   --network-warning: #f0b45c;
   --hub: #c3aeff;
   --private: #ff8f80;
@@ -28,7 +26,7 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--panel);
 }
 
@@ -38,7 +36,7 @@
   margin: 0;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--panel);
   list-style: none;
 }
@@ -93,10 +91,10 @@
 
 .fitButton {
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   color: var(--text);
   background: var(--panel);
   font-size: 14px;
@@ -160,7 +158,7 @@
   height: 620px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--field);
   --xy-background-color: transparent;
   --xy-controls-button-background-color: var(--panel);
@@ -197,7 +195,7 @@
   gap: 13px;
   padding: 15px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   color: var(--text);
   background: var(--panel);
   box-shadow: var(--shadow);
@@ -399,7 +397,7 @@
   gap: 20px;
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--panel);
 }
 
@@ -416,7 +414,7 @@
   min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   color: var(--text);
   background: var(--panel);
   font-size: 15px;

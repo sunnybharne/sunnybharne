@@ -1,6 +1,6 @@
 ---
-title: "Serving VM configuration packages through a hub"
-description: "A proposed design for VMs in spoke networks to download configuration packages from private Blob Storage."
+title: "Sending setup files to servers without internet"
+description: "A design I haven’t tested yet: servers download their files over the private network."
 date: 2026-09-09
 track: azure-platform
 provider: Microsoft Learn

@@ -1,18 +1,18 @@
 import Link from 'next/link';
-import Band from '@/app/components/Band';
+import PageHead from '@/app/components/PageHead';
 import PrintButton from '@/app/components/PrintButton';
 import { pageMetadata } from '@/lib/metadata';
 import styles from './resume.module.css';
 
 export const metadata = pageMetadata({
   title: 'Resume',
-  description: 'Resume of Sunny Bharne, Senior Azure Developer in Helsinki: Azure landing zones, policy, AI platforms, networking and CI/CD in regulated banking.',
+  description: 'Resume of Sunny Bharne, Senior Azure Developer in Helsinki, working on software for banks since 2015.',
   path: '/resume/',
 });
 
 const skillGroups = [
   {
-    area: 'Azure, CAF & Migrations',
+    area: 'Azure',
     items: [
       'Azure Landing Zones (ALZ) & CAF / WAF',
       'Management Group Hierarchy & Migration',
@@ -23,7 +23,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'AI Landing Zones & Foundry',
+    area: 'AI on Azure',
     items: [
       'Microsoft Foundry / Azure OpenAI',
       'AI Landing Zones & AI Vending',
@@ -33,7 +33,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'Vending & IaC',
+    area: 'Automation',
     items: [
       'Subscription Vending',
       'IAM & Entra OIDC Federation Vending',
@@ -44,7 +44,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'Event-Driven Policy & Security',
+    area: 'Rules and security',
     items: [
       'Multi-Phase Policy Releases (DoNotEnforce → Enforce)',
       'Event-Driven Policy Reports & Inventory',
@@ -55,7 +55,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'Networking & IPAM',
+    area: 'Networks',
     items: [
       'Hub-and-Spoke Topology',
       'Azure Virtual WAN (vWAN)',
@@ -66,7 +66,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'FinOps, CI/CD & Testing',
+    area: 'Costs, releases and testing',
     items: [
       'FinOps Budgets & Mandatory Chargeback Tags',
       'Self-Hosted Azure Pipelines Agent Pools',
@@ -77,7 +77,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'Multi-Cloud (AWS) & QA',
+    area: 'AWS and software testing',
     items: [
       'AWS CDK & Control Tower',
       'AWS Organizations & IAM',
@@ -88,7 +88,7 @@ const skillGroups = [
     ],
   },
   {
-    area: 'Languages & Full-Stack',
+    area: 'Programming',
     items: [
       'C# / .NET 10 & ASP.NET Core',
       'Avalonia Cross-Platform Desktop UI',
@@ -102,8 +102,8 @@ const skillGroups = [
 
 const capabilityDeepDives = [
   {
-    title: 'Cloud Adoption Framework (CAF), Migrations & Management Group Re-Parenting',
-    summary: 'AWS-to-Azure & on-prem migrations, CAF management group restructuring, and zero-downtime subscription moves.',
+    title: 'Moving to Azure',
+    summary: 'Moving apps from AWS and company servers to Azure, and reorganising accounts without downtime.',
     bullets: [
       'Designed and maintained a CAF- and Well-Architected Framework (WAF)–aligned management group hierarchy separating Platform (Connectivity, Identity, Management, Security), Landing Zones (Corp, Online, Local), Sandboxes, and Decommissioned scopes.',
       'Executed AWS-to-Azure and on-premises-to-Azure migrations — mapping AWS Organizations, Control Tower, IAM, VPCs, and CI/CD pipelines onto governed Azure Landing Zones, Entra ID/RBAC, private hub-spoke networking, and Terraform/Bicep.',
@@ -112,8 +112,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Platform, Shared & Application Landing Zones',
-    summary: 'Lifecycle deployment and management of platform, shared services, and workload subscriptions.',
+    title: 'The base every app sits on',
+    summary: 'Setting up and running the parts of the cloud that all teams share.',
     bullets: [
       'Built and operated Platform Landing Zones (connectivity, identity, management, security) and Application Landing Zones (Corp and Online workload subscriptions) for enterprise on-premises-to-Azure migrations.',
       'Managed shared platform landing zone services — VNet-integrated App Service hosting, shared PostgreSQL Flexible Server with Entra AD auth, default-deny StorageV2, Event Hubs, and Microsoft Foundry endpoints — with per-workload RBAC boundaries.',
@@ -121,8 +121,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Subscription, IAM (Entra ID Federation) & Policy Vending',
-    summary: 'Zero-touch vending for subscriptions, workload identity federation (OIDC), RBAC, budgets, and guardrails.',
+    title: 'Ready-made cloud accounts',
+    summary: 'A new team gets its account automatically, with sign-in, access, a budget and safety rules in place.',
     bullets: [
       'Subscription vending: Reusable Terraform and Bicep modules provisioning subscriptions via billing scopes/aliases, placing them into target management groups, and validating mandatory ownership/cost tags at plan time.',
       'IAM & Entra ID federation vending: Automated per-subscription User-Assigned Managed Identities (separated by Contributor deploy vs. Reader audit roles), scoped Azure RBAC/custom roles, and passwordless Entra Workload Identity Federation (OIDC / api://AzureADTokenExchange) credentials for GitHub Actions and Azure DevOps.',
@@ -130,8 +130,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Microsoft Foundry, AI Landing Zones & AI Policy Management',
-    summary: 'Enterprise AI landing zones, Foundry vending, Entra-only inference access, and AI governance policies.',
+    title: 'AI on Azure',
+    summary: 'Safe places to run AI models, with private access and limits on use.',
     bullets: [
       'Implemented Microsoft Foundry (Azure OpenAI) platform solutions in Terraform — provisioning Foundry accounts, platform projects, regional model deployments, and Microsoft.DefaultV2 content filters.',
       'Built AI Landing Zone & workload vending patterns with dedicated network perimeters (Microsoft.CognitiveServices service endpoints on delegated app subnets), Entra-only authentication with API keys disabled, and least-privilege chat-completions-only RBAC for runtime managed identities.',
@@ -139,8 +139,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Event-Driven Policy Reports, Policy Testing & Multi-Phase Releases',
-    summary: 'Automated event-driven compliance reporting, live policy verification, and phased policy rollouts.',
+    title: 'Safety rules',
+    summary: 'Rules that are tested first, switched on in steps, and reported on automatically.',
     bullets: [
       'Event-driven policy report generation: Built an Azure Event Grid → Event Hubs → Python Azure Functions pipeline that captures policy assignment events, fetches authoritative ARM records, opens validated PRs into a central inventory repository, and surfaces live compliance/policy state in Backstage.',
       'Event-driven policy testing & verification: Automated end-to-end validation of policy definitions, initiative member reference IDs, live assignment creation/convergence, and regression checks using Pester, Python unittest, and Terraform plan assertions.',
@@ -149,8 +149,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Enterprise Networking, IPAM, Hub-and-Spoke & Virtual WAN (vWAN)',
-    summary: 'Hub-spoke and vWAN topology evaluation, AVNM IPAM, fixed CIDR allocation, and private perimeters.',
+    title: 'Networks',
+    summary: 'Joining cloud networks, planning their addresses and keeping them private.',
     bullets: [
       'Designed enterprise hub-and-spoke network architectures and evaluated Azure Virtual WAN (vWAN) vs. classic hub-and-spoke VNet peering to balance routing control, operational simplicity, and cost.',
       'Implemented IPAM and enterprise address-space planning — using Azure Virtual Network Manager IPAM and deterministic non-overlapping CIDR ranges across dev, test, prod, and shared environments with automated CI overlap checks — enabling topology transitions without renumbering spokes.',
@@ -158,8 +158,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'FinOps & Cloud Cost Governance',
-    summary: 'Automated subscription budgets, enforced chargeback tags, SKU right-sizing, and decommissioning.',
+    title: 'Costs',
+    summary: 'A budget, alerts and cost labels on every account, and shutting down what nobody uses.',
     bullets: [
       'Embedded FinOps guardrails directly into subscription vending by automatically provisioning monthly Azure Consumption Budgets with actual and forecasted threshold alerts on every subscription.',
       'Enforced mandatory FinOps tagging (costCenter, ownerTeam, application, system, environment, purpose) in IaC validation for accurate cost attribution and chargeback.',
@@ -167,8 +167,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Self-Hosted CI/CD Architecture (Azure DevOps, GitHub Actions & Artifacts)',
-    summary: 'Self-hosted Azure Pipelines agent pools, OIDC workflows, JFrog Artifactory, and supply-chain verification.',
+    title: 'Builds and releases',
+    summary: 'Running the machines and pipelines that build, check and ship changes.',
     bullets: [
       'Designed and operated self-hosted Azure Pipelines agent pools, least-privilege service connections, and reusable pipeline templates for infrastructure and policy releases.',
       'Built GitHub Actions workflows with keyless OIDC federation, scoped GitHub App tokens, pinned Terraform lockfiles, and automated Azure-vs-Terraform drift checks.',
@@ -176,8 +176,8 @@ const capabilityDeepDives = [
     ],
   },
   {
-    title: 'Architecture Decision Records (ADRs), Security Reviews & Infra Testing',
-    summary: 'ADRs, multi-repo security reviews, Pester, Terraform plan guards, and Robot Framework.',
+    title: 'Testing and reviews',
+    summary: 'Testing cloud changes before they go live, reviewing security, and writing down decisions.',
     bullets: [
       'Authored Architecture Decision Records (ADRs), operational runbooks, and structured multi-repo security reviews covering supply-chain boundaries, RBAC readiness, dependency/secret scanning, and recovery gaps.',
       'Built test-first infrastructure gates using Pester, custom Terraform plan-safety validators (blocking unintended deletes/replacements), Python unittest suites, Playwright smoke tests, and the open-source Robot Framework AzureProbe library.',
@@ -192,11 +192,11 @@ const experience = [
     period: 'Mar 2024 – Present',
     location: 'Helsinki, Finland',
     bullets: [
-      'Build and operate CAF/WAF-aligned Platform and Application Landing Zones in Terraform and Bicep supporting AWS-to-Azure and on-premises-to-Azure migrations in regulated banking.',
-      'Lead management group restructuring and zero-downtime subscription migrations across management groups (policy/RBAC inheritance impact analysis, compliance validation, and IaC state adoption).',
-      'Automate subscription vending, Entra ID / Azure RBAC access controls, and VNet / IPAM CIDR allocation for onboarding workloads.',
-      'Design and maintain self-hosted Azure Pipelines agent pools, service connections, GitHub Actions runners, and JFrog Artifactory release packaging.',
-      'Drive multi-phase Azure Policy rollouts (DoNotEnforce → compliance reporting → enforcement) through SAFe and ServiceNow, backed by Pester, Terraform tests, and ADRs.',
+      'Build and run the bank’s shared Azure setup (landing zones) in Terraform and Bicep, for apps moving in from AWS and from the bank’s own servers.',
+      'Lead moves of Azure subscriptions between management groups without downtime, after checking how the rules (Azure Policy) and access (RBAC) will change.',
+      'Automate what a new team needs: its subscription, sign-in and access (Entra ID, RBAC) and network addresses (VNet, IPAM).',
+      'Look after the machines that build and release changes: self-hosted Azure Pipelines agents, GitHub Actions runners and JFrog Artifactory.',
+      'Switch on Azure Policy rules in steps: report first, then enforce. Changes go through SAFe and ServiceNow, are tested with Pester and Terraform, and are written down as decision records (ADRs).',
     ],
   },
   {
@@ -205,9 +205,9 @@ const experience = [
     period: 'Nov 2018 – Mar 2024',
     location: 'Helsinki, Finland',
     bullets: [
-      'Led three QA and DevOps teams operating 50 AWS CI/CD pipelines across dev, test, staging, and production environments.',
-      'Managed AWS CDK infrastructure, IAM roles, AWS Control Tower, AWS Organizations, CloudWatch alarms, and Splunk dashboards.',
-      'Built Java and Selenium automation frameworks, reporting solutions, and environment tooling for card and credit applications.',
+      'Led three testing and DevOps teams that ran 50 release pipelines (CI/CD) on AWS, from development to production.',
+      'Looked after the AWS setup: accounts (Control Tower, Organizations), access (IAM), infrastructure code (CDK), alarms (CloudWatch) and dashboards (Splunk).',
+      'Built test tools and reports in Java and Selenium for the card and credit apps.',
     ],
   },
   {
@@ -216,8 +216,8 @@ const experience = [
     period: 'Oct 2017 – Oct 2018',
     location: 'Pune, India',
     bullets: [
-      'Built data-driven Selenium (POM, TestNG, Extent Reports), Appium/BrowserStack mobile, API, and SQL database automation frameworks.',
-      'Mentored QA engineers in automation architecture, test planning, defect triage, and Agile testing.',
+      'Built automatic tests for web (Selenium, TestNG, Extent Reports), phones (Appium, BrowserStack), APIs and SQL databases.',
+      'Coached other testers in test design, planning, sorting out bugs and Agile testing.',
     ],
   },
   {
@@ -226,8 +226,8 @@ const experience = [
     period: 'May 2015 – Oct 2017',
     location: 'Pune, India',
     bullets: [
-      'Built 50% of the MI Selenium framework, migrated 1,000+ QTP/UFT test cases to Selenium, and authored 500+ regression scripts.',
-      'Executed 2,000+ functional, regression, and mobile test cases across dev, QA, and UAT environments.',
+      'Built half of the MI Selenium framework, moved more than 1,000 tests to it from QTP/UFT, and wrote more than 500 regression tests.',
+      'Ran more than 2,000 functional, regression and mobile tests in the development, QA and UAT environments.',
     ],
   },
 ];
@@ -235,18 +235,18 @@ const experience = [
 export default function ResumePage() {
   return (
     <div className="resume">
-      <Band landmark="airliner" title="Sunny Bharne">
+      <PageHead title="Sunny Bharne">
         <p className="lead">
-          Senior Azure Developer in Helsinki, with more than eleven years in regulated banking and financial services. I
-          build landing zones, automated subscription vending, policy as code and AI platforms.
+          <b>Senior Azure Developer</b> in Helsinki. I’ve worked on software for banks since 2015: first testing it, then
+          leading test teams, and now building the cloud it runs on.
         </p>
-        <div className="link-row">
-          <a href="mailto:sunny.bharne@outlook.com">sunny.bharne@outlook.com</a>
-          <a href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
-          <a href="https://github.com/sunnybharne">GitHub</a>
+        <div className="buttons">
           <PrintButton />
+          <a className="button quiet" href="mailto:sunny.bharne@outlook.com">sunny.bharne@outlook.com</a>
+          <a className="button quiet" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
+          <a className="button quiet" href="https://github.com/sunnybharne">GitHub</a>
         </div>
-      </Band>
+      </PageHead>
 
       <section className="wrap section" aria-labelledby="experience-heading">
         <h2 id="experience-heading">Experience</h2>
@@ -266,22 +266,21 @@ export default function ResumePage() {
         </ol>
       </section>
 
-      <section className="field section" aria-labelledby="capabilities-heading">
-        <div className="wrap">
-          <h2 id="capabilities-heading">What I can take on</h2>
-          <div className={styles.capabilities}>
-            {capabilityDeepDives.map((cap, index) => (
-              <details key={cap.title} open={index === 0}>
-                <summary>
-                  <h3>{cap.title}</h3>
-                  <span>{cap.summary}</span>
-                </summary>
-                <ul>
-                  {cap.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                </ul>
-              </details>
-            ))}
-          </div>
+      <section className="wrap section" aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading">What I can do</h2>
+        <p className={`muted no-print ${styles.hint}`}>Open a line for the technical detail.</p>
+        <div className={styles.capabilities}>
+          {capabilityDeepDives.map((cap) => (
+            <details key={cap.title}>
+              <summary>
+                <h3>{cap.title}</h3>
+                <span>{cap.summary}</span>
+              </summary>
+              <ul>
+                {cap.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -297,23 +296,23 @@ export default function ResumePage() {
         </dl>
       </section>
 
-      <section className="wrap" aria-labelledby="lab-heading">
-        <h2 id="lab-heading">Personal Azure lab</h2>
+      <section className="wrap section" aria-labelledby="lab-heading">
+        <h2 id="lab-heading">My practice cloud</h2>
         <ul className={styles.lab}>
           <li>
-            Engineered an end-to-end CAF Azure Landing Zone across five subscriptions with Terraform (<code>azurerm</code> and <code>azapi</code>),
-            HCP Terraform and keyless GitHub Actions OIDC, automating subscription, FinOps budget and per-workload managed identity vending.
+            Built an Azure landing zone with five subscriptions in Terraform (<code>azurerm</code> and <code>azapi</code>) and HCP Terraform. New
+            subscriptions arrive with a budget and their own managed identities, and GitHub Actions signs in without stored passwords (OIDC).
           </li>
           <li>
-            Built hub-and-spoke networking (after evaluating vWAN and AVNM IPAM, with fixed CIDRs), a 34-control deny-public-access policy
-            initiative, PowerShell DSC baselines for Windows and Linux, and time-bound policy exemptions in Git.
+            Joined its networks hub-and-spoke, after comparing vWAN and AVNM IPAM. 34 policy controls block public access, PowerShell DSC keeps
+            Windows and Linux settings right, and exceptions are reviewed in Git and have an end date.
           </li>
           <li>
-            Implemented Microsoft Foundry AI landing zone infrastructure (Entra-only auth, private subnet endpoints, custom <code>ai-private-network</code> policy)
-            and an event-driven governance pipeline from Event Grid through Event Hubs and Python Azure Functions to a Backstage developer portal.
+            Runs Microsoft Foundry models on a private network with Entra ID sign-in only. Policy changes flow from Event Grid through Event
+            Hubs and Python Azure Functions into a list shown in a Backstage portal.
           </li>
         </ul>
-        <p className="no-print"><Link href="/projects/">See the lab and other projects</Link></p>
+        <p className="no-print"><Link href="/projects/">See it and the other things I’ve made</Link></p>
       </section>
 
       <section className="wrap section" aria-labelledby="education-heading">

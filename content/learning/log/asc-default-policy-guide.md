@@ -1,6 +1,6 @@
 ---
-title: "ASC Default policy reference"
-description: "224 Azure Policy definitions grouped by service, with effects and links to the saved JSON."
+title: "ASC Default: the security checks Azure turns on for you"
+description: "All 224 checks, grouped by service: what sets each one off and what Azure does about it."
 date: 2026-09-05
 track: azure-platform
 provider: Saved Microsoft cloud security benchmark reference
@@ -16,7 +16,7 @@ draft: false
 
 See its results in **Azure portal → Policy → Compliance → ASC Default**. You do not need to open Defender for Cloud to view assignment compliance. Defender has related security recommendations; the two views can differ. [Microsoft: viewing compliance](https://learn.microsoft.com/en-us/azure/governance/policy/how-to/get-compliance-data#portal)
 
-For one shared assignment across subscriptions, see [Assigning MCSB at a management group](/articles/mcsb-managed-centrally/).
+For one shared assignment across subscriptions, see [Microsoft’s security checks, set once for every subscription](/articles/mcsb-managed-centrally/).
 
 ## Saved policy reference
 

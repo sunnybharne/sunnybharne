@@ -1,6 +1,6 @@
 ---
-title: "Defender for Cloud plans and findings"
-description: "Which plans report security recommendations, which detect threats, and where to check what a subscription pays for."
+title: "Defender for Cloud: what each plan does"
+description: "Which plans give advice, which ones watch for attacks, and where to see what you pay for."
 date: 2026-09-07
 tags:
   - azure-policy

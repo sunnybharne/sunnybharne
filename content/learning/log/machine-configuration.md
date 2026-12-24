@@ -1,6 +1,6 @@
 ---
-title: "Azure Machine Configuration"
-description: "Find the guest assignment, read a failed Windows baseline check, and identify which settings the agent can fix."
+title: "Why my Windows server failed a security check"
+description: "How to find the setting that failed in Azure Machine Configuration, and which ones it can fix for you."
 date: 2026-09-09
 track: azure-platform
 provider: Microsoft Learn

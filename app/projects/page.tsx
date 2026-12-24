@@ -1,118 +1,123 @@
 import Link from 'next/link';
-import Band from '@/app/components/Band';
-import LandingZoneMap from '@/app/components/LandingZoneMap';
+import { Arrow, WorkbenchMark } from '@/app/components/Icons';
+import PageHead from '@/app/components/PageHead';
 import { pageMetadata } from '@/lib/metadata';
 import styles from './projects.module.css';
 
 export const metadata = pageMetadata({
-  title: 'Projects',
-  description: 'A five-subscription Azure landing zone and AI lab, a Backstage portal, event-driven policy inventory, and open-source tools by Sunny Bharne.',
+  title: 'Things I’ve made',
+  description: 'Apps and tools Sunny Bharne builds after work: Papliba Workbench, a practice cloud on Azure, and small tools on GitHub.',
   path: '/projects/',
 });
 
-const inside = [
-  ['Landing zones and vending', 'Terraform (azurerm and azapi) with HCP Terraform workspaces places five subscriptions in a CAF hierarchy. Each one comes with billing aliases, mandatory cost tags, a monthly budget and managed identities per workload.'],
-  ['AI landing zone', 'Microsoft Foundry accounts, projects and model deployments use Entra sign-in only, DefaultV2 content filters, VNet service endpoints and a custom ai-private-network policy.'],
-  ['Policy and hardening', 'A 34-control deny-public-access initiative, time-limited exemptions reviewed in Git, and PowerShell DSC baselines that correct drift on Windows and Linux.'],
-  ['Networking', 'I compared Azure Virtual WAN with hub-and-spoke and tried AVNM IPAM, then settled on fixed address ranges that never overlap. No spoke had to be renumbered.'],
-];
-
-type Project = { name: string; href: string; link: string; stack: string; summary: string };
-
-const projects: Project[] = [
+const small = [
   {
-    name: 'Backstage developer portal',
+    name: 'A front page for my cloud',
     href: '/articles/azure-landing-zone-lab/',
-    link: 'Read about the lab',
-    stack: 'Backstage, TypeScript, React, Entra ID, MkDocs',
-    summary: 'The front door to the lab. It signs people in with Entra ID, shows live landing zones and policy state, and turns an exemption request into a pull request.',
+    text: 'One page that shows what runs in my practice cloud and which safety rules are on.',
   },
   {
-    name: 'Event-driven policy inventory',
-    href: '/resume/',
-    link: 'See the scope in my resume',
-    stack: 'Event Grid, Event Hubs, Python Functions, GitHub Apps',
-    summary: 'Catches each policy assignment change, reads the full record from Azure, checks it against a schema and merges it into an inventory repository by pull request.',
+    name: 'A list of rules that updates itself',
+    href: '/articles/azure-landing-zone-lab/',
+    text: 'Notices when a safety rule changes, checks the change and updates the list.',
   },
   {
     name: 'tokenheat',
     href: 'https://github.com/sunnybharne/tokenheat',
-    link: 'Code on GitHub',
-    stack: 'JavaScript',
-    summary: 'Draws a GitHub-style heatmap of the AI tokens I use each day in Codex, Claude and Antigravity. The usage page on this site grew out of it.',
+    text: 'Draws a calendar of how much AI I use each day. My AI usage page grew out of it.',
   },
   {
     name: 'AzureProbe',
     href: 'https://github.com/sunnybharne/robotframework-azureprobe',
-    link: 'Code on GitHub',
-    stack: 'Python, Robot Framework, PowerShell',
-    summary: 'Robot Framework keywords that check an Azure VM without changing it: whether it exists, its power state, its properties and its tags.',
+    text: 'Checks a cloud computer without changing anything: is it there, is it on, is it set up right?',
   },
   {
     name: 'pi-agent.nvim',
     href: 'https://github.com/sunnybharne/pi-agent.nvim',
-    link: 'Code on GitHub',
-    stack: 'Lua, Neovim',
-    summary: 'A bridge from Neovim to the Codex CLI, made for my own editor setup.',
-  },
-  {
-    name: 'YouTube channel',
-    href: 'https://www.youtube.com/@sunnybharne',
-    link: 'Watch on YouTube',
-    stack: 'Azure, AI coding agents, developer tools',
-    summary: 'Walkthroughs of Azure platform work, coding agents and the desk I do it from.',
+    text: 'Connects Neovim, a text editor, to Codex, an AI that writes code.',
   },
 ];
+
+/** The app's panel, with the words papliba.com shows in it. */
+function WorkbenchWindow() {
+  return (
+    <div className={styles.stage} role="img" aria-label="The Papliba Workbench panel. It says: Hello World, your panel is live in Copilot.">
+      <div className={`panel ${styles.window}`} aria-hidden="true">
+        <div className={styles.brand}><WorkbenchMark /> Papliba Workbench <span className="chip">Connected</span></div>
+        <strong>Hello World</strong>
+        <p>Your panel is live in Copilot</p>
+        <span className={styles.fakeButton}>Ping Extension</span>
+        <span className={styles.fakeButton}>Refresh State</span>
+      </div>
+    </div>
+  );
+}
+
+/** Four networks around one hub, in the four colours of the app icon. */
+function CloudPicture() {
+  const rooms = [['Try', 1, 1], ['Test', 329, 1], ['Live', 1, 219], ['Shared', 329, 219]] as const;
+  return (
+    <div className={styles.stage}>
+      <svg className={styles.cloud} viewBox="0 0 480 290" role="img" aria-label="Four networks, called Try, Test, Live and Shared, each joined to one main network in the middle.">
+        <path className={styles.wire} d="M150 36H240V254H150M330 36H240V254H330" />
+        {rooms.map(([name, x, y], i) => (
+          <g key={name} transform={`translate(${x} ${y})`}>
+            <rect className={styles.room} width="150" height="70" rx="16" />
+            <rect className={styles[`dot${i}`]} x="20" y="25" width="20" height="20" rx="5" />
+            <text x="54" y="43">{name}</text>
+          </g>
+        ))}
+        <rect className={styles.hub} x="145" y="105" width="190" height="80" rx="18" />
+        <text className={styles.hubText} x="240" y="153" textAnchor="middle">Main network</text>
+      </svg>
+    </div>
+  );
+}
 
 export default function ProjectsPage() {
   return (
     <>
-      <Band landmark="airliner" title="Projects">
-        <p className="lead">
-          Things I build on my own time to try ideas from start to finish. None of it uses my employer’s systems.
-        </p>
-      </Band>
+      <PageHead title="Things I’ve made">
+        <p className="lead">I build these in my own time. None of it uses my employer’s systems.</p>
+      </PageHead>
 
-      <section className="field section" aria-labelledby="lab-title">
-        <div className="wrap">
-          <div className={styles.intro}>
-            <h2 id="lab-title">The Azure landing zone and AI lab</h2>
-            <p className="lead">Five subscriptions, all in Git. If a landing zone is an airport, this is mine.</p>
+      <div className={`wrap ${styles.big}`}>
+        <section className="panel">
+          <WorkbenchWindow />
+          <div className={styles.text}>
+            <h2>Papliba Workbench</h2>
+            <p>
+              My latest app. It adds your own panel to GitHub Copilot, the AI helper many programmers use, so the
+              things you need sit next to the chat.
+            </p>
+            <a className="button" href="https://papliba.com/">Visit papliba.com <Arrow /></a>
           </div>
-          <LandingZoneMap />
-        </div>
-      </section>
+        </section>
+        <section className="panel">
+          <CloudPicture />
+          <div className={styles.text}>
+            <h2>My practice cloud</h2>
+            <p>
+              A small copy of what a big company runs on Azure, Microsoft’s cloud. I use it to try ideas from start to
+              finish, away from anyone’s real systems.
+            </p>
+            <Link className="button" href="/articles/azure-landing-zone-lab/">How I built it <Arrow /></Link>
+          </div>
+        </section>
+      </div>
 
-      <section className="wrap section" aria-labelledby="inside-title">
-        <div className="section-head">
-          <h2 id="inside-title">How the lab is built</h2>
-          <Link href="/articles/azure-landing-zone-lab/">Read the full write-up</Link>
-        </div>
-        <dl className={styles.inside}>
-          {inside.map(([name, text]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="wrap" aria-labelledby="tools-title">
-        <div className="section-head">
-          <h2 id="tools-title">Parts and tools</h2>
-          <a href="https://github.com/sunnybharne?tab=repositories">All public repositories</a>
-        </div>
-        <ul className={styles.projects}>
-          {projects.map(({ name, href, link, stack, summary }) => (
+      <section className={`wrap section ${styles.small}`} aria-labelledby="small-title">
+        <div className="section-title"><h2 id="small-title">Smaller things</h2></div>
+        <ul className="article-list">
+          {small.map(({ name, href, text }) => (
             <li key={name}>
-              <h3>{name}</h3>
-              <p>{summary}</p>
-              <p className={styles.stack}>{stack}</p>
-              {href.startsWith('/') ? <Link href={href}>{link}</Link> : <a href={href}>{link}</a>}
+              <h3>{href.startsWith('/') ? <Link href={href}>{name}</Link> : <a href={href}>{name}</a>}</h3>
+              <p>{text}</p>
+              <span>{href.startsWith('/') ? 'Article' : 'GitHub'}</span>
             </li>
           ))}
         </ul>
+        <p className="more"><a className="button quiet" href="https://github.com/sunnybharne?tab=repositories">All my code on GitHub</a></p>
       </section>
     </>
   );

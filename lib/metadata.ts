@@ -10,12 +10,12 @@ export function pageMetadata({ title, description, path }: Page): Metadata {
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: title.includes(NAME) ? title : `${title} — ${NAME}`,
+      title: title.includes(NAME) ? title : `${title} | ${NAME}`,
       description,
       url: path,
       siteName: NAME,
       type: 'website',
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: 'I’m Sunny. I build Azure landing zones. Beside it, an airliner on final approach to a snowy runway.' }],
+      images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Hi, I’m Sunny. Beside it, Sunny at a desk, filming with a phone.' }],
     },
   };
 }

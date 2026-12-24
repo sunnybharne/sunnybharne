@@ -1,6 +1,6 @@
 ---
 title: "How a Logic App reaches private storage"
-description: "One integration subnet carries outbound traffic to four storage private endpoints. Inbound HTTP needs its own path."
+description: "Traffic going out takes one private path. Calls coming in need a separate one."
 date: 2026-09-10
 track: azure-platform
 provider: Microsoft Learn

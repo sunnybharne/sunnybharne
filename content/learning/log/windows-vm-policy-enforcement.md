@@ -1,6 +1,6 @@
 ---
-title: "Enforcing Windows password rules with Azure Policy"
-description: "One lab VM passed four local password checks after remediation."
+title: "Setting Windows password rules from Azure"
+description: "After the fix, one test server passed four password checks."
 date: 2026-09-06
 track: azure-platform
 provider: Azure Machine Configuration lab
