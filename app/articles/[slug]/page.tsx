@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleContents from '@/app/components/ArticleContents';
 import ArticleList from '@/app/components/ArticleList';
-import Band from '@/app/components/Band';
+import PageHead from '@/app/components/PageHead';
 import ArticleFlow from '@/app/components/article-flow/ArticleFlow';
 import { introDiagramIdForSlug, splitArticleHtml } from '@/lib/article-flow';
 import { getArticles } from '@/lib/articles';
@@ -63,13 +63,13 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article>
-      <Band landmark="tower" title={article.title}>
+      <PageHead title={article.title}>
         <p className="lead">{article.description}</p>
-        <p className="band-meta">
+        <p className="date muted">
           <time dateTime={article.date}>{formatLearningDate(article.date)}</time>, {article.readingTimeMinutes} min read
           {article.updated ? <>, updated <time dateTime={article.updated}>{formatLearningDate(article.updated)}</time></> : null}
         </p>
-      </Band>
+      </PageHead>
 
       <div className="wrap article-layout">
         <div className="article-main">
@@ -95,11 +95,9 @@ export default async function ArticlePage({ params }: Props) {
             </section>
           ) : null}
           <section aria-labelledby="related-title">
-            <div className="section-head">
-              <h2 id="related-title">Read next</h2>
-              <Link href="/articles/">All articles</Link>
-            </div>
+            <h2 id="related-title">Read next</h2>
             <ArticleList articles={related} heading="h3" />
+            <p style={{ marginTop: 28 }}><Link className="button quiet" href="/articles/">All articles</Link></p>
           </section>
         </div>
       </footer>

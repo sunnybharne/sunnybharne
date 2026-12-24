@@ -1,6 +1,6 @@
 ---
-title: "Azure resource naming conventions"
-description: "A naming pattern for Azure resources, with examples for storage accounts, identities, and subnets."
+title: "How to name things in Azure"
+description: "One simple pattern, with examples for storage accounts, identities and networks."
 date: 2026-09-07
 track: azure-platform
 provider: Microsoft Learn

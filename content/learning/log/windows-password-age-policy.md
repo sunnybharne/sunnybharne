@@ -1,6 +1,6 @@
 ---
-title: "Enforcing maximum password age on Windows VMs"
-description: "A DSC package and Azure Policy assignment for a 42-day local password limit."
+title: "Making Windows passwords expire after 42 days"
+description: "A small package and an Azure rule that set the limit on each server."
 date: 2026-09-09
 track: azure-platform
 provider: Microsoft Learn
@@ -204,4 +204,4 @@ The guest report was evaluated at **07:16 UTC**. The agent applied the correctio
 
 ## Related reading
 
-[Azure Machine Configuration](/articles/machine-configuration/) explains the portal views and identities. [Azure Windows baseline checks](/articles/azure-windows-baseline/) covers the earlier minimum-password-length example. [Desired State Configuration (DSC)](/articles/dsc/) explains the configuration model.
+[Azure Machine Configuration](/articles/machine-configuration/) explains the portal views and identities. [285 security checks for Windows servers](/articles/azure-windows-baseline/) covers the earlier minimum-password-length example. [Desired State Configuration (DSC)](/articles/dsc/) explains the configuration model.

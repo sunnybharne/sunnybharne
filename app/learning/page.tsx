@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import ArticleContents from '@/app/components/ArticleContents';
-import Band from '@/app/components/Band';
+import PageHead from '@/app/components/PageHead';
 import { formatLearningDate, getLearningPlan } from '@/lib/learning';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -13,10 +13,10 @@ export default async function LearningPage() {
   const plan = await getLearningPlan();
   return (
     <article>
-      <Band landmark="airliner" title={plan.title}>
+      <PageHead title={plan.title}>
         <p className="lead">{plan.description}</p>
-        <p className="band-meta">Updated <time dateTime={plan.updated}>{formatLearningDate(plan.updated)}</time></p>
-      </Band>
+        <p className="date muted">Updated <time dateTime={plan.updated}>{formatLearningDate(plan.updated)}</time></p>
+      </PageHead>
       <div className="wrap article-layout">
         <div className="article-main">
           <ArticleContents headings={plan.headings} place="above" />

@@ -1,6 +1,6 @@
 ---
-title: "Azure Windows baseline checks"
-description: "285 Windows security checks, their prerequisites, and how to inspect a failed check."
+title: "285 security checks for Windows servers"
+description: "What they need before they can run, and how to look into one that fails."
 date: 2026-09-07
 track: azure-platform
 provider: Azure Policy definition 2.1.1

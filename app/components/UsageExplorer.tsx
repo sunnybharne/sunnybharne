@@ -194,65 +194,67 @@ export default function UsageExplorer({ data }: { data: UsageData }) {
 
   return (
     <div className={styles.usage}>
-      <div className={styles.controls}>
-        <Choice label="Period" value={period.label} onChange={pickPeriod} options={periods.map(({ label }) => ({ value: label, label }))} />
-        <Choice
-          label="Group by"
-          value={unit}
-          onChange={(next) => { setUnit(next); setAllRows(false); }}
-          options={units.map((name) => ({
-            value: name,
-            label: name[0].toUpperCase() + name.slice(1),
-            disabled: group([], { ...range, unit: name, measure }).length < 2,
-          }))}
+      <section className={`panel ${styles.main}`} aria-label="Usage">
+        <div className={styles.controls}>
+          <Choice label="Period" value={period.label} onChange={pickPeriod} options={periods.map(({ label }) => ({ value: label, label }))} />
+          <Choice
+            label="Group by"
+            value={unit}
+            onChange={(next) => { setUnit(next); setAllRows(false); }}
+            options={units.map((name) => ({
+              value: name,
+              label: name[0].toUpperCase() + name.slice(1),
+              disabled: group([], { ...range, unit: name, measure }).length < 2,
+            }))}
+          />
+          <Choice label="Measure" value={measure} onChange={setMeasure} options={[{ value: 'cost', label: 'Cost' }, { value: 'tokens', label: 'Tokens' }]} />
+          <label className={styles.select}>
+            <span className="sr-only">Computer</span>
+            <select value={machine} onChange={(event) => setMachine(event.target.value)}>
+              <option value="all">All computers</option>
+              {data.machines.map(({ label }, i) => <option key={label} value={i}>{label}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <div className={styles.summary}>
+          <div>
+            <p className={styles.hero} data-testid="usage-total">{show(sum(rows, measure), measure, 2)}</p>
+            <p className="muted">{measure === 'cost' ? 'at pay-as-you-go prices' : 'tokens read and written'}, {span}</p>
+          </div>
+          <dl className={styles.facts}>
+            {measure === 'cost'
+              ? <div><dt>Tokens</dt><dd>{compactTokens(sum(rows, 'tokens'))}</dd></div>
+              : <div><dt>Cost</dt><dd>{money(sum(rows, 'cost'), 0)}</dd></div>}
+            <div><dt>Sessions</dt><dd>{count(sum(rows, 'sessions'))}</dd></div>
+            <div><dt>Days used</dt><dd>{new Set(rows.map((row) => row[col.day])).size} of {period.to - period.from + 1}</dd></div>
+            <div><dt>Repeat discount</dt><dd>{money(sum(rows, 'saved'), 0)}</dd></div>
+          </dl>
+        </div>
+
+        <div className={styles.chartHead}>
+          <div className={styles.legend} role="group" aria-label="Tools">
+            {providers.map((name, i) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={!hidden.includes(i)}
+                onClick={() => setHidden((now) => (now.includes(i) ? now.filter((n) => n !== i) : now.length === providers.length - 1 ? [] : [...now, i]))}
+              >
+                <Swatch provider={i} />{name} <b>{show(byProvider[i], measure)}</b>
+              </button>
+            ))}
+          </div>
+          <Choice label="Chart" value={running} onChange={setRunning} options={[{ value: 'each', label: `Per ${unit}` }, { value: 'running', label: 'Running total' }]} />
+        </div>
+        <UsageColumns
+          buckets={running === 'running' ? runningTotal(buckets) : buckets}
+          measure={measure}
+          label={`${measure === 'cost' ? 'Cost' : 'Tokens'} per ${unit}, stacked by tool, ${span}`}
         />
-        <Choice label="Measure" value={measure} onChange={setMeasure} options={[{ value: 'cost', label: 'Cost' }, { value: 'tokens', label: 'Tokens' }]} />
-        <label className={styles.select}>
-          <span className="sr-only">Machine</span>
-          <select value={machine} onChange={(event) => setMachine(event.target.value)}>
-            <option value="all">All machines</option>
-            {data.machines.map(({ label }, i) => <option key={label} value={i}>{label}</option>)}
-          </select>
-        </label>
-      </div>
+      </section>
 
-      <div className={styles.summary}>
-        <div>
-          <p className={styles.hero} data-testid="usage-total">{show(sum(rows, measure), measure, 2)}</p>
-          <p className="muted">{measure === 'cost' ? 'at public API prices' : 'tokens read and written'}, {span}</p>
-        </div>
-        <dl className={styles.facts}>
-          {measure === 'cost'
-            ? <div><dt>Tokens</dt><dd>{compactTokens(sum(rows, 'tokens'))}</dd></div>
-            : <div><dt>API price</dt><dd>{money(sum(rows, 'cost'), 0)}</dd></div>}
-          <div><dt>Sessions</dt><dd>{count(sum(rows, 'sessions'))}</dd></div>
-          <div><dt>Days used</dt><dd>{new Set(rows.map((row) => row[col.day])).size} of {period.to - period.from + 1}</dd></div>
-          <div><dt>Saved by caching</dt><dd>{money(sum(rows, 'saved'), 0)}</dd></div>
-        </dl>
-      </div>
-
-      <div className={styles.chartHead}>
-        <div className={styles.legend} role="group" aria-label="Tools">
-          {providers.map((name, i) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={!hidden.includes(i)}
-              onClick={() => setHidden((now) => (now.includes(i) ? now.filter((n) => n !== i) : now.length === providers.length - 1 ? [] : [...now, i]))}
-            >
-              <Swatch provider={i} />{name} <b>{show(byProvider[i], measure)}</b>
-            </button>
-          ))}
-        </div>
-        <Choice label="Chart" value={running} onChange={setRunning} options={[{ value: 'each', label: `Per ${unit}` }, { value: 'running', label: 'Running total' }]} />
-      </div>
-      <UsageColumns
-        buckets={running === 'running' ? runningTotal(buckets) : buckets}
-        measure={measure}
-        label={`${measure === 'cost' ? 'Cost' : 'Tokens'} per ${unit}, stacked by tool, ${span}`}
-      />
-
-      <section className={styles.block}>
+      <section className={`panel ${styles.block}`}>
         <h2>Every day since {longDate(dateAt(data.start, 0))}</h2>
         <div className={styles.lifetime}>
           <Calendar rows={kept} data={data} measure={measure} />
@@ -264,23 +266,23 @@ export default function UsageExplorer({ data }: { data: UsageData }) {
         </div>
       </section>
 
-      <section className={styles.block}>
+      <section className={`panel ${styles.block}`}>
         <h2>Where it goes</h2>
         <p className="muted">{span}</p>
         <div className={styles.splits}>
           {measure === 'cost' ? (
             <>
-              <Split title="Type of token" measure="cost" items={[['Cached input', sum(rows, 'costCached')], ['New input', sum(rows, 'costInput')], ['Output', sum(rows, 'costOutput')], ['Cache writes', sum(rows, 'costWrite')]]} />
+              <Split title="What it read and wrote" measure="cost" items={[['Text it had read before', sum(rows, 'costCached')], ['New text', sum(rows, 'costInput')], ['Its answers', sum(rows, 'costOutput')], ['Text saved for later', sum(rows, 'costWrite')]]} />
               <Split title="Speed" measure="cost" items={[['Fast', sum(rows, 'costFast')], ['Ultrafast', sum(rows, 'costUltrafast')], ['Standard', sum(rows, 'cost') - sum(rows, 'costFast') - sum(rows, 'costUltrafast')]]} />
             </>
           ) : (
-            <Split title="Type of token" measure="tokens" items={[['Cached input', sum(rows, 'cached')], ['New input', sum(rows, 'input')], ['Output', sum(rows, 'output')], ['Cache writes', sum(rows, 'write')]]} />
+            <Split title="What it read and wrote" measure="tokens" items={[['Text it had read before', sum(rows, 'cached')], ['New text', sum(rows, 'input')], ['Its answers', sum(rows, 'output')], ['Text saved for later', sum(rows, 'write')]]} />
           )}
-          <Split title="Machine" measure={measure} items={data.machines.map(({ label }, i) => [label, sum(rows.filter((row) => row[col.machine] === i), measure)])} />
+          <Split title="Computer" measure={measure} items={data.machines.map(({ label }, i) => [label, sum(rows.filter((row) => row[col.machine] === i), measure)])} />
         </div>
       </section>
 
-      <section className={styles.block}>
+      <section className={`panel ${styles.block}`}>
         <h2>Usage by {unit}</h2>
         <div className={styles.tableWrap} role="region" aria-label={`Usage by ${unit}`} tabIndex={0}>
           <table className={styles.table}>
@@ -291,7 +293,7 @@ export default function UsageExplorer({ data }: { data: UsageData }) {
                 <th scope="col">Total</th>
                 <th scope="col">{measure === 'cost' ? 'Tokens' : 'Cost'}</th>
                 <th scope="col">Sessions</th>
-                <th scope="col">Cost to date</th>
+                <th scope="col">Cost so far</th>
               </tr>
             </thead>
             <tbody>
@@ -309,7 +311,7 @@ export default function UsageExplorer({ data }: { data: UsageData }) {
           </table>
         </div>
         {table.length > 12 ? (
-          <button type="button" className="button" onClick={() => setAllRows((now) => !now)}>
+          <button type="button" className="button quiet" onClick={() => setAllRows((now) => !now)}>
             {allRows ? 'Show the latest 12' : `Show all ${table.length}`}
           </button>
         ) : null}

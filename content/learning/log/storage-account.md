@@ -1,6 +1,6 @@
 ---
-title: "Azure Storage account setup"
-description: "In our Blob Storage lab, the trusted-services exception was still enabled after we disabled public network access."
+title: "Setting up an Azure storage account"
+description: "In our lab, one exception was still on after we turned public access off."
 date: 2026-09-08
 track: azure-platform
 provider: Microsoft Learn

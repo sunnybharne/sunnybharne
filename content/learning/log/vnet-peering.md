@@ -1,6 +1,6 @@
 ---
-title: "VNet peering with Azure Bastion"
-description: "A hub Bastion host can reach a spoke VM on its private IP. Both networks need a peering."
+title: "Reaching a private server through Azure Bastion"
+description: "A server without a public address can still be reached, once its network is linked to yours in both directions."
 date: 2026-09-09
 track: azure-platform
 provider: Microsoft Learn

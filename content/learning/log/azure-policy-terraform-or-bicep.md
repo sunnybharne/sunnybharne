@@ -1,6 +1,6 @@
 ---
-title: "Azure Policy as code: Terraform or Bicep?"
-description: "How Terraform and Bicep handle assignment removal, state, and remediation on an existing Azure platform."
+title: "Azure rules as code: Terraform or Bicep?"
+description: "How each tool removes a rule, keeps track of changes and fixes what is already there."
 date: 2026-09-07
 track: azure-platform
 provider: Microsoft Learn
@@ -57,7 +57,7 @@ For `deployIfNotExists` and `modify`, include the assignment's managed identity 
 
 Listing `roleDefinitionIds` inside a policy does not, by itself, create the required role assignments in an IaC deployment. Configure those grants explicitly, using the minimum access needed. Existing non-compliant resources may also need a remediation task. [Microsoft remediation guidance](https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources).
 
-For settings inside a VM, there is another layer: Machine Configuration and a configuration that can apply the settings. See [Azure Windows baseline checks](/articles/azure-windows-baseline/).
+For settings inside a VM, there is another layer: Machine Configuration and a configuration that can apply the settings. See [285 security checks for Windows servers](/articles/azure-windows-baseline/).
 
 ## When I would choose differently
 

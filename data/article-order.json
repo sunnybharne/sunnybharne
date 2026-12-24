@@ -1,5 +1,8 @@
 [
+  "azure-landing-zone-lab",
   "asc-default-policy-guide",
+  "logic-apps-pricing",
+  "azure-naming-conventions",
   "windows-vm-policy-enforcement",
   "defender-for-cloud",
   "azure-policy-assignment-metadata"

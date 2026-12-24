@@ -4,11 +4,12 @@
 .jobs ul, .capabilities ul, .lab { max-width: 46rem; padding-left: 1.2em; list-style: disc; }
 .jobs ul li + li, .capabilities li + li, .lab li + li { margin-top: 10px; }
 
-.capabilities { margin-top: 24px; border-bottom: 1px solid var(--line); }
+.hint { margin-top: 8px; }
+.capabilities { margin-top: 20px; border-bottom: 1px solid var(--line); }
 .capabilities details { border-top: 1px solid var(--line); }
 .capabilities summary { position: relative; padding: 18px 48px 18px 0; list-style: none; }
 .capabilities summary::-webkit-details-marker { display: none; }
-.capabilities summary::after { content: '+'; position: absolute; top: 14px; right: 8px; font-size: 28px; line-height: 1.2; color: var(--link); }
+.capabilities summary::after { content: '+'; position: absolute; top: 16px; right: 8px; color: var(--muted); font-size: 28px; font-weight: 300; line-height: 1.2; }
 .capabilities details[open] > summary::after { content: '−'; }
 .capabilities summary:hover h3 { color: var(--link); }
 .capabilities summary span { display: block; color: var(--muted); }
@@ -32,9 +33,9 @@
   .jobs > li { grid-template-columns: 11em minmax(0, 1fr); gap: 0 1.5em; padding-block: 8pt; break-inside: avoid; }
   .jobs ul, .capabilities ul, .lab, .education { max-width: none; }
   .jobs ul li + li, .capabilities li + li, .lab li + li { margin-top: 3pt; }
-  .capabilities details { break-inside: avoid; }
+  .capabilities li { break-inside: avoid; }
   .capabilities details::details-content { display: block; content-visibility: visible; }
-  .capabilities summary { padding-block: 6pt 2pt; }
+  .capabilities summary { padding-block: 6pt 2pt; break-inside: avoid; break-after: avoid; }
   .capabilities summary::after { display: none; }
   .capabilities ul { padding-bottom: 6pt; }
   .skills { gap: 6pt 2em; margin-top: 6pt; }

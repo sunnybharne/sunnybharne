@@ -1,6 +1,6 @@
 ---
 title: "Desired State Configuration (DSC)"
-description: "How a VM checks a Windows password rule and applies it from a PowerShell DSC package."
+description: "How a Windows server checks its own password rule, and fixes it when it’s wrong."
 date: 2026-09-07
 track: azure-platform
 provider: Microsoft Learn

@@ -8,7 +8,7 @@ type Day = Used & { date: string; byEnv: Record<string, Partial<Record<Tool, Use
 const ledger = JSON.parse(readFileSync('data/t3-usage.json', 'utf8'));
 const days: Day[] = ledger.daily;
 const LIGHT = 'rgb(255, 255, 255)';
-const DARK = 'rgb(11, 26, 48)';
+const DARK = 'rgb(9, 10, 13)';
 
 const usd = (value: number, digits = 2) =>
   `$${value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
@@ -47,9 +47,12 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'I’m Sunny. I build Azure landing zones.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Hi, I’m Sunny.', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See my resume' })).toHaveAttribute('href', '/resume/');
+  await expect(page.getByRole('link', { name: 'Watch my videos' })).toHaveAttribute('href', 'https://www.youtube.com/@sunnybharne');
+  await expect(page.getByRole('link', { name: /Papliba Workbench/ })).toHaveAttribute('href', 'https://papliba.com/');
   await expect(page.locator('canvas')).toHaveCount(0);
-  await expect(page.locator('.article-list > li')).toHaveCount(6);
+  await expect(page.locator('.article-list > li')).toHaveCount(4);
   const usage = await page.locator('#ai-activity').boundingBox();
   const articles = await page.locator('#articles-title').boundingBox();
   expect(usage!.y).toBeLessThan(articles!.y);
@@ -58,7 +61,7 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByText('Articles').click();
   await expect(page).toHaveURL(/\/articles\/$/);
   await page.getByRole('link', { name: 'Sunny Bharne', exact: true }).click();
-  await expect(page.locator('.article-list > li')).toHaveCount(6);
+  await expect(page.locator('.article-list > li')).toHaveCount(4);
   await expect(page.locator('canvas')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -68,9 +71,9 @@ test('homepage shows lifetime usage and links to the full record', async ({ page
   const section = page.locator('#ai-activity');
   await expect(section).toContainText(usd(ledger.totals.costUsd, 0));
   for (const tool of ['Codex', 'Antigravity', 'Claude Code']) await expect(section).toContainText(tool);
-  await section.getByRole('link', { name: 'Open the full record' }).click();
+  await section.getByRole('link', { name: 'See every day' }).click();
   await expect(page).toHaveURL(/\/usage\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'AI coding usage' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'How much I code with AI' })).toBeVisible();
 });
 
 test('usage page adds up to the ledger under every filter', async ({ page }) => {
@@ -93,12 +96,12 @@ test('usage page adds up to the ledger under every filter', async ({ page }) => 
   }
 
   await pick('Period', 'Lifetime');
-  const machine = page.getByRole('combobox', { name: 'Machine' });
+  const machine = page.getByRole('combobox', { name: 'Computer' });
   for (const [i, { id }] of ledger.environmentList.entries()) {
-    await machine.selectOption({ label: `Machine ${i + 1}` });
+    await machine.selectOption({ label: `Computer ${i + 1}` });
     await expect(total).toHaveText(usd(cost({ machine: id })));
   }
-  await machine.selectOption({ label: 'All machines' });
+  await machine.selectOption({ label: 'All computers' });
 
   const codex = page.getByRole('group', { name: 'Tools' }).getByRole('button', { name: /^Codex/ });
   await codex.click();
@@ -171,10 +174,9 @@ for (const width of [320, 390, 768, 1280]) {
 test('resume opens each capability and prints them all', async ({ page }) => {
   const errors = watch(page);
   await page.goto('/resume/');
-  await expect(page.getByRole('heading', { name: 'What I can take on', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Microsoft Foundry, AI Landing Zones & AI Policy Management' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Event-Driven Policy Reports, Policy Testing & Multi-Phase Releases' })).toBeVisible();
-  const finops = page.locator('details').filter({ hasText: 'FinOps & Cloud Cost Governance' });
+  await expect(page.getByRole('heading', { name: 'What I can do', exact: true })).toBeVisible();
+  await expect(page.locator('details')).toHaveCount(9);
+  const finops = page.locator('details').filter({ has: page.getByRole('heading', { name: 'Costs', exact: true }) });
   const detail = finops.getByText('Embedded FinOps guardrails directly into subscription vending');
   await expect(finops).not.toHaveAttribute('open', '');
   await expect(detail).toBeHidden();
@@ -219,12 +221,13 @@ test('dark mode follows the OS until the visitor chooses, and the choice survive
   expect(errors).toEqual([]);
 });
 
-test('projects page explains the lab and links every project', async ({ page }) => {
+test('projects page shows the app and the practice cloud, and links every project', async ({ page }) => {
   const errors = watch(page);
   await page.goto('/projects/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'The Azure landing zone and AI lab' })).toBeVisible();
-  for (const name of ['Backstage developer portal', 'Event-driven policy inventory', 'tokenheat', 'AzureProbe', 'pi-agent.nvim']) {
+  await expect(page.getByRole('heading', { level: 1, name: 'Things I’ve made' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Papliba Workbench', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My practice cloud', exact: true })).toBeVisible();
+  for (const name of ['A front page for my cloud', 'A list of rules that updates itself', 'tokenheat', 'AzureProbe', 'pi-agent.nvim']) {
     const project = page.locator('li').filter({ has: page.getByRole('heading', { name, exact: true }) });
     await expect(project.getByRole('link')).toHaveAttribute('href', /^(\/|https:\/\/github\.com\/sunnybharne\/)/);
   }

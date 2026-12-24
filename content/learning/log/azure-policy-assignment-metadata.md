@@ -1,6 +1,6 @@
 ---
-title: "Azure Policy assignments at management-group scope"
-description: "I tested which subscriptions inherited an assignment and what operators could see in the portal."
+title: "One Azure rule for many subscriptions"
+description: "I set a rule at the top level, then checked which subscriptions it reached and what people could see."
 date: 2026-08-27
 track: azure-platform
 provider: Azure portal and Microsoft Learn

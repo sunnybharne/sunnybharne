@@ -98,6 +98,11 @@ export function compactTokens(value: number) {
   return `${scaled.toLocaleString('en-US', { maximumFractionDigits: scaled >= 100 || size === 1 ? 0 : 1 })}${suffix}`;
 }
 
+/** 26273100156 as "26.3 billion" */
+export function inWords(value: number) {
+  return value.toLocaleString('en-US', { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 1 });
+}
+
 export function show(value: number, measure: Measure, digits = 0) {
   return measure === 'cost' ? money(value, digits) : compactTokens(value);
 }

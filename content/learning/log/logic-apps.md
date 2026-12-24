@@ -1,6 +1,6 @@
 ---
-title: "Logic Apps hosting and networking"
-description: "Compare hosting plans and configure a Standard Logic App with private runtime storage."
+title: "Where to run a Logic App"
+description: "The hosting plans compared, and how to set one up with private storage."
 date: 2026-09-09
 track: azure-platform
 provider: Microsoft Learn
