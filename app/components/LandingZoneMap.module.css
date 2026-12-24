@@ -1,0 +1,72 @@
+.frame {
+  composes: palette from './AirfieldScene.module.css';
+  --m-yard: #cbdff1;
+  --m-apron: #a3b8cc;
+  --m-wing: #eaf2f9;
+  --m-fence: #4d6178;
+  --m-tarmac: #47566a;
+  --m-line: #e9a21d;
+  --m-shadow: #0d3a6b;
+  --m-inner: #dcecfa;
+  position: relative;
+}
+:global([data-theme='dark']) .frame {
+  --m-yard: #1a3560;
+  --m-apron: #2b426a;
+  --m-wing: #5f7da1;
+  --m-fence: #7f9ab9;
+  --m-tarmac: #101d33;
+  --m-line: #b98a35;
+  --m-shadow: #030a16;
+  --m-inner: #24497c;
+}
+
+.picture { width: 100%; height: auto; overflow: visible; }
+.yard { fill: var(--m-yard); }
+.fence { fill: none; stroke: var(--m-fence); stroke-width: 3; stroke-dasharray: 3 7; }
+.tarmac { fill: var(--m-tarmac); }
+.centreline { fill: none; stroke: var(--s-paint); stroke-width: 2.5; stroke-dasharray: 28 22; }
+.dashes { fill: none; stroke: var(--s-paint); stroke-width: 1.5; stroke-dasharray: 10 8; }
+.roadLine { fill: none; stroke: var(--s-paint); stroke-width: 1.5; stroke-dasharray: 7 7; }
+.line { fill: none; stroke: var(--m-line); stroke-width: 1.5; }
+.number { fill: var(--s-paint); font: 800 19px var(--sans), sans-serif; text-anchor: middle; dominant-baseline: central; }
+.walkway { fill: none; stroke: var(--s-wall-shade); stroke-width: 13; stroke-linejoin: round; }
+.shadow { fill: var(--m-shadow); opacity: .16; }
+.ring { fill: none; stroke: var(--s-wall-shade); stroke-width: 2; }
+.innerYard { fill: var(--m-inner); }
+.innerFence { fill: none; stroke: var(--link); stroke-width: 4; stroke-dasharray: 4 6; }
+
+.body { fill: var(--s-fuselage); }
+.wing { fill: var(--m-wing); }
+.apron { fill: var(--m-apron); }
+.jet { fill: var(--s-roof); }
+.fin { fill: none; stroke: var(--s-orange); stroke-width: 2.8; stroke-linecap: round; }
+.stored { opacity: .55; }
+.stored .fin { stroke: var(--s-metal); }
+
+.sign,
+.gate {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1;
+}
+.sign { padding: 8px 11px; border-radius: 4px; background: var(--ink); color: var(--page); font-size: 15px; }
+.gate { color: #17395c; font-size: 15px; }
+:global([data-theme='dark']) .gate { color: #fff; }
+
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: 48px; }
+.parts dt { font-size: 18px; font-weight: 700; }
+.parts dd { margin-top: 4px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .sign, .gate { display: none; }
+}
+@media (max-width: 700px) {
+  .frame { margin-inline: calc(-1 * var(--gutter)); }
+  .parts { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 32px; }
+}

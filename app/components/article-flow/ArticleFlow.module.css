@@ -1,135 +1,26 @@
 .wrap {
-  --accent: #10a37f;
-  --border: #dfdfdc;
-  --border-soft: #ececea;
-  --muted: #737373;
-  --panel: #ffffff;
-  --panel-deep: #f7f7f5;
-  --quiet-surface: rgba(31, 31, 31, 0.035);
-  --text: #1f1f1f;
-  --text-soft: #737373;
-  --network-connected: #209f8d;
-  --network-warning: #bf8b38;
-  --canvas-bg: color-mix(in srgb, #4d87d0 3%, var(--panel-deep));
-  --canvas-dot: var(--border);
-  --control-hover-bg: var(--panel-deep);
-  --controls-shadow: 0 3px 12px rgb(0 0 0 / 5%);
-  --attribution-bg: var(--panel);
-  --fit-hover-bg: var(--quiet-surface);
-  --fit-hover-border: var(--border);
-  --card-border: color-mix(in srgb, #74a9d8 30%, var(--border));
-  --card-shadow: 0 5px 18px rgb(0 0 0 / 6%);
-  --card-active-border: #519dbd;
-  --card-active-shadow: 0 0 0 2px rgb(80 163 190 / 12%), 0 7px 22px rgb(0 0 0 / 7%);
-  --subscription-border: color-mix(in srgb, #5f9fca 30%, var(--border));
-  --subscription-bg: color-mix(in srgb, #5f9fca 6%, var(--panel));
-  --role-info-color: #4996c1;
-  --role-info-bg: rgb(63 153 209 / 10%);
-  --role-hub-color: #a086d1;
-  --role-hub-bg: rgb(163 128 217 / 11%);
-  --role-warning-bg: rgb(191 139 56 / 10%);
-  --role-public-bg: rgb(32 159 141 / 11%);
-  --role-private-color: #c46a6a;
-  --role-private-bg: rgb(180 85 85 / 10%);
-  --handle-bg: #75a4aa;
-  --edge-label-shadow: none;
-  --edge-label-pressed-shadow: 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent);
-  --select-bg: var(--panel);
-  --link-icon-bg: rgb(32 159 141 / 10%);
-  --flag-color: var(--muted);
-  color: var(--text);
-  color-scheme: light;
+  --accent: var(--link);
+  --border: var(--line);
+  --panel: var(--page);
+  --quiet-surface: var(--code);
+  --text: var(--ink);
+  --network-connected: #086b51;
+  --network-warning: #9a5b00;
+  --hub: #6a4bb8;
+  --private: #b3362b;
+  --shadow: 0 4px 16px rgb(13 58 107 / 10%);
   width: 100%;
-  max-width: none;
-  margin: 0 0 2.2rem;
+  color: var(--text);
   container-type: inline-size;
-  container-name: article-flow;
 }
 
-:global(html[data-theme="dark"]) .wrap {
-  --accent: #58a6ff;
-  --border: #30363d;
-  --border-soft: #262c36;
-  --muted: #9198a1;
-  --panel: #161b22;
-  --panel-deep: #0d1117;
-  --quiet-surface: rgba(230, 237, 243, 0.06);
-  --text: #e6edf3;
-  --text-soft: #9198a1;
-  --network-connected: #3bc9b2;
-  --network-warning: #e3a84f;
-  --canvas-bg: color-mix(in srgb, #58a6ff 4%, var(--panel-deep));
-  --canvas-dot: #3a4452;
-  --control-hover-bg: #21262d;
-  --controls-shadow: 0 4px 16px rgb(0 0 0 / 45%);
-  --attribution-bg: rgb(22 27 34 / 88%);
-  --fit-hover-bg: #21262d;
-  --fit-hover-border: #484f58;
-  --card-border: color-mix(in srgb, #58a6ff 26%, var(--border));
-  --card-shadow: 0 6px 20px rgb(0 0 0 / 42%);
-  --card-active-border: #58a6ff;
-  --card-active-shadow: 0 0 0 2px rgb(88 166 255 / 24%), 0 8px 26px rgb(0 0 0 / 55%);
-  --subscription-border: color-mix(in srgb, #58a6ff 22%, var(--border));
-  --subscription-bg: color-mix(in srgb, #58a6ff 8%, var(--panel));
-  --role-info-color: #79c0ff;
-  --role-info-bg: rgb(88 166 255 / 14%);
-  --role-hub-color: #c4a7ff;
-  --role-hub-bg: rgb(188 140 255 / 15%);
-  --role-warning-bg: rgb(227 168 79 / 14%);
-  --role-public-bg: rgb(59 201 178 / 14%);
-  --role-private-color: #ff7b72;
-  --role-private-bg: rgb(255 123 114 / 15%);
-  --handle-bg: #6fb7c0;
-  --edge-label-shadow: 0 2px 10px rgb(0 0 0 / 42%);
-  --edge-label-pressed-shadow: 0 0 0 2px color-mix(in srgb, currentColor 28%, transparent), 0 2px 10px rgb(0 0 0 / 45%);
-  --select-bg: var(--panel-deep);
-  --link-icon-bg: rgb(59 201 178 / 14%);
-  --flag-color: var(--text-soft);
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(html:not([data-theme="light"])) .wrap {
-    --accent: #58a6ff;
-    --border: #30363d;
-    --border-soft: #262c36;
-    --muted: #9198a1;
-    --panel: #161b22;
-    --panel-deep: #0d1117;
-    --quiet-surface: rgba(230, 237, 243, 0.06);
-    --text: #e6edf3;
-    --text-soft: #9198a1;
-    --network-connected: #3bc9b2;
-    --network-warning: #e3a84f;
-    --canvas-bg: color-mix(in srgb, #58a6ff 4%, var(--panel-deep));
-    --canvas-dot: #3a4452;
-    --control-hover-bg: #21262d;
-    --controls-shadow: 0 4px 16px rgb(0 0 0 / 45%);
-    --attribution-bg: rgb(22 27 34 / 88%);
-    --fit-hover-bg: #21262d;
-    --fit-hover-border: #484f58;
-    --card-border: color-mix(in srgb, #58a6ff 26%, var(--border));
-    --card-shadow: 0 6px 20px rgb(0 0 0 / 42%);
-    --card-active-border: #58a6ff;
-    --card-active-shadow: 0 0 0 2px rgb(88 166 255 / 24%), 0 8px 26px rgb(0 0 0 / 55%);
-    --subscription-border: color-mix(in srgb, #58a6ff 22%, var(--border));
-    --subscription-bg: color-mix(in srgb, #58a6ff 8%, var(--panel));
-    --role-info-color: #79c0ff;
-    --role-info-bg: rgb(88 166 255 / 14%);
-    --role-hub-color: #c4a7ff;
-    --role-hub-bg: rgb(188 140 255 / 15%);
-    --role-warning-bg: rgb(227 168 79 / 14%);
-    --role-public-bg: rgb(59 201 178 / 14%);
-    --role-private-color: #ff7b72;
-    --role-private-bg: rgb(255 123 114 / 15%);
-    --handle-bg: #6fb7c0;
-    --edge-label-shadow: 0 2px 10px rgb(0 0 0 / 42%);
-    --edge-label-pressed-shadow: 0 0 0 2px color-mix(in srgb, currentColor 28%, transparent), 0 2px 10px rgb(0 0 0 / 45%);
-    --select-bg: var(--panel-deep);
-    --link-icon-bg: rgb(59 201 178 / 14%);
-    --flag-color: var(--text-soft);
-    color-scheme: dark;
-  }
+:global([data-theme='dark']) .wrap {
+  --panel: #0f223e;
+  --network-connected: #3bd1a5;
+  --network-warning: #f0b45c;
+  --hub: #c3aeff;
+  --private: #ff8f80;
+  --shadow: 0 6px 20px rgb(0 0 0 / 35%);
 }
 
 .fallbackImage {
@@ -137,7 +28,7 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--panel);
 }
 
@@ -147,31 +38,31 @@
   margin: 0;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--panel);
   list-style: none;
 }
 
 .fallbackList li {
   padding: 10px 11px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--quiet-surface);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .fallbackList strong {
   display: block;
   margin-bottom: 3px;
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .caption {
   max-width: 43rem;
   margin-top: 0.75rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 15px;
 }
 
 .diagram {
@@ -194,24 +85,26 @@
 }
 
 .mapNote {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .fitButton {
   flex-shrink: 0;
-  padding: 6px 11px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text);
   background: var(--panel);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .fitButton:hover:not(:disabled) {
-  border-color: var(--fit-hover-border);
-  background: var(--fit-hover-bg);
+  border-color: var(--link);
+  background: var(--panel);
 }
 
 .fitButton:disabled {
@@ -222,8 +115,9 @@
 .mapActions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 14px;
   margin-left: auto;
+  font-size: 14px;
 }
 
 .metrics {
@@ -232,7 +126,7 @@
   flex-wrap: wrap;
   gap: 8px 17px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .metrics > span {
@@ -263,30 +157,23 @@
 
 .canvas {
   position: relative;
-  height: 640px;
+  height: 620px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--canvas-bg);
+  border-radius: 6px;
+  background: var(--field);
   --xy-background-color: transparent;
   --xy-controls-button-background-color: var(--panel);
-  --xy-controls-button-background-color-hover: var(--control-hover-bg);
+  --xy-controls-button-background-color-hover: var(--quiet-surface);
   --xy-controls-button-color: var(--text);
   --xy-controls-button-color-hover: var(--text);
   --xy-controls-button-border-color: var(--border);
-  --xy-controls-box-shadow: var(--controls-shadow);
-  --xy-attribution-background-color: var(--attribution-bg);
+  --xy-controls-box-shadow: var(--shadow);
+  --xy-attribution-background-color: transparent;
 }
 
-.canvasHint {
-  position: absolute;
-  z-index: 4;
-  top: 14px;
-  left: 16px;
-  color: var(--muted);
-  font-size: 10px;
-  pointer-events: none;
-}
+.canvas[data-rows='1'] { height: 340px; }
+.canvas[data-rows='3'] { height: 720px; }
 
 .canvas :global(.react-flow__attribution a) {
   color: var(--muted);
@@ -296,7 +183,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 7px;
-  box-shadow: var(--controls-shadow);
+  box-shadow: var(--shadow);
 }
 
 .canvas :global(.react-flow__node) {
@@ -305,14 +192,15 @@
 
 .card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 264px;
   gap: 13px;
   padding: 15px;
-  border: 1px solid var(--card-border);
-  border-radius: 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   color: var(--text);
   background: var(--panel);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--shadow);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -320,13 +208,13 @@
 
 .card:hover,
 .card[aria-pressed="true"] {
-  border-color: var(--card-active-border);
-  box-shadow: var(--card-active-shadow);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent), var(--shadow);
 }
 
 .cardTop {
   gap: 7px;
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .subscription {
@@ -335,11 +223,11 @@
   gap: 5px;
   min-width: 0;
   padding: 3px 5px;
-  border: 1px solid var(--subscription-border);
+  border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;
-  color: var(--text-soft);
-  background: var(--subscription-bg);
+  color: var(--muted);
+  background: var(--quiet-surface);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -359,35 +247,35 @@
   flex-shrink: 0;
   padding: 2px 7px;
   border-radius: 4px;
-  color: var(--role-info-color);
-  background: var(--role-info-bg);
-  font-size: 9px;
+  color: var(--accent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 11px;
   font-weight: 500;
 }
 
 .role[data-role="hub"] {
-  color: var(--role-hub-color);
-  background: var(--role-hub-bg);
+  color: var(--hub);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .role[data-role="reference"] {
   color: var(--network-warning);
-  background: var(--role-warning-bg);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .role[data-role="public"] {
   color: var(--network-connected);
-  background: var(--role-public-bg);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .role[data-role="restricted"] {
   color: var(--network-warning);
-  background: var(--role-warning-bg);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .role[data-role="private"] {
-  color: var(--role-private-color);
-  background: var(--role-private-bg);
+  color: var(--private);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .role[data-role="firewall"],
@@ -395,8 +283,8 @@
 .role[data-role="bypass"],
 .role[data-role="routing"],
 .role[data-role="instance"] {
-  color: var(--role-info-color);
-  background: var(--role-info-bg);
+  color: var(--accent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .cardTitle,
@@ -414,30 +302,36 @@
 
 .cardTitle strong {
   min-width: 0;
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .address {
-  color: var(--text-soft);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
 .cardBottom {
   padding-top: 10px;
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .cardBottom > span:first-child {
   display: flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cardBottom > span:last-child {
+  flex-shrink: 0;
 }
 
 .referenceCard {
@@ -450,7 +344,7 @@
   width: 5px;
   height: 5px;
   border: 1px solid var(--panel);
-  background: var(--handle-bg);
+  background: var(--accent);
 }
 
 .edgeLabel {
@@ -463,11 +357,17 @@
   border-radius: 5px;
   color: var(--network-connected);
   background: var(--panel);
-  box-shadow: var(--edge-label-shadow);
-  font-size: 10px;
+  box-shadow: none;
+  font-size: 12px;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: all;
+}
+
+/* Between two columns there is only the gap to write in. */
+.edgeLabel[data-across] {
+  max-width: 134px;
+  white-space: normal;
 }
 
 .edgeLabel:not([data-status="connected"]):not([data-status="identity"]) {
@@ -489,12 +389,7 @@
 }
 
 .edgeLabel[aria-pressed="true"] {
-  box-shadow: var(--edge-label-pressed-shadow);
-}
-
-.mapNote {
-  margin: 0;
-  line-height: 1.5;
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 25%, transparent);
 }
 
 .inspector {
@@ -504,26 +399,27 @@
   gap: 20px;
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--panel);
 }
 
 .inspectControl {
   padding-bottom: 15px;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .inspectControl select {
   width: min(100%, 470px);
   min-width: 0;
-  padding: 6px 8px;
+  min-height: 44px;
+  padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text);
-  background: var(--select-bg);
-  font-size: 11px;
+  background: var(--panel);
+  font-size: 15px;
 }
 
 .inspectControl select option,
@@ -538,14 +434,14 @@
 
 .detailTitle > div > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .detailTitle h3 {
   margin: 4px 0 0;
   color: var(--text);
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 18px;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -554,13 +450,13 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 22px;
   margin: 0;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .properties dt {
   margin: 0 0 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .properties dd {
@@ -577,7 +473,7 @@
   border-radius: 8px;
   place-items: center;
   color: var(--network-connected);
-  background: var(--link-icon-bg);
+  background: color-mix(in srgb, currentColor 12%, transparent);
   font-size: 20px;
 }
 
@@ -587,7 +483,7 @@
   gap: 8px 15px;
   margin: 0;
   color: var(--network-warning);
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .connectionStatus[data-status="connected"] {
@@ -596,13 +492,13 @@
 
 .connectionStatus span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .referenceNotice {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -623,46 +519,31 @@
 .flags > span {
   padding: 2px 6px;
   border-radius: 4px;
-  color: var(--flag-color);
+  color: var(--muted);
   background: var(--quiet-surface);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
 }
 
 .flags > [data-posture="public"] {
   color: var(--network-connected);
-  background: var(--role-public-bg);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .flags > [data-posture="restricted"] {
   color: var(--network-warning);
-  background: var(--role-warning-bg);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .flags > [data-posture="private"] {
-  color: var(--role-private-color);
-  background: var(--role-private-bg);
-}
-
-@container article-flow (min-width: 1400px) {
-  .diagram {
-    grid-template-columns: minmax(0, 1fr) 360px;
-    grid-template-rows: auto 680px auto;
-    column-gap: 18px;
-  }
-
-  .metrics { grid-column: 1; grid-row: 1; }
-  .canvas { grid-column: 1; grid-row: 2; height: 680px; }
-  .mapNote { grid-column: 1; grid-row: 3; }
-  .inspector { grid-column: 2; grid-row: 1 / 4; max-height: 760px; overflow: auto; }
-  .inspectControl { align-items: flex-start; flex-direction: column; gap: 8px; }
-  .properties { gap: 16px 12px; }
+  color: var(--private);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 @container (max-width: 460px) {
-  .canvas {
-    height: 460px;
-  }
+  .canvas { height: 340px; }
+  .canvas[data-rows='1'] { height: 240px; }
+  .canvas[data-rows='3'] { height: 420px; }
 
   .properties {
     grid-template-columns: minmax(0, 1fr);

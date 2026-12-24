@@ -1,154 +1,132 @@
-import AiUsageHeatmap from '@/app/components/AiUsageHeatmap';
-import ArticleList from '@/app/components/ArticleList';
-import HomePlatformDiagram from '@/app/components/HomePlatformDiagram';
 import Link from 'next/link';
-import { getArticles } from '@/lib/articles';
+import AirfieldScene from '@/app/components/AirfieldScene';
+import ArticleList from '@/app/components/ArticleList';
+import LandingZoneMap from '@/app/components/LandingZoneMap';
+import UsageColumns, { Swatch } from '@/app/components/UsageColumns';
 import videoFeed from '@/data/videos.json';
+import { getArticles } from '@/lib/articles';
+import { compactTokens, count, group, money, providers } from '@/lib/usage';
+import { usageData, usageTotals } from '@/lib/usage-data';
+import styles from './home.module.css';
 
-type VideoEntry = {
-  id: string;
-  title: string;
-  url: string;
-  thumbnail: string;
-  views: string | null;
-  published: string | null;
-};
+const work = [
+  ['Landing zones', 'Subscriptions, networks and access, built in Terraform and Bicep for workloads moving in from AWS and on-premises.'],
+  ['Policy', 'Azure Policy rolled out in stages: report first, fix it with the teams, then enforce.'],
+  ['Pipelines', 'Self-hosted Azure Pipelines agents and GitHub Actions that release infrastructure and policy.'],
+  ['Tests', 'Infrastructure tested with Pester and Terraform, and architecture decisions written down as records.'],
+];
 
 export default async function HomePage() {
   const articles = await getArticles();
-  const videos = (videoFeed.videos as VideoEntry[]).slice(0, 3);
+  const videos = videoFeed.videos.slice(0, 3);
+  const months = group(usageData.rows, { start: usageData.start, from: 0, to: usageData.days - 1, unit: 'month', measure: 'cost' });
 
   return (
-    <div className="page-shell home-page">
-      <section className="home-intro" aria-label="Introduction">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow">Helsinki, Finland · Azure Platform Engineering</span>
-            <h1>I’m Sunny. I build Azure landing zones.</h1>
-            <p className="home-intro-lead">
-              Senior Azure Developer with 11+ years in banking and financial services — building CAF landing zones,
-              automated vending, AI platforms, and tested policy-as-code.
-            </p>
-            <nav className="hero-actions" aria-label="Introduction profiles and contact">
-              <Link className="btn-primary" href="/resume/">Resume &amp; capabilities →</Link>
-              <Link className="text-link" href="/projects/">Projects</Link>
-              <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
-              <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
-              <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
-              <a className="text-link" href="mailto:sunny.bharne@outlook.com">Email</a>
-            </nav>
+    <>
+      <section className={`hero ${styles.hero}`}>
+        <AirfieldScene />
+        <div className="wrap">
+          <h1>I’m Sunny. I build Azure landing zones.</h1>
+          <p className="lead">
+            A landing zone is the airport for a company’s cloud apps: network, identity, policy and pipelines are in place
+            before the first one arrives. I build them at OP Financial Group in Helsinki.
+          </p>
+          <div className="link-row">
+            <Link className="button" href="/resume/">See my resume</Link>
+            <Link href="/projects/">Tour my own landing zone</Link>
           </div>
-          <aside className="hero-card" aria-label="Quick profile facts">
-            <div className="hero-card-head">
-              {/* eslint-disable-next-line @next/next/no-img-element -- Small portrait asset needs no optimization overhead. */}
-              <img src="/profile.jpg" alt="Sunny Bharne" width={50} height={50} className="hero-avatar" />
-              <div>
-                <span className="hero-card-name">Sunny Bharne</span>
-                <span className="hero-card-role">Senior Azure Developer · OP Financial Group</span>
+        </div>
+      </section>
+
+      <section className={`wrap section ${styles.person}`} aria-labelledby="work-title">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as they are */}
+        <img src="/profile.jpg" alt="Sunny at a desk with a wall of monitors, filming with a phone on a gimbal" width={800} height={800} />
+        <div>
+          <h2 id="work-title">Senior Azure Developer, eleven years in banking and finance</h2>
+          <p className="lead">
+            At OP Financial Group I work on the platform that the bank’s teams build on.
+          </p>
+          <dl className={styles.work}>
+            {work.map(([name, text]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
               </div>
-            </div>
-            <ul className="hero-metrics">
-              <li>
-                <span className="hero-metric-value">11+ yrs</span>
-                <span className="hero-metric-label">Regulated banking &amp; finance</span>
-              </li>
-              <li>
-                <span className="hero-metric-value">CAF · ALZ</span>
-                <span className="hero-metric-label">Platform, AI &amp; app zones</span>
-              </li>
-              <li>
-                <span className="hero-metric-value">Vending</span>
-                <span className="hero-metric-label">Subs, Entra OIDC, Policy, FinOps</span>
-              </li>
-              <li>
-                <span className="hero-metric-value">IaC &amp; QA</span>
-                <span className="hero-metric-label">Terraform, AzAPI, Bicep, Pester</span>
-              </li>
-            </ul>
-          </aside>
-        </div>
-
-        <HomePlatformDiagram />
-
-        <div className="work-grid" aria-label="Selected work">
-          <div className="work-card">
-            <span className="work-card-index">01 · Day job</span>
-            <span className="work-card-label">OP Financial Group</span>
-            <p>
-              CAF landing zones in Terraform &amp; Bicep for AWS &amp; on-prem to Azure migrations, MG/subscription moves,
-              self-hosted pipelines, multi-phase Azure Policy, Pester tests, and ADRs.
-            </p>
-          </div>
-          <div className="work-card">
-            <span className="work-card-index">02 · Azure architecture lab</span>
-            <span className="work-card-label">
-              <Link href="/projects/">Enterprise Landing Zone &amp; AI Lab</Link>
-            </span>
-            <p>
-              5-subscription CAF ALZ, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory,
-              Backstage portal, and Microsoft Foundry AI landing zones.
-            </p>
-          </div>
-          <div className="work-card">
-            <span className="work-card-index">03 · Open source &amp; media</span>
-            <span className="work-card-label">Tools &amp; engineering demos</span>
-            <p>
-              <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a>,{' '}
-              <a href="https://github.com/sunnybharne/robotframework-azureprobe">AzureProbe</a>,{' '}
-              <a href="https://github.com/sunnybharne/pi-agent.nvim">Neovim tooling</a>, and practical videos on{' '}
-              <a href="https://www.youtube.com/@sunnybharne">@sunnybharne</a>.
-            </p>
+            ))}
+          </dl>
+          <p>
+            Before Azure I led three QA and DevOps teams running 50 AWS pipelines, and built test automation for banks from
+            Pune and Helsinki.
+          </p>
+          <div className="link-row">
+            <Link href="/about/">More about me</Link>
+            <a href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
+            <a href="https://github.com/sunnybharne">GitHub</a>
           </div>
         </div>
       </section>
 
-      <section className="home-section" id="ai-activity" aria-labelledby="ai-activity-title">
-        <div className="section-heading">
-          <h2 id="ai-activity-title">AI coding activity</h2>
-          <a className="text-link" href="https://github.com/sunnybharne/tokenheat">tokenheat →</a>
+      <section className="field section" aria-labelledby="lab-title">
+        <div className="wrap">
+          <div className={styles.intro}>
+            <h2 id="lab-title">My own landing zone</h2>
+            <p className="lead">
+              I run a five-subscription lab outside work to try platform ideas end to end. Here it is as an airport.
+            </p>
+          </div>
+          <LandingZoneMap />
+          <div className={`link-row ${styles.after}`}>
+            <Link className="button" href="/projects/">See the projects</Link>
+            <Link href="/articles/azure-landing-zone-lab/">Read how the lab is built</Link>
+          </div>
         </div>
-        <AiUsageHeatmap />
       </section>
 
-      <section className="home-section" aria-labelledby="recent-title">
-        <div className="section-heading">
-          <h2 id="recent-title">Latest notes &amp; architecture labs</h2>
-          <Link className="text-link" href="/articles/">All {articles.length} articles →</Link>
+      <section className={`wrap section ${styles.usage}`} id="ai-activity" aria-labelledby="usage-title">
+        <div>
+          <h2 id="usage-title">AI coding, every month on record</h2>
+          <p className="lead">
+            Since July 2026 I have used {compactTokens(usageTotals.totalTokens)} tokens in {count(usageTotals.sessions)} sessions.
+            At public API prices that is {money(usageTotals.costUsd, 0)}.
+          </p>
+          <ul className={styles.legend}>
+            {providers.map((name, i) => <li key={name}><Swatch provider={i} />{name}</li>)}
+          </ul>
+          <Link className="button" href="/usage/">Open the full record</Link>
         </div>
-        <ArticleList articles={articles.slice(0, 6)} compact />
+        <UsageColumns buckets={months} measure="cost" label="Cost per month, stacked by tool" />
+      </section>
+
+      <section className="field section" aria-labelledby="articles-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="articles-title">Notes from the lab</h2>
+            <Link href="/articles/">All {articles.length} articles</Link>
+          </div>
+          <ArticleList articles={articles.slice(0, 6)} heading="h3" />
+        </div>
       </section>
 
       {videos.length > 0 ? (
-        <section className="home-section" aria-labelledby="videos-title">
-          <div className="section-heading">
-            <h2 id="videos-title">Latest on YouTube</h2>
-            <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">@sunnybharne →</a>
+        <section className="wrap section" aria-labelledby="videos-title">
+          <div className="section-head">
+            <h2 id="videos-title">On YouTube</h2>
+            <a href="https://www.youtube.com/@sunnybharne" rel="me">All videos</a>
           </div>
-          <ul className="video-grid">
-            {videos.map((video) => {
-              const sub = [video.views ? `${video.views} views` : null, video.published].filter(Boolean).join(' · ');
-              return (
-                <li className="video-card" key={video.id}>
-                  <a href={video.url}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- External YouTube thumbnails on static export. */}
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      width={480}
-                      height={270}
-                      className="video-thumb"
-                    />
-                    <div className="video-meta">
-                      <span className="video-title">{video.title}</span>
-                      {sub ? <span className="video-sub">{sub}</span> : null}
-                    </div>
-                  </a>
-                </li>
-              );
-            })}
+          <ul className={styles.videos}>
+            {videos.map((video) => (
+              <li key={video.id}>
+                <a href={video.url}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail */}
+                  <img src={video.thumbnail.replace('hqdefault', 'maxresdefault')} alt="" width={1280} height={720} loading="lazy" />
+                  <h3>{video.title}</h3>
+                </a>
+                <p className="muted">{[video.views && `${video.views} views`, video.published].filter(Boolean).join(', ')}</p>
+              </li>
+            ))}
           </ul>
         </section>
       ) : null}
-    </div>
+    </>
   );
 }

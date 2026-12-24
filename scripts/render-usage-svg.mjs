@@ -15,7 +15,7 @@ const LEDGER_PATH = path.join(ROOT, 'data', 't3-usage.json');
 const DARK_SVG_PATH = path.join(ROOT, 'assets', 'ai-usage-dark.svg');
 const LIGHT_SVG_PATH = path.join(ROOT, 'assets', 'ai-usage-light.svg');
 const README_PATH = path.join(ROOT, 'README.md');
-const SITE_URL = 'https://www.sunnybharne.com/#ai-activity';
+const SITE_URL = 'https://www.sunnybharne.com/usage/';
 
 const WIDTH = 900;
 const PAD_X = 28;

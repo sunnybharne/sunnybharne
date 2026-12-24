@@ -17,7 +17,7 @@
 ### AI coding activity
 
 <!-- TOKENHEAT:START -->
-<a href="https://www.sunnybharne.com/#ai-activity">
+<a href="https://www.sunnybharne.com/usage/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/ai-usage-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/ai-usage-light.svg">
@@ -25,7 +25,7 @@
   </picture>
 </a>
 
-<sub>$23,193.88 API estimate · 26.3B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/#ai-activity">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>
+<sub>$23,193.88 API estimate · 26.3B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/usage/">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>
 <!-- TOKENHEAT:END -->
 
 ---

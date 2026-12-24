@@ -1,0 +1,18 @@
+.intro { margin-bottom: 36px; }
+.intro p { margin-top: 10px; }
+
+.inside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 72px; }
+.inside dt { font-size: 20px; font-weight: 700; }
+.inside dd { margin-top: 4px; color: var(--muted); }
+
+.projects { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; }
+.projects p { margin-top: 6px; }
+.projects a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.stack { color: var(--muted); font-size: 16px; }
+
+@media (max-width: 1000px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .inside, .projects { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

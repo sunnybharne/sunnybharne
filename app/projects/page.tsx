@@ -1,139 +1,119 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import Band from '@/app/components/Band';
+import LandingZoneMap from '@/app/components/LandingZoneMap';
+import { pageMetadata } from '@/lib/metadata';
+import styles from './projects.module.css';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Projects',
-  description:
-    'Personal Azure Enterprise Landing Zone & AI Lab, Backstage Azure Developer Portal, event-driven policy pipelines, and open-source AzureProbe by Sunny Bharne.',
-  alternates: { canonical: '/projects/' },
-  openGraph: {
-    title: 'Projects — Sunny Bharne',
-    description:
-      'Azure Enterprise Landing Zone & AI Lab, Microsoft Foundry governance, Backstage IDP, and open-source Azure tooling.',
-    url: '/projects/',
-  },
-};
+  description: 'A five-subscription Azure landing zone and AI lab, a Backstage portal, event-driven policy inventory, and open-source tools by Sunny Bharne.',
+  path: '/projects/',
+});
 
-const platformHighlights = [
-  {
-    label: 'CAF Landing Zones & Vending',
-    detail:
-      '5-subscription CAF hierarchy with Terraform (azurerm + azapi), HCP Terraform workspaces, billing aliases, mandatory FinOps tags, monthly budgets, and per-workload Entra OIDC managed identities.',
-  },
-  {
-    label: 'AI Landing Zones & Microsoft Foundry',
-    detail:
-      'Microsoft Foundry (Azure OpenAI) accounts, projects, model deployments, DefaultV2 content filters, Entra-only auth (API keys disabled), VNet service endpoints, and custom ai-private-network policy.',
-  },
-  {
-    label: 'Event-Driven Policy & DSC Hardening',
-    detail:
-      '34-control deny-public-access policy initiative, GitOps time-bound exemptions, PowerShell DSC Windows/Linux autocorrection baselines, and Event Grid → Event Hubs → Python Functions syncing live inventory to Git.',
-  },
-  {
-    label: 'Networking, IPAM & Supply Chain',
-    detail:
-      'Evaluated Azure Virtual WAN vs. classic hub-spoke and AVNM IPAM → deterministic non-overlapping CIDRs without renumbering spokes, plus SHA-256 verified artifacts and multi-repo security reviews.',
-  },
+const inside = [
+  ['Landing zones and vending', 'Terraform (azurerm and azapi) with HCP Terraform workspaces places five subscriptions in a CAF hierarchy. Each one comes with billing aliases, mandatory cost tags, a monthly budget and managed identities per workload.'],
+  ['AI landing zone', 'Microsoft Foundry accounts, projects and model deployments use Entra sign-in only, DefaultV2 content filters, VNet service endpoints and a custom ai-private-network policy.'],
+  ['Policy and hardening', 'A 34-control deny-public-access initiative, time-limited exemptions reviewed in Git, and PowerShell DSC baselines that correct drift on Windows and Linux.'],
+  ['Networking', 'I compared Azure Virtual WAN with hub-and-spoke and tried AVNM IPAM, then settled on fixed address ranges that never overlap. No spoke had to be renumbered.'],
 ];
 
-const azureAndOpenSource = [
+type Project = { name: string; href: string; link: string; stack: string; summary: string };
+
+const projects: Project[] = [
   {
-    name: 'Backstage Azure Developer Portal (IDP)',
+    name: 'Backstage developer portal',
     href: '/articles/azure-landing-zone-lab/',
-    internal: true,
-    stack: 'Backstage · TypeScript · React · Microsoft Entra ID · MkDocs',
-    summary:
-      'Internal developer portal integrated with Entra ID SSO, live landing-zone and Azure Policy inventory views, and self-service GitOps policy exemption PR workflows.',
+    link: 'Read about the lab',
+    stack: 'Backstage, TypeScript, React, Entra ID, MkDocs',
+    summary: 'The front door to the lab. It signs people in with Entra ID, shows live landing zones and policy state, and turns an exemption request into a pull request.',
   },
   {
-    name: 'Event-Driven Policy & Compliance Pipeline',
+    name: 'Event-driven policy inventory',
     href: '/resume/',
-    internal: true,
-    stack: 'Azure Event Grid · Event Hubs · Python Azure Functions · GitHub Apps',
-    summary:
-      'Captures live Azure Policy assignment events, fetches authoritative ARM records, validates schemas, and opens auto-merge inventory PRs for continuous policy reporting and testing.',
+    link: 'See the scope in my resume',
+    stack: 'Event Grid, Event Hubs, Python Functions, GitHub Apps',
+    summary: 'Catches each policy assignment change, reads the full record from Azure, checks it against a schema and merges it into an inventory repository by pull request.',
   },
   {
-    name: 'AzureProbe (Open Source)',
+    name: 'tokenheat',
+    href: 'https://github.com/sunnybharne/tokenheat',
+    link: 'Code on GitHub',
+    stack: 'JavaScript',
+    summary: 'Draws a GitHub-style heatmap of the AI tokens I use each day in Codex, Claude and Antigravity. The usage page on this site grew out of it.',
+  },
+  {
+    name: 'AzureProbe',
     href: 'https://github.com/sunnybharne/robotframework-azureprobe',
-    internal: false,
-    stack: 'Python · Robot Framework · PowerShell (Az.Compute)',
-    summary:
-      'Open-source Robot Framework keyword library for read-only verification of Azure VM existence, power state, properties, and tags through PowerShell.',
+    link: 'Code on GitHub',
+    stack: 'Python, Robot Framework, PowerShell',
+    summary: 'Robot Framework keywords that check an Azure VM without changing it: whether it exists, its power state, its properties and its tags.',
   },
   {
-    name: 'Developer Tooling & Azure YouTube Channel',
+    name: 'pi-agent.nvim',
+    href: 'https://github.com/sunnybharne/pi-agent.nvim',
+    link: 'Code on GitHub',
+    stack: 'Lua, Neovim',
+    summary: 'A bridge from Neovim to the Codex CLI, made for my own editor setup.',
+  },
+  {
+    name: 'YouTube channel',
     href: 'https://www.youtube.com/@sunnybharne',
-    internal: false,
-    stack: 'Lua · Neovim (pi-agent.nvim) · Azure & AI Workflows',
-    summary:
-      'Hands-on technical walkthroughs on Azure platform engineering, AI coding agents, and developer productivity alongside open-source Neovim tooling.',
+    link: 'Watch on YouTube',
+    stack: 'Azure, AI coding agents, developer tools',
+    summary: 'Walkthroughs of Azure platform work, coding agents and the desk I do it from.',
   },
 ];
 
 export default function ProjectsPage() {
   return (
-    <article className="page-shell">
-      <header className="page-heading">
-        <span className="eyebrow">Azure Architecture Lab &amp; Open Source</span>
-        <h1>Hands-on Azure engineering.</h1>
-        <p className="page-intro">
-          Personal Azure Landing Zone reference architecture, AI governance lab, internal developer portal, and open-source Azure testing tools — kept distinct from employer systems.
+    <>
+      <Band landmark="airliner" title="Projects">
+        <p className="lead">
+          Things I build on my own time to try ideas from start to finish. None of it uses my employer’s systems.
         </p>
-        <nav className="project-links" aria-label="Project links">
-          <Link className="text-link" href="/resume/">Resume &amp; capabilities</Link>
-          <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
-          <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
-          <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
-        </nav>
-      </header>
+      </Band>
 
-      <section className="page-section" aria-labelledby="flagship-heading">
-        <div className="section-heading">
-          <h2 id="flagship-heading">01 · Reference Azure Enterprise Landing Zone &amp; AI Lab</h2>
-          <Link className="text-link" href="/articles/azure-landing-zone-lab/">Architecture overview →</Link>
-        </div>
-        <div className="project-flagship">
-          <div className="project-flagship-head">
-            <div>
-              <h3>Azure Enterprise Landing Zone &amp; AI Platform Lab</h3>
-              <p>End-to-end CAF landing zone, automated vending, event-driven policy inventory, and Microsoft Foundry AI governance in Git.</p>
-            </div>
-            <span className="project-badge">5 Subs · 25 Workflows</span>
+      <section className="field section" aria-labelledby="lab-title">
+        <div className="wrap">
+          <div className={styles.intro}>
+            <h2 id="lab-title">The Azure landing zone and AI lab</h2>
+            <p className="lead">Five subscriptions, all in Git. If a landing zone is an airport, this is mine.</p>
           </div>
-          <div className="project-flagship-grid">
-            {platformHighlights.map((item) => (
-              <div className="project-flagship-cell" key={item.label}>
-                <span className="project-flagship-label">{item.label}</span>
-                <p>{item.detail}</p>
-              </div>
-            ))}
-          </div>
+          <LandingZoneMap />
         </div>
       </section>
 
-      <section className="page-section" aria-labelledby="tooling-heading">
-        <div className="section-heading">
-          <h2 id="tooling-heading">02 · Platform components &amp; open-source tooling</h2>
-          <a className="text-link" href="https://github.com/sunnybharne?tab=repositories">Public repositories →</a>
+      <section className="wrap section" aria-labelledby="inside-title">
+        <div className="section-head">
+          <h2 id="inside-title">How the lab is built</h2>
+          <Link href="/articles/azure-landing-zone-lab/">Read the full write-up</Link>
         </div>
-        <div className="project-card-grid project-card-grid-two">
-          {azureAndOpenSource.map((item) => (
-            <div className="project-card" key={item.name}>
-              <h3>
-                {item.internal ? (
-                  <Link href={item.href}>{item.name} →</Link>
-                ) : (
-                  <a href={item.href}>{item.name} →</a>
-                )}
-              </h3>
-              <span className="project-stack">{item.stack}</span>
-              <p>{item.summary}</p>
+        <dl className={styles.inside}>
+          {inside.map(([name, text]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
-    </article>
+
+      <section className="wrap" aria-labelledby="tools-title">
+        <div className="section-head">
+          <h2 id="tools-title">Parts and tools</h2>
+          <a href="https://github.com/sunnybharne?tab=repositories">All public repositories</a>
+        </div>
+        <ul className={styles.projects}>
+          {projects.map(({ name, href, link, stack, summary }) => (
+            <li key={name}>
+              <h3>{name}</h3>
+              <p>{summary}</p>
+              <p className={styles.stack}>{stack}</p>
+              {href.startsWith('/') ? <Link href={href}>{link}</Link> : <a href={href}>{link}</a>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

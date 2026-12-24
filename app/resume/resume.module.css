@@ -1,0 +1,41 @@
+.jobs { list-style: none; margin-top: 12px; }
+.jobs > li { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px 72px; padding-block: 32px; }
+.jobs > li + li { border-top: 1px solid var(--line); }
+.jobs ul, .capabilities ul, .lab { max-width: 46rem; padding-left: 1.2em; list-style: disc; }
+.jobs ul li + li, .capabilities li + li, .lab li + li { margin-top: 10px; }
+
+.capabilities { margin-top: 24px; border-bottom: 1px solid var(--line); }
+.capabilities details { border-top: 1px solid var(--line); }
+.capabilities summary { position: relative; padding: 18px 48px 18px 0; list-style: none; }
+.capabilities summary::-webkit-details-marker { display: none; }
+.capabilities summary::after { content: '+'; position: absolute; top: 14px; right: 8px; font-size: 28px; line-height: 1.2; color: var(--link); }
+.capabilities details[open] > summary::after { content: '−'; }
+.capabilities summary:hover h3 { color: var(--link); }
+.capabilities summary span { display: block; color: var(--muted); }
+.capabilities ul { padding-bottom: 28px; }
+
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 72px; margin-top: 28px; }
+.skills dt { font-size: 18px; font-weight: 700; }
+.skills dd { margin-top: 2px; color: var(--muted); }
+
+.lab { margin-block: 20px 16px; }
+.education { max-width: 46rem; margin-top: 12px; }
+
+@media (max-width: 1000px) {
+  .jobs > li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .skills { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+@media print {
+  .jobs > li { grid-template-columns: 11em minmax(0, 1fr); gap: 0 1.5em; padding-block: 8pt; break-inside: avoid; }
+  .jobs ul, .capabilities ul, .lab, .education { max-width: none; }
+  .jobs ul li + li, .capabilities li + li, .lab li + li { margin-top: 3pt; }
+  .capabilities details { break-inside: avoid; }
+  .capabilities details::details-content { display: block; content-visibility: visible; }
+  .capabilities summary { padding-block: 6pt 2pt; }
+  .capabilities summary::after { display: none; }
+  .capabilities ul { padding-bottom: 6pt; }
+  .skills { gap: 6pt 2em; margin-top: 6pt; }
+}

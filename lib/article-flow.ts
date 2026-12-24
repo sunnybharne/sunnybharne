@@ -56,7 +56,7 @@ export type ArticleDiagram = {
 
 /** Same hub-and-spoke card grid as Papliba network diagrams. */
 const COL_X = 404;
-const ROW_Y = 224;
+const ROW_Y = 292;
 const ORIGIN_X = 20;
 
 function node(

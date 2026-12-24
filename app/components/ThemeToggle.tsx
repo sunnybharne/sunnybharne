@@ -2,88 +2,49 @@
 
 import { useEffect, useState } from 'react';
 
-type ResolvedTheme = 'light' | 'dark';
+type Theme = 'light' | 'dark';
 
-function getResolvedTheme(): ResolvedTheme {
-  const attr = document.documentElement.dataset.theme;
-  if (attr === 'dark' || attr === 'light') return attr;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+const root = () => document.documentElement;
 
 export default function ThemeToggle() {
-  const [resolved, setResolved] = useState<ResolvedTheme>('light');
+  const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    const sync = () => setResolved(getResolvedTheme());
-    sync();
-
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onMediaChange = () => {
-      if (!document.documentElement.dataset.theme) {
-        sync();
+    // The script in layout.tsx has already set the theme; follow the OS until the visitor chooses.
+    setTheme(root().dataset.theme as Theme);
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const follow = () => {
+      try {
+        if (localStorage.getItem('theme')) return;
+      } catch {
+        // Storage can be blocked; keep following the OS.
       }
+      root().dataset.theme = system.matches ? 'dark' : 'light';
+      setTheme(root().dataset.theme as Theme);
     };
-    mq.addEventListener('change', onMediaChange);
-    return () => mq.removeEventListener('change', onMediaChange);
+    system.addEventListener('change', follow);
+    return () => system.removeEventListener('change', follow);
   }, []);
 
-  const handleToggle = () => {
-    const current = getResolvedTheme();
-    const next: ResolvedTheme = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
+  const other: Theme = theme === 'dark' ? 'light' : 'dark';
+  const choose = () => {
+    root().dataset.theme = other;
     try {
-      window.localStorage.setItem('theme', next);
+      localStorage.setItem('theme', other);
     } catch {
-      // Ignore storage access errors in restricted browsing contexts.
+      // The choice still applies to this page.
     }
-    setResolved(next);
+    setTheme(other);
   };
 
-  const label = resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-
   return (
-    <button
-      type="button"
-      className="theme-toggle"
-      aria-label={label}
-      title={label}
-      onClick={handleToggle}
-    >
-      <svg
-        className="theme-icon theme-icon-sun"
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2" />
-        <path d="M12 20v2" />
-        <path d="m4.93 4.93 1.41 1.41" />
-        <path d="m17.66 17.66 1.41 1.41" />
-        <path d="M2 12h2" />
-        <path d="M20 12h2" />
-        <path d="m6.34 17.66-1.41 1.41" />
-        <path d="m19.07 4.93-1.41 1.41" />
+    <button type="button" className="theme-toggle" aria-label={`Switch to ${other} mode`} title={`Switch to ${other} mode`} onClick={choose}>
+      <svg className="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M6.6 17.4l-1.7 1.7M19.1 4.9l-1.7 1.7" />
       </svg>
-      <svg
-        className="theme-icon theme-icon-moon"
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      <svg className="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z" />
       </svg>
     </button>
   );
