@@ -38,4 +38,6 @@
   .capabilities summary::after { display: none; }
   .capabilities ul { padding-bottom: 6pt; }
   .skills { gap: 6pt 2em; margin-top: 6pt; }
+  .skills > div { break-inside: avoid; }
+  .skills dt { font-size: 11.5pt; }
 }
