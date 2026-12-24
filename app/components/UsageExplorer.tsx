@@ -90,13 +90,16 @@ function Calendar({ rows, data, measure }: { rows: Row[]; data: UsageData; measu
   return (
     <div onPointerLeave={() => setActive(null)}>
       {[...years].reverse().map(([year, days]) => {
-        const offset = (dateAt(data.start, days[0]).getUTCDay() + 6) % 7;
-        const weekOf = (day: number) => Math.floor((day - days[0] + offset) / 7) + 1;
+        // Once there is more than one year, every grid runs from 1 January so the years line up.
+        const newYear = Math.round((Date.UTC(year, 0, 1) - dateAt(data.start, 0).getTime()) / 86_400_000);
+        const origin = years.size > 1 ? newYear : days[0];
+        const offset = (dateAt(data.start, origin).getUTCDay() + 6) % 7;
+        const weekOf = (day: number) => Math.floor((day - origin + offset) / 7) + 1;
         // Label each month at its first day; skip a short first month that would collide with the next label.
         const firsts = days.filter((day) => day === days[0] || dateAt(data.start, day).getUTCDate() === 1)
           .filter((day, i, list) => i > 0 || !list[1] || weekOf(list[1]) - weekOf(day) > 2);
         return (
-          <div className={styles.calendar} key={year} style={{ '--weeks': weekOf(days[days.length - 1]) } as React.CSSProperties}>
+          <div className={styles.calendar} key={year} style={{ '--weeks': years.size > 1 ? 53 : weekOf(days[days.length - 1]) } as React.CSSProperties}>
             {years.size > 1 ? <h3>{year}</h3> : null}
             <div className={styles.months} aria-hidden="true">
               {firsts.map((day) => (

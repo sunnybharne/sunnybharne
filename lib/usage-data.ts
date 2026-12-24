@@ -5,7 +5,6 @@ const order = ['codex', 'antigravity', 'claude'] as const;
 
 const start = ledger.window.start;
 const dayOf = (date: string) => Math.round((Date.parse(`${date}T00:00:00Z`) - dateAt(start, 0).getTime()) / 86_400_000);
-const usd = (value: number) => Math.round(value * 1e4) / 1e4;
 
 type Amounts = (typeof ledger.daily)[number];
 type ByMachine = Record<string, Partial<Record<(typeof order)[number], Amounts>>>;
@@ -21,9 +20,9 @@ export const usageData: UsageData = {
         const used = (day.byEnv as unknown as ByMachine)[id]?.[name];
         if (!used) return [];
         return [[
-          dayOf(day.date), machine, provider, usd(used.costUsd), used.total, used.sessions, usd(used.cacheSavingsUsd),
-          usd(used.costInputUsd), usd(used.costCacheReadUsd), usd(used.costCacheWriteUsd), usd(used.costOutputUsd),
-          usd(used.costFastUsd), usd(used.costUltrafastUsd),
+          dayOf(day.date), machine, provider, used.costUsd, used.total, used.sessions, used.cacheSavingsUsd,
+          used.costInputUsd, used.costCacheReadUsd, used.costCacheWriteUsd, used.costOutputUsd,
+          used.costFastUsd, used.costUltrafastUsd,
           used.inputUncached, used.inputCached, used.cacheWrite, used.output,
         ]];
       }))),
