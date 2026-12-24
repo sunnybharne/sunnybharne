@@ -53,7 +53,7 @@ function names(date: Date, unit: Unit) {
   const labels: Record<Unit, [string, string]> = {
     day: [dayMonth(date), `${weekday(date)} ${longDate(date)}`],
     week: [dayMonth(date), `Week of ${longDate(date)}`],
-    month: [month(date), monthYear(date)],
+    month: [date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : month(date), monthYear(date)],
     quarter: [`${quarter} ${date.getUTCFullYear()}`, `${quarter} ${date.getUTCFullYear()}`],
     year: [String(date.getUTCFullYear()), String(date.getUTCFullYear())],
   };
