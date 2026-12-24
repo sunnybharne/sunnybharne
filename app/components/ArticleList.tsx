@@ -1,24 +1,18 @@
 import Link from 'next/link';
 import { shortDate, type ArticleSummary } from '@/lib/articles';
 
-export default function ArticleList({ articles, compact = false }: { articles: ArticleSummary[]; compact?: boolean }) {
-  if (articles.length === 0) return <p className="page-intro">No articles here yet.</p>;
+export default function ArticleList({ articles, heading: Heading = 'h2' }: { articles: ArticleSummary[]; heading?: 'h2' | 'h3' }) {
   return (
-    <ol className={`article-list${compact ? ' article-list-compact' : ''}`}>
-      {articles.map((article) => {
-        return (
-          <li className="article-list-item" key={article.href}>
-            <div className="article-list-date">
-              <time dateTime={article.date}>{shortDate(article.date)}</time>
-              <span className="article-list-readtime">{article.readingTimeMinutes} min{compact ? '' : ' read'}</span>
-            </div>
-            <div className="article-list-copy">
-              <h2><Link href={article.href}>{article.title}</Link></h2>
-              {!compact ? <p>{article.description}</p> : null}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+    <ul className="article-list">
+      {articles.map((article) => (
+        <li key={article.href}>
+          <Heading><Link href={article.href}>{article.title}</Link></Heading>
+          <p>{article.description}</p>
+          <p className="article-date">
+            <time dateTime={article.date}>{shortDate(article.date)}</time>, {article.readingTimeMinutes} min read
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

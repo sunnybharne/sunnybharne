@@ -1,0 +1,56 @@
+/* Heights are measured from the bottom, so the horizon stays put however long the text is. */
+.hero {
+  --ground: 314px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to top,
+    var(--sky-haze) var(--ground),
+    var(--sky-low) calc(var(--ground) + 44px),
+    var(--sky-mid) calc(var(--ground) + 112px),
+    var(--sky-high) calc(var(--ground) + 200px),
+    var(--sky-top)
+  );
+  color: #fff;
+}
+.hero :global(.wrap) { position: relative; padding-block: 140px calc(var(--ground) + 116px); }
+.hero h1 { max-width: 10.6em; }
+.hero p { max-width: 29em; margin: 18px 0 26px; }
+.hero a { color: #fff; }
+.hero a:global(.button) { background: #fff; color: #0a4c9c; }
+
+.person { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 40px 72px; padding-top: 72px; }
+.person img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; object-position: 38% 50%; border-radius: 6px; }
+.person p { margin-top: 12px; }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-block: 28px; }
+.work dt { font-size: 18px; font-weight: 700; }
+.work dd { margin-top: 2px; color: var(--muted); }
+
+.intro { margin-bottom: 36px; }
+.intro p { max-width: 36em; margin-top: 10px; }
+.after { margin-top: 40px; }
+
+.usage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px 72px; }
+.usage p { margin-top: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-block: 20px 28px; list-style: none; }
+
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; }
+.videos img { width: 100%; border-radius: 6px; background: var(--field); }
+.videos h3 { margin-top: 14px; }
+.videos a { color: inherit; text-decoration: none; }
+.videos a:hover h3 { color: var(--link); text-decoration: underline; }
+.videos p { font-size: 16px; }
+
+@media (max-width: 1000px) {
+  .hero { --ground: 240px; }
+  .hero :global(.wrap) { padding-bottom: calc(var(--ground) + 156px); }
+  .person, .usage { grid-template-columns: minmax(0, 1fr); }
+  .person img { height: auto; min-height: 0; aspect-ratio: 5 / 4; object-position: 50% 40%; }
+}
+@media (max-width: 700px) {
+  .hero :global(.wrap) { padding-top: 136px; }
+  .hero p { margin-block: 14px 20px; }
+  .person { padding-top: 40px; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .videos { grid-template-columns: minmax(0, 1fr); }
+}

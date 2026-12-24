@@ -14,7 +14,7 @@ test('Logic Apps pricing diagram uses React Flow in the light card style', async
   await expect.poll(async () => (await ws1.boundingBox())?.width ?? 0).toBeGreaterThan(200);
   await page.getByLabel('Inspect diagram item').selectOption('node:consumption');
   await expect(page.getByRole('heading', { name: 'Consumption', exact: true })).toBeVisible();
-  await expect(page.getByText('Drag to pan · Scroll to zoom')).toBeVisible();
+  await expect(page.getByText('Drag to pan · Pinch to zoom')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -43,11 +43,11 @@ test('downloadable diagram SVGs contain no animation', async ({ request }) => {
   }
 });
 
-test('DSC keeps a static fallback without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+test('DSC keeps a static fallback without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/articles/dsc/');
+    await page.goto('/articles/dsc/');
     await expect(page.getByRole('heading', { name: 'Desired State Configuration (DSC)', exact: true })).toBeVisible();
     const image = page.getByRole('img', { name: /Azure Policy deploys a configuration assignment/ });
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);

@@ -1,18 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import Band from '@/app/components/Band';
+import PrintButton from '@/app/components/PrintButton';
+import { pageMetadata } from '@/lib/metadata';
+import styles from './resume.module.css';
 
-export const metadata: Metadata = {
-  title: 'Resume & Capabilities',
-  description:
-    'Detailed Azure Landing Zones (CAF), subscription/IAM/policy vending, AI Landing Zones & Microsoft Foundry, event-driven policy testing/reporting, IPAM/vWAN networking, FinOps, self-hosted CI/CD, and ADRs by Sunny Bharne.',
-  alternates: { canonical: '/resume/' },
-  openGraph: {
-    title: 'Resume & Capabilities — Sunny Bharne',
-    description:
-      'Senior Azure Platform Engineer in Helsinki — CAF Azure Landing Zones, Microsoft Foundry & AI Landing Zones, event-driven policy governance, Terraform, Bicep, Entra ID federation, FinOps, and self-hosted CI/CD.',
-    url: '/resume/',
-  },
-};
+export const metadata = pageMetadata({
+  title: 'Resume',
+  description: 'Resume of Sunny Bharne, Senior Azure Developer in Helsinki: Azure landing zones, policy, AI platforms, networking and CI/CD in regulated banking.',
+  path: '/resume/',
+});
 
 const skillGroups = [
   {
@@ -108,7 +104,6 @@ const capabilityDeepDives = [
   {
     title: 'Cloud Adoption Framework (CAF), Migrations & Management Group Re-Parenting',
     summary: 'AWS-to-Azure & on-prem migrations, CAF management group restructuring, and zero-downtime subscription moves.',
-    defaultOpen: true,
     bullets: [
       'Designed and maintained a CAF- and Well-Architected Framework (WAF)–aligned management group hierarchy separating Platform (Connectivity, Identity, Management, Security), Landing Zones (Corp, Online, Local), Sandboxes, and Decommissioned scopes.',
       'Executed AWS-to-Azure and on-premises-to-Azure migrations — mapping AWS Organizations, Control Tower, IAM, VPCs, and CI/CD pipelines onto governed Azure Landing Zones, Entra ID/RBAC, private hub-spoke networking, and Terraform/Bicep.',
@@ -239,118 +234,95 @@ const experience = [
 
 export default function ResumePage() {
   return (
-    <article className="page-shell resume-page">
-      <header className="page-heading">
-        <span className="eyebrow">Resume &amp; Technical Capabilities</span>
-        <h1>Sunny Bharne</h1>
-        <p className="page-intro">
-          Senior Azure Platform Engineer in Helsinki with 11+ years in regulated banking and financial services.
-          Specializing in CAF Azure Landing Zones, AI Landing Zones &amp; Microsoft Foundry, automated vending
-          (subscriptions, Entra ID OIDC, policy, FinOps), event-driven policy governance, enterprise networking, and self-hosted CI/CD.
+    <div className="resume">
+      <Band landmark="airliner" title="Sunny Bharne">
+        <p className="lead">
+          Senior Azure Developer in Helsinki, with more than eleven years in regulated banking and financial services. I
+          build landing zones, automated subscription vending, policy as code and AI platforms.
         </p>
-        <nav className="project-links" aria-label="Resume links">
-          <Link className="text-link" href="/projects/">Personal projects</Link>
-          <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
-          <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
-          <a className="text-link" href="mailto:sunny.bharne@outlook.com">Email</a>
-          <Link className="text-link" href="/about/">Short bio</Link>
-        </nav>
-      </header>
-
-      <section className="page-section resume-section" aria-labelledby="skills-matrix-heading">
-        <h2 id="skills-matrix-heading">Core skills matrix</h2>
-        <div className="resume-matrix">
-          {skillGroups.map((group) => (
-            <div className="resume-matrix-row" key={group.area}>
-              <h3>{group.area}</h3>
-              <ul className="stack-chips">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="link-row">
+          <a href="mailto:sunny.bharne@outlook.com">sunny.bharne@outlook.com</a>
+          <a href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
+          <a href="https://github.com/sunnybharne">GitHub</a>
+          <PrintButton />
         </div>
-      </section>
+      </Band>
 
-      <section className="page-section resume-section" aria-labelledby="capabilities-heading">
-        <h2 id="capabilities-heading">Azure platform, AI &amp; CAF capabilities</h2>
-        <p className="resume-section-note">
-          Core domains are expanded below; click any section to expand or collapse details. Print this page to save a clean PDF copy.
-        </p>
-        <div className="resume-capabilities">
-          {capabilityDeepDives.map((cap) => (
-            <details className="policy-group resume-capability" key={cap.title} open={cap.defaultOpen}>
-              <summary>
-                <span className="resume-capability-head">
-                  <span className="resume-capability-title">{cap.title}</span>
-                  <span className="resume-capability-summary">{cap.summary}</span>
-                </span>
-              </summary>
-              <ul className="resume-bullets">
-                {cap.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="page-section resume-section" aria-labelledby="experience-heading">
+      <section className="wrap section" aria-labelledby="experience-heading">
         <h2 id="experience-heading">Experience</h2>
-        <ol className="resume-timeline">
+        <ol className={styles.jobs}>
           {experience.map((job) => (
-            <li className="resume-role" key={`${job.company}-${job.period}`}>
-              <div className="resume-role-meta">
-                <span className="resume-role-period">{job.period}</span>
-                <span>{job.location}</span>
+            <li key={`${job.company}-${job.period}`}>
+              <div>
+                <h3>{job.role}</h3>
+                <p>{job.company}</p>
+                <p className="muted">{job.period}<br />{job.location}</p>
               </div>
-              <div className="resume-role-body">
-                <h3>
-                  {job.role} <span className="resume-role-company">· {job.company}</span>
-                </h3>
-                <ul className="resume-bullets">
-                  {job.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </div>
+              <ul>
+                {job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="page-section resume-section" aria-labelledby="personal-platform-heading">
-        <h2 id="personal-platform-heading">Personal Azure architecture lab</h2>
-        <div className="resume-project-card">
-          <h3>
-            <Link href="/projects/">Azure Enterprise Landing Zone, AI Platform &amp; Backstage IDP</Link>
-          </h3>
-          <ul className="resume-bullets">
-            <li>
-              Engineered an end-to-end CAF Azure Landing Zone across five subscriptions with Terraform (<code>azurerm</code> + <code>azapi</code>),
-              HCP Terraform, and keyless GitHub Actions OIDC — automating subscription, FinOps budget, and per-workload managed identity vending.
-            </li>
-            <li>
-              Built hub-and-spoke networking (evaluating vWAN vs. classic hub-spoke and AVNM IPAM → fixed CIDRs),
-              a 34-control deny-public-access policy initiative, PowerShell DSC Windows/Linux baselines, and GitOps time-bound policy exemptions.
-            </li>
-            <li>
-              Implemented Microsoft Foundry AI landing zone infrastructure (Entra-only auth, private subnet endpoints, custom <code>ai-private-network</code> policy)
-              and an event-driven governance pipeline (Event Grid → Event Hubs → Python Azure Functions → Backstage developer portal).
-            </li>
-          </ul>
+      <section className="field section" aria-labelledby="capabilities-heading">
+        <div className="wrap">
+          <h2 id="capabilities-heading">What I can take on</h2>
+          <div className={styles.capabilities}>
+            {capabilityDeepDives.map((cap, index) => (
+              <details key={cap.title} open={index === 0}>
+                <summary>
+                  <h3>{cap.title}</h3>
+                  <span>{cap.summary}</span>
+                </summary>
+                <ul>
+                  {cap.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="page-section resume-section" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education &amp; background</h2>
-        <p className="prose-copy">
-          <strong>B.E., Mechanical Engineering</strong> (2011–2015) · Datta Meghe Institute of Engineering, Technology and Research.
+      <section className="wrap section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <dl className={styles.skills}>
+          {skillGroups.map((group) => (
+            <div key={group.area}>
+              <dt>{group.area}</dt>
+              <dd>{group.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="wrap" aria-labelledby="lab-heading">
+        <h2 id="lab-heading">Personal Azure lab</h2>
+        <ul className={styles.lab}>
+          <li>
+            Engineered an end-to-end CAF Azure Landing Zone across five subscriptions with Terraform (<code>azurerm</code> and <code>azapi</code>),
+            HCP Terraform and keyless GitHub Actions OIDC, automating subscription, FinOps budget and per-workload managed identity vending.
+          </li>
+          <li>
+            Built hub-and-spoke networking (after evaluating vWAN and AVNM IPAM, with fixed CIDRs), a 34-control deny-public-access policy
+            initiative, PowerShell DSC baselines for Windows and Linux, and time-bound policy exemptions in Git.
+          </li>
+          <li>
+            Implemented Microsoft Foundry AI landing zone infrastructure (Entra-only auth, private subnet endpoints, custom <code>ai-private-network</code> policy)
+            and an event-driven governance pipeline from Event Grid through Event Hubs and Python Azure Functions to a Backstage developer portal.
+          </li>
+        </ul>
+        <p className="no-print"><Link href="/projects/">See the lab and other projects</Link></p>
+      </section>
+
+      <section className="wrap section" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <p className={styles.education}>
+          <strong>B.E., Mechanical Engineering</strong>, 2011–2015. Datta Meghe Institute of Engineering, Technology and Research.
           Previously held AWS Certified Solutions Architect – Associate (2020–2023).
         </p>
       </section>
-    </article>
+    </div>
   );
 }

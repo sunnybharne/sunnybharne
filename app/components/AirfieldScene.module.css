@@ -1,0 +1,181 @@
+.palette {
+  --s-snow-far: #cfe1f1;
+  --s-snow-mid: #e4eff9;
+  --s-tarmac-far: #7d8fa3;
+  --s-tarmac-near: #3f4e62;
+  --s-shoulder: #a7bacd;
+  --s-taxiway: #b3c5d6;
+  --s-paint: #fff;
+  --s-cloud: #fff;
+  --s-cloud-base: #cfe4f6;
+  --s-hills: #a5c8e4;
+  --s-far-woods: #5f93b3;
+  --s-mid-woods: #2f6d78;
+  --s-tree: #165a58;
+  --s-tree-shade: #0a3a78;
+  --s-snow-cap: #fff;
+  --s-trunk: #4b3a33;
+  --s-tree-shadow: #b9d2e7;
+  --s-wall: #f4f9fe;
+  --s-wall-shade: #c3d5e6;
+  --s-roof: #3b5875;
+  --s-window: #5f93bd;
+  --s-cab: #2a6ea8;
+  --s-mullion: #dcebf8;
+  --s-pole: #4d6178;
+  --s-orange: #ff5a1f;
+  --s-sock: #fff;
+  --s-fuselage: #fff;
+  --s-metal: #a9c0d6;
+  --s-flap: #c9d9e8;
+  --s-engine: #dfeaf4;
+  --s-dark: #22384f;
+  --s-gear: #8298ae;
+  --s-lamp: #fff;
+  --s-green: #19b36b;
+  --s-approach: #ffb02e;
+  --s-stars: transparent;
+  --s-glow: 0;
+}
+
+:global([data-theme='dark']) .palette {
+  --s-snow-far: #2a4f7d;
+  --s-snow-mid: #183560;
+  --s-tarmac-far: #2c4160;
+  --s-tarmac-near: #0e1a2d;
+  --s-shoulder: #31486b;
+  --s-taxiway: #2b426a;
+  --s-paint: #c6d6e8;
+  --s-cloud: #2f629b;
+  --s-cloud-base: #234f84;
+  --s-hills: #22527f;
+  --s-far-woods: #163c66;
+  --s-mid-woods: #0d2b4b;
+  --s-tree: #0a2440;
+  --s-tree-shade: #010a18;
+  --s-snow-cap: #5f8fc0;
+  --s-trunk: #07182c;
+  --s-tree-shadow: #0d2342;
+  --s-wall: #46699a;
+  --s-wall-shade: #2f5080;
+  --s-roof: #132c4e;
+  --s-window: #ffd98a;
+  --s-cab: #ffe3a3;
+  --s-mullion: #b08a45;
+  --s-pole: #6d87a6;
+  --s-orange: #ef5a22;
+  --s-sock: #b9c9dc;
+  --s-fuselage: #c9d8ea;
+  --s-metal: #5f7da1;
+  --s-flap: #7f9aba;
+  --s-engine: #849dbc;
+  --s-dark: #0a1930;
+  --s-gear: #5b789b;
+  --s-lamp: #fff3cf;
+  --s-green: #38f09a;
+  --s-approach: #fff6dd;
+  --s-stars: #cfe2f7;
+  --s-glow: .6;
+}
+
+.scene {
+  composes: palette;
+  position: absolute;
+  bottom: -1px;
+  left: 67%;
+  display: block;
+  width: max(3060px, 140vw);
+  transform: translateX(-50%);
+}
+
+.snowFar { stop-color: var(--s-snow-far); }
+.snowMid { stop-color: var(--s-snow-mid); }
+.snowNear { stop-color: var(--page); }
+.tarmacFar { stop-color: var(--s-tarmac-far); }
+.tarmacNear { stop-color: var(--s-tarmac-near); }
+
+.cloud { fill: var(--s-cloud); }
+.cloudBase { fill: var(--s-cloud-base); }
+.hills { fill: var(--s-hills); }
+.farWoods { fill: var(--s-far-woods); }
+.midWoods { fill: var(--s-mid-woods); }
+
+.tree { fill: var(--s-tree); }
+.treeShade { fill: var(--s-tree-shade); opacity: .28; }
+.snowCap { fill: var(--s-snow-cap); }
+.trunk { fill: var(--s-trunk); }
+.treeShadow { fill: var(--s-tree-shadow); }
+
+.shoulder { fill: var(--s-shoulder); }
+.taxiway { fill: var(--s-taxiway); }
+.paint { fill: var(--s-paint); }
+
+.wall { fill: var(--s-wall); }
+.wallShade { fill: var(--s-wall-shade); }
+.roof { fill: var(--s-roof); }
+.window { fill: var(--s-window); }
+.cab { fill: var(--s-cab); }
+.mullion { fill: none; stroke: var(--s-mullion); stroke-width: .5; }
+.mast { fill: none; stroke: var(--s-roof); stroke-width: .8; }
+:global([data-theme='dark']) .mast { stroke: var(--s-pole); }
+
+.pole { fill: none; stroke: var(--s-pole); stroke-width: 3; }
+.orange { fill: var(--s-orange); }
+.sock { fill: var(--s-sock); }
+
+.fuselage { fill: var(--s-fuselage); }
+.metal { fill: var(--s-metal); }
+.flap { fill: var(--s-flap); }
+.dark { fill: var(--s-dark); }
+.gear { fill: none; stroke: var(--s-gear); stroke-width: 4; }
+.engine { fill: none; stroke: var(--s-engine); stroke-width: 25; stroke-linecap: round; }
+.exhaust { fill: none; stroke: var(--s-dark); stroke-width: 16; stroke-linecap: round; }
+
+.stars,
+.lamp,
+.greenLamp,
+.approachLamp,
+.whiteLamp,
+.redLamp,
+.glow {
+  fill: none;
+  stroke-linecap: round;
+}
+.stars { stroke: var(--s-stars); }
+.lamp { stroke: var(--s-lamp); }
+.greenLamp { stroke: var(--s-green); }
+.approachLamp { stroke: var(--s-approach); }
+.whiteLamp { stroke: #fff; }
+.redLamp { stroke: #ff2d20; }
+.papiBox { fill: var(--s-roof); }
+.redLight { fill: #ff3b2f; }
+.greenLight { fill: #23d160; }
+.whiteLight { fill: #fff; }
+
+/* Lights only glow at night. */
+.glow { opacity: var(--s-glow); filter: blur(4px); }
+.glowWarm { stroke: #ffe2a0; }
+.glowGreen { stroke: #38f09a; }
+.glowRed { stroke: #ff4a3a; }
+
+/* The low horizon behind subpage titles */
+.skyline {
+  composes: palette;
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  display: block;
+  width: 3600px;
+  height: 150px;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1000px) {
+  .scene { left: 50%; width: 2340px; }
+  .skyline { width: 2640px; height: 110px; }
+}
+@media (max-width: 700px) {
+  .windsock { display: none; }
+  /* Bring the landmark back into view on narrow screens. */
+  .skyline { left: calc(50% - 160px); }
+}

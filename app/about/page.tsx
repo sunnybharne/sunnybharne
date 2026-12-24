@@ -1,88 +1,65 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import Band from '@/app/components/Band';
+import { pageMetadata } from '@/lib/metadata';
+import styles from './about.module.css';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'About',
-  description:
-    'Sunny Bharne is a Senior Azure Platform Engineer in Helsinki with 11+ years in banking and financial services.',
-  alternates: { canonical: '/about/' },
-  openGraph: {
-    title: 'About — Sunny Bharne',
-    description:
-      'Sunny Bharne is a Senior Azure Platform Engineer in Helsinki with 11+ years in banking and financial services.',
-    url: '/about/',
-  },
-};
+  description: 'Sunny Bharne is a Senior Azure Developer in Helsinki with more than eleven years in banking and financial services.',
+  path: '/about/',
+});
 
-const coreStack = [
-  'Azure Landing Zones',
-  'Terraform & AzAPI',
-  'Bicep',
-  'Azure Policy',
-  'Machine Configuration / DSC',
-  'Entra ID & RBAC',
-  'Azure DevOps',
-  'GitHub Actions & OIDC',
-  'Backstage IDP',
-  'Pester',
-  'AWS CDK & Control Tower',
-  'C# / .NET',
-  'Python',
-  'TypeScript',
+const stack = [
+  ['Azure', 'Landing zones, Azure Policy, Machine Configuration and DSC, Entra ID and RBAC'],
+  ['Infrastructure as code', 'Terraform, AzAPI, Bicep, AWS CDK and Control Tower'],
+  ['Delivery', 'Azure DevOps, GitHub Actions with OIDC, Backstage, Pester'],
+  ['Languages', 'C# and .NET, Python, TypeScript, PowerShell'],
 ];
 
 export default function AboutPage() {
   return (
-    <article className="page-shell">
-      <header className="page-heading">
-        <h1>Sunny Bharne</h1>
-        <p className="page-intro">Senior Azure Platform Engineer in Helsinki · 11+ years in financial services.</p>
-      </header>
-
-      <div className="prose-copy">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/profile.jpg"
-          alt="Sunny Bharne"
-          width={144}
-          height={144}
-          className="about-portrait"
-        />
-        <p>
-          <strong>Now:</strong> Senior Azure Developer at OP Financial Group. I build Terraform and Bicep landing zones,
-          roll out Azure Policy in stages through SAFe and ServiceNow, run self-hosted pipelines, and test infrastructure
-          with Pester and Terraform.
-        </p>
-        <p>
-          <strong>Previously:</strong> Led three QA and DevOps teams across 50 AWS pipelines (CDK, Control Tower,
-          CloudWatch, Splunk) and built Java and Selenium test frameworks in banking.
-        </p>
-        <p>
-          <strong>Outside work:</strong> Maintaining a personal <Link href="/projects/">5-subscription Azure Landing Zone
-          &amp; AI lab</Link> (Terraform, AzAPI, DSC baselines, Backstage portal),{' '}
-          <a href="https://github.com/sunnybharne/robotframework-azureprobe">AzureProbe</a>, and{' '}
-          <a href="https://github.com/sunnybharne/nvim">Neovim</a> tooling.
-        </p>
+    <>
+      <Band landmark="windsock" title="About me">
+        <p className="lead">I’m Sunny Bharne, a Senior Azure Developer in Helsinki.</p>
+      </Band>
+      <div className={`wrap section ${styles.about}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as they are */}
+        <img src="/profile.jpg" alt="Sunny at a desk with a wall of monitors, filming with a phone on a gimbal" width={800} height={800} />
+        <div className={styles.text}>
+          <p className="lead">
+            I work at OP Financial Group. I build landing zones in Terraform and Bicep, roll out Azure Policy in stages
+            through SAFe and ServiceNow, run self-hosted pipelines, and test infrastructure with Pester and Terraform.
+          </p>
+          <p>
+            Before that I led three QA and DevOps teams across 50 AWS pipelines, using CDK, Control Tower, CloudWatch and
+            Splunk. I started out building Java and Selenium test frameworks for banks. In all it is more than eleven years
+            in financial services.
+          </p>
+          <p>
+            Outside work I keep a <Link href="/projects/">five-subscription Azure landing zone and AI lab</Link>, maintain{' '}
+            <a href="https://github.com/sunnybharne/robotframework-azureprobe">AzureProbe</a>, look after my{' '}
+            <a href="https://github.com/sunnybharne/nvim">Neovim setup</a> and make{' '}
+            <a href="https://www.youtube.com/@sunnybharne" rel="me">YouTube videos</a> about Azure, coding agents and
+            developer tools.
+          </p>
+          <div className="link-row">
+            <Link className="button" href="/resume/">Read my resume</Link>
+            <a href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
+            <a href="https://github.com/sunnybharne">GitHub</a>
+          </div>
+        </div>
       </div>
-
-      <section className="page-section prose-copy" aria-labelledby="stack-heading">
-        <h2 id="stack-heading">Core stack</h2>
-        <ul className="stack-chips">
-          {coreStack.map((item) => (
-            <li key={item}>{item}</li>
+      <section className="wrap" aria-labelledby="stack-title">
+        <h2 id="stack-title">What I use</h2>
+        <dl className={styles.stack}>
+          {stack.map(([area, tools]) => (
+            <div key={area}>
+              <dt>{area}</dt>
+              <dd>{tools}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
-
-      <section className="page-section prose-copy">
-        <nav aria-label="Sunny's profiles and contact" className="project-links">
-          <Link className="text-link" href="/resume/">Full resume &amp; capabilities</Link>
-          <a className="text-link" href="https://github.com/sunnybharne">GitHub</a>
-          <a className="text-link" href="https://www.linkedin.com/in/sunnybharne/">LinkedIn</a>
-          <a className="text-link" href="https://www.youtube.com/@sunnybharne" rel="me">YouTube</a>
-          <a className="text-link" href="mailto:sunny.bharne@outlook.com">Email</a>
-        </nav>
-      </section>
-    </article>
+    </>
   );
 }

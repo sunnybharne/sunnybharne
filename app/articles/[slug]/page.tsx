@@ -2,26 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleContents from '@/app/components/ArticleContents';
+import ArticleList from '@/app/components/ArticleList';
+import Band from '@/app/components/Band';
 import ArticleFlow from '@/app/components/article-flow/ArticleFlow';
+import { introDiagramIdForSlug, splitArticleHtml } from '@/lib/article-flow';
 import { getArticles } from '@/lib/articles';
-import {
-  introDiagramIdForSlug,
-  splitArticleHtml,
-} from '@/lib/article-flow';
-import {
-  formatLearningDate,
-  getLearningLogBySlug,
-  type LearningLog,
-} from '@/lib/learning';
-import { formatPostDate, getPostBySlug, type Post } from '@/lib/posts';
+import { formatLearningDate, getLearningLogBySlug } from '@/lib/learning';
+import { pageMetadata } from '@/lib/metadata';
+import { getPostBySlug } from '@/lib/posts';
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-type UnifiedArticle =
-  | { kind: 'note'; article: LearningLog }
-  | { kind: 'article'; article: Post };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -29,33 +19,31 @@ export async function generateStaticParams() {
   return (await getArticles()).map(({ slug }) => ({ slug }));
 }
 
-async function getArticle(slug: string): Promise<UnifiedArticle | null> {
+async function getArticle(slug: string) {
   const note = await getLearningLogBySlug(slug, { includeDrafts: false });
-  if (note) return { kind: 'note', article: note };
-
+  if (note) {
+    const sources = [
+      ...(note.resourceUrl ? [{ url: note.resourceUrl, title: note.resourceTitle ?? note.provider ?? note.resourceUrl }] : []),
+      ...note.evidence,
+    ];
+    return { ...note, updated: undefined, sources };
+  }
   const post = await getPostBySlug(slug, { includeDrafts: false });
-  return post ? { kind: 'article', article: post } : null;
+  return post ? { ...post, sources: [] } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const result = await getArticle(slug);
-  if (!result) return {};
-
-  const { article } = result;
-  const updated = result.kind === 'article' ? result.article.updated : undefined;
-
+  const article = await getArticle(slug);
+  if (!article) return {};
+  const page = pageMetadata({ title: article.title, description: article.description, path: `/articles/${slug}/` });
   return {
-    title: article.title,
-    description: article.description,
-    alternates: { canonical: `/articles/${slug}/` },
+    ...page,
     openGraph: {
+      ...page.openGraph,
       type: 'article',
-      title: article.title,
-      description: article.description,
-      url: `/articles/${slug}/`,
       publishedTime: `${article.date}T00:00:00Z`,
-      modifiedTime: updated ? `${updated}T00:00:00Z` : undefined,
+      modifiedTime: article.updated ? `${article.updated}T00:00:00Z` : undefined,
       tags: article.tags,
     },
   };
@@ -63,98 +51,57 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
-  const result = await getArticle(slug);
-  if (!result) notFound();
+  const article = await getArticle(slug);
+  if (!article) notFound();
 
-  const { article } = result;
-  const note = result.kind === 'note' ? result.article : null;
-  const post = result.kind === 'article' ? result.article : null;
+  const shared = (tags: string[]) => tags.filter((tag) => article.tags.includes(tag)).length;
   const related = (await getArticles())
     .filter((item) => item.slug !== slug)
-    .sort((a, b) => {
-      const overlap = (tags: string[]) =>
-        tags.filter((tag) => article.tags.includes(tag)).length;
-      return overlap(b.tags) - overlap(a.tags);
-    })
+    .sort((a, b) => shared(b.tags) - shared(a.tags))
     .slice(0, 2);
-  const formattedDate = result.kind === 'note'
-    ? formatLearningDate(article.date)
-    : formatPostDate(article.date);
   const introDiagramId = introDiagramIdForSlug(slug);
 
   return (
-    <article className={`article-shell${['asc-default-policy-guide', 'azure-windows-baseline', 'logic-apps-pricing'].includes(slug) ? ' learning-policy-guide' : ''}`}>
-      <Link href="/articles/" className="article-backlink">← All articles</Link>
+    <article>
+      <Band landmark="tower" title={article.title}>
+        <p className="lead">{article.description}</p>
+        <p className="band-meta">
+          <time dateTime={article.date}>{formatLearningDate(article.date)}</time>, {article.readingTimeMinutes} min read
+          {article.updated ? <>, updated <time dateTime={article.updated}>{formatLearningDate(article.updated)}</time></> : null}
+        </p>
+      </Band>
 
-      <header className="article-header">
-        <div className="article-meta">
-          <time dateTime={article.date}>{formattedDate}</time>
-          <span aria-hidden="true">·</span>
-          <span>{article.readingTimeMinutes} min read</span>
-          {post?.updated ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>Updated {formatPostDate(post.updated)}</span>
-            </>
-          ) : null}
+      <div className="wrap article-layout">
+        <div className="article-main">
+          <ArticleContents headings={article.headings} place="above" />
+          {introDiagramId ? <ArticleFlow diagramId={introDiagramId} /> : null}
+          {splitArticleHtml(article.contentHtml).map((segment, index) => (
+            segment.type === 'diagram'
+              ? <ArticleFlow diagramId={segment.id} key={`${segment.id}-${index}`} />
+              : <div className="post-content" dangerouslySetInnerHTML={{ __html: segment.html }} key={`html-${index}`} />
+          ))}
         </div>
-        <h1 className="article-title">{article.title}</h1>
-        <p className="article-deck">{article.description}</p>
-      </header>
-
-      <div className="article-layout">
-        <ArticleContents headings={article.headings} />
-        {introDiagramId ? <ArticleFlow diagramId={introDiagramId} /> : null}
-        {splitArticleHtml(article.contentHtml).map((segment, index) => (
-          segment.type === 'diagram' ? (
-            <ArticleFlow diagramId={segment.id} key={`${segment.id}-${index}`} />
-          ) : (
-            <div
-              className="article-body post-content"
-              dangerouslySetInnerHTML={{ __html: segment.html }}
-              key={`html-${index}`}
-            />
-          )
-        ))}
+        <ArticleContents headings={article.headings} place="beside" />
       </div>
 
-      <footer className="article-footer">
-        {note && (note.resourceUrl || note.evidence.length > 0) ? (
-          <section className="article-references" aria-labelledby="article-references-heading">
-            <h2 id="article-references-heading">Sources and further reading</h2>
-            <ul>
-              {note.resourceUrl ? (
-                <li>
-                  <a href={note.resourceUrl}>
-                    {note.resourceTitle ?? note.provider}
-                    <span aria-hidden="true"> ↗</span>
-                  </a>
-                </li>
-              ) : null}
-              {note.evidence.map((item) => (
-                <li key={item.url}>
-                  <a href={item.url}>{item.title}<span aria-hidden="true"> ↗</span></a>
-                </li>
-              ))}
-            </ul>
+      <footer className="article-end">
+        <div className="wrap">
+          {article.sources.length > 0 ? (
+            <section aria-labelledby="sources-title">
+              <h2 id="sources-title">Sources and further reading</h2>
+              <ul className="source-list">
+                {article.sources.map(({ url, title }) => <li key={url}><a href={url}>{title}</a></li>)}
+              </ul>
+            </section>
+          ) : null}
+          <section aria-labelledby="related-title">
+            <div className="section-head">
+              <h2 id="related-title">Read next</h2>
+              <Link href="/articles/">All articles</Link>
+            </div>
+            <ArticleList articles={related} heading="h3" />
           </section>
-        ) : null}
-
-        {related.length > 0 ? (
-          <section className="related-articles" aria-labelledby="related-articles-heading">
-            <h2 id="related-articles-heading">Read next</h2>
-            <ul>
-              {related.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.title}</Link>
-                  <p>{item.description}</p>
-                  <span className="article-meta">{item.readingTimeMinutes} min read</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-        <Link href="/articles/" className="article-backlink">Browse all articles →</Link>
+        </div>
       </footer>
     </article>
   );

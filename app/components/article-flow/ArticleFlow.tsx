@@ -36,6 +36,8 @@ type FlowCardNode = Node<{ entry: FlowNode; inspect: (id: string) => void }, 'ar
 type FlowCardEdge = Edge<{
   link: FlowLink;
   inspect: (id: string) => void;
+  /** Moves the label down when another path has its label on the same spot. */
+  labelOffset: number;
 }, 'articleLink'>;
 
 const positions = [Position.Top, Position.Right, Position.Bottom, Position.Left];
@@ -129,9 +131,10 @@ function ArticleLinkLine(props: EdgeProps<FlowCardEdge>) {
           aria-label={`Inspect ${data.link.label}`}
           aria-pressed={props.selected}
           className={`${styles.edgeLabel} nodrag nopan`}
+          data-across={props.sourcePosition === Position.Left || props.sourcePosition === Position.Right || undefined}
           data-status={identityLink ? 'identity' : connected ? 'connected' : 'disconnected'}
           onClick={() => data.inspect(data.link.id)}
-          style={{ transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)` }}
+          style={{ transform: `translate(-50%, -50%) translate(${labelX}px,${labelY + data.labelOffset}px)` }}
           type="button"
         >
           <span />
@@ -141,6 +144,9 @@ function ArticleLinkLine(props: EdgeProps<FlowCardEdge>) {
     </>
   );
 }
+
+// The bottom strip is left free for the zoom buttons.
+const FIT = { padding: { top: '20px', x: '20px', bottom: '56px' } } as const;
 
 const nodeTypes = { article: ArticleCard };
 const edgeTypes = { articleLink: ArticleLinkLine };
@@ -162,7 +168,7 @@ function FitToDiagram() {
   const { fitView } = useReactFlow();
   useEffect(() => {
     if (!initialized) return;
-    void fitView({ padding: 0.1 });
+    void fitView(FIT);
   }, [initialized, fitView]);
   return null;
 }
@@ -178,6 +184,19 @@ function linkHandles(source: FlowCardNode | undefined, target: FlowCardNode | un
   return dy >= 0
     ? { sourceHandle: 'source-bottom', targetHandle: 'target-top' }
     : { sourceHandle: 'source-top', targetHandle: 'target-bottom' };
+}
+
+function labelOffsets(diagram: ArticleDiagram) {
+  const at = new Map(diagram.nodes.map((item) => [item.id, item]));
+  const taken = new Map<string, number>();
+  return diagram.links.map((item) => {
+    const from = at.get(item.source);
+    const to = at.get(item.target);
+    const spot = `${(from?.x ?? 0) + (to?.x ?? 0)}:${(from?.y ?? 0) + (to?.y ?? 0)}`;
+    const before = taken.get(spot) ?? 0;
+    taken.set(spot, before + 1);
+    return before * 34;
+  });
 }
 
 function NodeDetails({ entry }: { entry: FlowNode }) {
@@ -253,12 +272,13 @@ function DiagramMap({ diagram }: { diagram: ArticleDiagram }) {
     })),
     [nodes, selection],
   );
-  const edges: FlowCardEdge[] = useMemo(() => diagram.links.map((item) => ({
+  const offsets = useMemo(() => labelOffsets(diagram), [diagram]);
+  const edges: FlowCardEdge[] = useMemo(() => diagram.links.map((item, index) => ({
     id: item.id,
     source: item.source,
     target: item.target,
     type: 'articleLink',
-    data: { link: item, inspect: inspectLink },
+    data: { link: item, inspect: inspectLink, labelOffset: offsets[index] },
     ariaLabel: `${diagram.nodes.find((node) => node.id === item.source)?.name} to ${diagram.nodes.find((node) => node.id === item.target)?.name}, ${item.label}`,
     selected: selection.kind === 'link' && selection.id === item.id,
     ...linkHandles(
@@ -267,7 +287,7 @@ function DiagramMap({ diagram }: { diagram: ArticleDiagram }) {
     ),
     focusable: false,
     deletable: false,
-  })), [diagram, inspectLink, nodes, selection]);
+  })), [diagram, inspectLink, nodes, offsets, selection]);
   const selectedNode = selection.kind === 'node'
     ? diagram.nodes.find((item) => item.id === selection.id)
     : undefined;
@@ -286,12 +306,13 @@ function DiagramMap({ diagram }: { diagram: ArticleDiagram }) {
           </span>
         ))}
         <div className={styles.mapActions}>
-          <button className={styles.fitButton} onClick={() => void flow.fitView({ padding: 0.1 })} type="button">
+          <span>Drag to pan · Pinch to zoom</span>
+          <button className={styles.fitButton} onClick={() => void flow.fitView(FIT)} type="button">
             Fit view
           </button>
         </div>
       </div>
-      <div className={styles.canvas}>
+      <div className={styles.canvas} data-rows={new Set(diagram.nodes.map((item) => item.y)).size}>
         <ReactFlow<FlowCardNode, FlowCardEdge>
           nodes={visibleNodes}
           edges={edges}
@@ -301,20 +322,21 @@ function DiagramMap({ diagram }: { diagram: ArticleDiagram }) {
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
           fitView
-          fitViewOptions={{ padding: 0.1 }}
-          minZoom={0.45}
+          fitViewOptions={FIT}
+          minZoom={0.25}
           maxZoom={1.8}
           nodesConnectable={false}
           edgesReconnectable={false}
           deleteKeyCode={null}
           zoomOnDoubleClick={false}
+          zoomOnScroll={false}
+          preventScrolling={false}
           aria-label={diagram.ariaLabel}
         >
           <FitToDiagram />
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="var(--canvas-dot, var(--border))" />
-          <Controls position="bottom-left" showInteractive={false} />
+          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="var(--border)" />
+          <Controls orientation="horizontal" position="bottom-left" showInteractive={false} />
         </ReactFlow>
-        <span className={styles.canvasHint}>Drag to pan · Scroll to zoom</span>
       </div>
       <p className={styles.mapNote}>{diagram.note}</p>
       <section aria-label="Diagram details" className={styles.inspector} ref={inspectorRef}>
