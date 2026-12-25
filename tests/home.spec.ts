@@ -37,9 +37,29 @@ function watch(page: Page) {
   return errors;
 }
 
+const moving = (page: Page) => page.evaluate(() => document.getAnimations().length);
+
 async function expectStillAndFitting(page: Page, width: number) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  // Only the usage page moves, and only for a moment.
+  if (page.url().endsWith('/usage/')) await expect.poll(() => moving(page)).toBe(0);
+  else expect(await moving(page)).toBe(0);
+}
+
+/** How far the tallest bar comes up above the baseline, as a share of the chart. */
+const tallest = (chart: Locator) => chart.evaluate((node) => {
+  const { bottom, height } = node.getBoundingClientRect();
+  return Math.max(...[...node.querySelectorAll('[class*=stack]')].map((bar) => (bottom - bar.getBoundingClientRect().top) / height));
+});
+
+/** The same share, straight from the ledger. */
+function tallestInLedger(unit: 'week' | 'day', top: number) {
+  const costs = new Map<number, number>();
+  for (const { date, costUsd } of days) {
+    const start = unit === 'week' ? monday(date) : Date.parse(date);
+    costs.set(start, (costs.get(start) ?? 0) + costUsd);
+  }
+  return Math.max(...costs.values()) / top;
 }
 
 test('homepage is still and needs no WebGL', async ({ page }) => {
@@ -59,7 +79,7 @@ test('homepage is still and needs no WebGL', async ({ page }) => {
   const articles = await page.locator('#articles-title').boundingBox();
   expect(usage!.y).toBeLessThan(articles!.y);
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  expect(await moving(page)).toBe(0);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByText('Articles').click();
   await expect(page).toHaveURL(/\/articles\/$/);
   await page.getByRole('link', { name: 'Sunny Bharne', exact: true }).click();
@@ -101,7 +121,7 @@ test('usage page adds up to the ledger', async ({ page }) => {
   await page.getByText('How I count').click();
   await expect(page.getByText(/^Last update: Computer 1 on /)).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/NaN|undefined|Infinity/);
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await expect.poll(() => moving(page)).toBe(0);
   expect(errors).toEqual([]);
 });
 
@@ -134,6 +154,58 @@ test('usage page reads out each week, day and tool', async ({ page }) => {
     await page.keyboard.press('ArrowLeft');
     await expect(read(chart)).toHaveText(`${used} ${used === 1 ? 'day' : 'days'}`);
   }
+});
+
+test('usage page grows its bars on screen, opens weeks up into days and folds them back', async ({ page }) => {
+  const errors = watch(page);
+  await page.goto('/usage/');
+  const weeks = page.getByRole('group', { name: /^Cost per week/ });
+  const daily = page.getByRole('group', { name: /^Cost per day/ });
+  const top = async () => Number((await page.locator('section').first().locator('[class*=gridline] span').last().innerText()).replace(/[$,]/g, ''));
+  // Further down the page, the bars wait below the baseline.
+  await expect.poll(() => tallest(weeks)).toBeLessThan(0);
+  await weeks.scrollIntoViewIfNeeded();
+  await expect.poll(() => tallest(weeks)).toBeCloseTo(tallestInLedger('week', await top()), 2);
+  await expect.poll(() => moving(page)).toBe(0);
+
+  await page.getByRole('button', { name: 'Days', exact: true }).click();
+  await expect.poll(() => moving(page)).toBe(0);
+  expect(await tallest(daily)).toBeCloseTo(tallestInLedger('day', await top()), 2);
+
+  await page.getByRole('button', { name: 'Weeks', exact: true }).click();
+  await expect(weeks).toBeVisible();
+  await expect.poll(() => moving(page)).toBe(0);
+  expect(await tallest(weeks)).toBeCloseTo(tallestInLedger('week', await top()), 2);
+
+  // A change of mind halfway
+  await page.getByRole('button', { name: 'Days', exact: true }).click();
+  await page.getByRole('button', { name: 'Weeks', exact: true }).click();
+  await page.getByRole('button', { name: 'Days', exact: true }).click();
+  await expect.poll(() => moving(page)).toBe(0);
+  await expect(daily).toBeVisible();
+  await expect(weeks).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('usage page stays still for visitors who prefer less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/usage/');
+  for (const [button, unit] of [['Weeks', 'week'], ['Days', 'day'], ['Weeks', 'week']]) {
+    await page.getByRole('button', { name: button, exact: true }).click();
+    const chart = page.getByRole('group', { name: new RegExp(`^Cost per ${unit}`) });
+    await expect(chart).toBeAttached();
+    expect(await tallest(chart)).toBeGreaterThan(0.5);
+    expect(await moving(page)).toBe(0);
+  }
+});
+
+test('usage page shows its numbers and bars without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/usage/');
+  await expect(page.locator('main header p')).toContainText(usd(ledger.totals.costUsd, 0));
+  await expect.poll(() => tallest(page.getByRole('group', { name: /^Cost per week/ }))).toBeGreaterThan(0.5);
+  await context.close();
 });
 
 for (const width of [320, 390, 768, 1280]) {

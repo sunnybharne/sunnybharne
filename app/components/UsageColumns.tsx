@@ -1,21 +1,51 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { inDays, money, providers, ticks, total, type Bucket } from '@/lib/usage';
 import styles from './Usage.module.css';
 
 const swatches = [styles.codex, styles.antigravity, styles.claude];
+const percent = (share: number) => `${share * 100}%`;
 
 export function Swatch({ provider }: { provider: number }) {
   return <span className={`${styles.swatch} ${swatches[provider]}`} aria-hidden="true" />;
 }
 
+/** Where a day's bar comes from: how high its week's bar is, how many columns away, and which part of it, from -0.5 to 0.5. */
+export type Start = { height: number; away: number; place: number };
+type Props = {
+  buckets: Bucket[];
+  label: string;
+  stacked?: boolean;
+  tool?: number;
+  /** How the bars move on the usage page. By default they grow, once half of the chart is on screen. */
+  bars?: 'opening' | 'folding' | 'still';
+  from?: Start[];
+};
+
 /**
  * One column per bucket, as high as its cost. `stacked` gives each tool its own colour.
  * With `tool`, a small chart of the days a week that one tool was used.
  */
-export default function UsageColumns({ buckets, label, stacked, tool }: { buckets: Bucket[]; label: string; stacked?: boolean; tool?: number }) {
+export default function UsageColumns({ buckets, label, stacked, tool, bars, from }: Props) {
   const [active, setActive] = useState<number | null>(null);
+  const [growth, setGrowth] = useState<'waiting' | 'growing'>();
+  const chart = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = chart.current!;
+    const [first] = node.getAnimations({ subtree: true });
+    const moving = !first || first.effect!.getComputedTiming().progress! > 0;
+    // Never take back bars that a visitor has already seen, as after a slow start.
+    if (bars || (moving && node.getBoundingClientRect().top < window.innerHeight)) return;
+    const observer = new IntersectionObserver(([{ intersectionRatio }]) => {
+      if (intersectionRatio < 0.5) return setGrowth('waiting');
+      setGrowth((now) => now && 'growing');
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [bars]);
+
   const small = tool !== undefined;
   const heights = buckets.map(({ values, days }) => (small ? days[tool] : total(values)));
   const read = (value: number, digits = 0) => (small ? inDays(value) : money(value, digits));
@@ -33,7 +63,7 @@ export default function UsageColumns({ buckets, label, stacked, tool }: { bucket
   const beside = (share: number) => `clamp(0px, ${share}% + 18px, 100% - 220px)`;
 
   return (
-    <div className={styles.chart} data-small={small || undefined}>
+    <div className={styles.chart} ref={chart} data-small={small || undefined} data-bars={bars ?? growth}>
       <div className={styles.plot}>
         {lines.map((line) => (
           <div className={styles.gridline} key={line} style={{ bottom: `${(line / top) * 100}%` }}>
@@ -61,17 +91,24 @@ export default function UsageColumns({ buckets, label, stacked, tool }: { bucket
           }}
         >
           {buckets.map((bucket, i) => (
-            <div className={styles.column} key={bucket.key} data-active={i === active || undefined}>
-              {heights[i] > 0 ? (
-                <div className={styles.bar} style={{ height: `${(heights[i] / top) * 100}%` }}>
-                  {!small && (buckets.length <= 8 || heights[i] === max) ? <span className={styles.value}>{read(heights[i])}</span> : null}
-                  <div className={styles.stack} data-thin={heights[i] / top < 0.03 || undefined}>
-                    {stacked ? bucket.values.map((value, provider) => (value > 0 ? (
-                      <i className={swatches[provider]} key={providers[provider]} style={{ flexGrow: value / heights[i] }} />
-                    ) : null)).reverse() : null}
-                  </div>
+            <div
+              className={styles.column}
+              key={bucket.key}
+              data-active={i === active || undefined}
+              style={{
+                '--height': percent(heights[i] ? Math.max(heights[i] / top, 0.008) : -0.01),
+                '--order': i / last,
+                ...(from ? { '--from': percent(from[i].height), '--away': from[i].away, '--place': from[i].place } : null),
+              } as CSSProperties}
+            >
+              <div className={styles.bar}>
+                {!small && heights[i] > 0 && (buckets.length <= 8 || heights[i] === max) ? <span className={styles.value}>{read(heights[i])}</span> : null}
+                <div className={styles.stack} data-thin={heights[i] / top < 0.03 || undefined}>
+                  {stacked ? bucket.values.map((value, provider) => (value > 0 ? (
+                    <i className={swatches[provider]} key={providers[provider]} style={{ flexGrow: value / heights[i] }} />
+                  ) : null)).reverse() : null}
                 </div>
-              ) : null}
+              </div>
             </div>
           ))}
           {shown && active !== null ? (
