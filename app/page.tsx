@@ -26,7 +26,7 @@ export default async function HomePage() {
         <div>
           <h1>Hi, I’m Sunny.</h1>
           <p className="lead">
-            I help build the <b>cloud</b> that a <b>bank in Helsinki</b> runs its apps on. After work, I make{' '}
+            I’m an <b>Azure developer</b> in <b>Helsinki</b>. After work, I make{' '}
             <b>YouTube videos</b> about AI and coding.
           </p>
           <div className="buttons">
