@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T09:24:41.571Z",
-  "scopeNote": "Local telemetry across Codex, Claude, and Antigravity",
+  "updatedAt": "2026-12-25T09:25:49.905Z",
+  "scopeNote": "Local telemetry across Codex, Claude, and Antigravity (2 machines)",
   "window": {
     "start": "2025-12-28",
     "end": "2026-12-25",
     "weeks": 52
   },
-  "machines": 1,
+  "machines": 2,
   "totals": {
-    "totalTokens": 15806988320,
-    "inputUncached": 575593550,
-    "inputCached": 15114693752,
+    "totalTokens": 18483698756,
+    "inputUncached": 621594513,
+    "inputCached": 17738168809,
     "cacheWrite": 39056776,
-    "outputTokens": 77644242,
-    "thinkingTokens": 31428727,
-    "cacheHitRatePct": 96.09,
-    "apiCalls": 102834,
-    "sessions": 1927,
-    "activeDays": 107,
+    "outputTokens": 84878658,
+    "thinkingTokens": 33846315,
+    "cacheHitRatePct": 96.41,
+    "apiCalls": 122993,
+    "sessions": 2255,
+    "activeDays": 117,
     "longestStreakDays": 24,
     "currentStreakDays": 13,
     "peakDay": {
@@ -34,16 +34,16 @@
     "codex": {
       "label": "Codex",
       "modelFamily": "GPT",
-      "totalTokens": 9309038548,
-      "inputUncached": 214534399,
-      "inputCached": 9069155426,
+      "totalTokens": 11936709313,
+      "inputUncached": 258046911,
+      "inputCached": 11646308194,
       "cacheWrite": 0,
-      "outputTokens": 25348723,
-      "thinkingTokens": 8884259,
-      "cacheHitRatePct": 97.69,
-      "apiCalls": 68438,
-      "sessions": 1012,
-      "activeDays": 99,
+      "outputTokens": 32354208,
+      "thinkingTokens": 11178017,
+      "cacheHitRatePct": 97.83,
+      "apiCalls": 88317,
+      "sessions": 1334,
+      "activeDays": 108,
       "longestStreakDays": 24,
       "currentStreakDays": 0,
       "peakDay": {
@@ -76,16 +76,16 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 5145649121,
-      "inputUncached": 361039108,
-      "inputCached": 4743397210,
+      "totalTokens": 5194688792,
+      "inputUncached": 363527559,
+      "inputCached": 4789719499,
       "cacheWrite": 0,
-      "outputTokens": 41212803,
-      "thinkingTokens": 16692259,
-      "cacheHitRatePct": 92.93,
-      "apiCalls": 28152,
-      "sessions": 843,
-      "activeDays": 14,
+      "outputTokens": 41441734,
+      "thinkingTokens": 16816089,
+      "cacheHitRatePct": 92.95,
+      "apiCalls": 28432,
+      "sessions": 849,
+      "activeDays": 15,
       "longestStreakDays": 13,
       "currentStreakDays": 13,
       "peakDay": {
@@ -683,48 +683,102 @@
     },
     {
       "date": "2026-10-19",
-      "total": 132700,
-      "codex": 132700,
+      "total": 45572701,
+      "codex": 45572701,
       "claude": 0,
       "antigravity": 0,
-      "calls": 4,
-      "output": 132
+      "calls": 341,
+      "output": 116516
     },
     {
       "date": "2026-10-20",
-      "total": 3123919,
-      "codex": 3123919,
+      "total": 46319597,
+      "codex": 46319597,
       "claude": 0,
       "antigravity": 0,
-      "calls": 46,
-      "output": 4216
+      "calls": 464,
+      "output": 150756
+    },
+    {
+      "date": "2026-10-21",
+      "total": 36134978,
+      "codex": 36134978,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 369,
+      "output": 154984
     },
     {
       "date": "2026-10-22",
-      "total": 136764,
-      "codex": 136764,
+      "total": 24230467,
+      "codex": 24230467,
       "claude": 0,
       "antigravity": 0,
-      "calls": 4,
-      "output": 628
+      "calls": 214,
+      "output": 86588
+    },
+    {
+      "date": "2026-10-23",
+      "total": 16649022,
+      "codex": 16649022,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 100,
+      "output": 86031
+    },
+    {
+      "date": "2026-10-25",
+      "total": 123890120,
+      "codex": 123890120,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 721,
+      "output": 398711
+    },
+    {
+      "date": "2026-10-26",
+      "total": 119316906,
+      "codex": 119316906,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 1042,
+      "output": 602194
+    },
+    {
+      "date": "2026-10-28",
+      "total": 13721601,
+      "codex": 13721601,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 122,
+      "output": 77197
     },
     {
       "date": "2026-10-29",
-      "total": 260291,
-      "codex": 260291,
+      "total": 4576024,
+      "codex": 4576024,
       "claude": 0,
       "antigravity": 0,
-      "calls": 5,
-      "output": 377
+      "calls": 42,
+      "output": 17436
+    },
+    {
+      "date": "2026-10-31",
+      "total": 90085352,
+      "codex": 90085352,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 725,
+      "output": 274999
     },
     {
       "date": "2026-11-01",
-      "total": 46967484,
-      "codex": 46967484,
+      "total": 48210691,
+      "codex": 48210691,
       "claude": 0,
       "antigravity": 0,
-      "calls": 373,
-      "output": 166121
+      "calls": 410,
+      "output": 185497
     },
     {
       "date": "2026-11-04",
@@ -764,57 +818,84 @@
     },
     {
       "date": "2026-11-12",
-      "total": 87401230,
-      "codex": 87401230,
+      "total": 274562622,
+      "codex": 274562622,
       "claude": 0,
       "antigravity": 0,
-      "calls": 581,
-      "output": 192706
+      "calls": 2358,
+      "output": 884695
     },
     {
       "date": "2026-11-13",
-      "total": 5143228,
-      "codex": 5143228,
+      "total": 643326155,
+      "codex": 643326155,
       "claude": 0,
       "antigravity": 0,
-      "calls": 78,
-      "output": 32535
+      "calls": 3970,
+      "output": 1374662
+    },
+    {
+      "date": "2026-11-14",
+      "total": 223010539,
+      "codex": 223010539,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 1649,
+      "output": 547506
     },
     {
       "date": "2026-11-15",
-      "total": 59353,
-      "codex": 59353,
+      "total": 709313787,
+      "codex": 709313787,
       "claude": 0,
       "antigravity": 0,
-      "calls": 2,
-      "output": 317
+      "calls": 5266,
+      "output": 1482418
+    },
+    {
+      "date": "2026-11-16",
+      "total": 288001945,
+      "codex": 288001945,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 2484,
+      "output": 785752
+    },
+    {
+      "date": "2026-11-18",
+      "total": 4135147,
+      "codex": 4135147,
+      "claude": 0,
+      "antigravity": 0,
+      "calls": 41,
+      "output": 12149
     },
     {
       "date": "2026-11-19",
-      "total": 3802201,
-      "codex": 3802201,
+      "total": 22593787,
+      "codex": 22593787,
       "claude": 0,
       "antigravity": 0,
-      "calls": 32,
-      "output": 5778
+      "calls": 188,
+      "output": 44320
     },
     {
       "date": "2026-11-20",
-      "total": 82699819,
-      "codex": 82699819,
+      "total": 94727057,
+      "codex": 94727057,
       "claude": 0,
       "antigravity": 0,
-      "calls": 472,
-      "output": 107215
+      "calls": 546,
+      "output": 145559
     },
     {
       "date": "2026-11-21",
-      "total": 7074337,
-      "codex": 7074337,
+      "total": 34314214,
+      "codex": 34314214,
       "claude": 0,
       "antigravity": 0,
-      "calls": 120,
-      "output": 35243
+      "calls": 509,
+      "output": 107671
     },
     {
       "date": "2026-11-22",
@@ -863,12 +944,12 @@
     },
     {
       "date": "2026-11-27",
-      "total": 4349466,
-      "codex": 4349466,
+      "total": 6128845,
+      "codex": 6128845,
       "claude": 0,
       "antigravity": 0,
-      "calls": 56,
-      "output": 8826
+      "calls": 91,
+      "output": 23938
     },
     {
       "date": "2026-11-28",
@@ -935,12 +1016,21 @@
     },
     {
       "date": "2026-12-10",
-      "total": 226547,
+      "total": 21095783,
       "codex": 0,
       "claude": 0,
-      "antigravity": 226547,
-      "calls": 17,
-      "output": 11315
+      "antigravity": 21095783,
+      "calls": 182,
+      "output": 149412
+    },
+    {
+      "date": "2026-12-11",
+      "total": 7844314,
+      "codex": 0,
+      "claude": 0,
+      "antigravity": 7844314,
+      "calls": 22,
+      "output": 18240
     },
     {
       "date": "2026-12-13",
@@ -971,12 +1061,12 @@
     },
     {
       "date": "2026-12-16",
-      "total": 122300700,
+      "total": 141043385,
       "codex": 0,
       "claude": 211000,
-      "antigravity": 122089700,
-      "calls": 865,
-      "output": 1109138
+      "antigravity": 140832385,
+      "calls": 928,
+      "output": 1159189
     },
     {
       "date": "2026-12-17",
@@ -989,12 +1079,12 @@
     },
     {
       "date": "2026-12-18",
-      "total": 440219284,
+      "total": 440397403,
       "codex": 0,
       "claude": 17716424,
-      "antigravity": 422502860,
-      "calls": 3056,
-      "output": 3347496
+      "antigravity": 422680979,
+      "calls": 3065,
+      "output": 3353514
     },
     {
       "date": "2026-12-19",
@@ -1043,12 +1133,12 @@
     },
     {
       "date": "2026-12-24",
-      "total": 1046406890,
+      "total": 1047812207,
       "codex": 0,
       "claude": 198560727,
-      "antigravity": 847846163,
-      "calls": 5120,
-      "output": 8235953
+      "antigravity": 849251480,
+      "calls": 5141,
+      "output": 8252478
     },
     {
       "date": "2026-12-25",

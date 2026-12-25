@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "parserVersion": "0.1.0",
+  "machineId": "m_fdb453091f",
+  "sourceKind": "local",
+  "timezone": "Europe/Helsinki",
+  "updatedAt": "2026-12-25T09:25:49.905Z",
+  "days": {
+    "2026-10-19": {
+      "codex": {
+        "inputUncached": 986593,
+        "inputCached": 44337024,
+        "cacheWrite": 0,
+        "output": 116384,
+        "thinking": 31552,
+        "total": 45440001,
+        "calls": 337,
+        "sessions": 3,
+        "sessionHashes": [
+          "70cdf25c",
+          "95a2f895",
+          "ba8e3118"
+        ]
+      }
+    },
+    "2026-10-20": {
+      "codex": {
+        "inputUncached": 1414834,
+        "inputCached": 41634304,
+        "cacheWrite": 0,
+        "output": 146540,
+        "thinking": 54200,
+        "total": 43195678,
+        "calls": 418,
+        "sessions": 12,
+        "sessionHashes": [
+          "2ff39cc6",
+          "3c1101a5",
+          "43d54867",
+          "593ca552",
+          "5d6edd70",
+          "70cdf25c",
+          "889e9df4",
+          "bbf45154",
+          "c157b699",
+          "dd997a93",
+          "df196ab3",
+          "ff76e875"
+        ]
+      }
+    },
+    "2026-10-21": {
+      "codex": {
+        "inputUncached": 923098,
+        "inputCached": 35056896,
+        "cacheWrite": 0,
+        "output": 154984,
+        "thinking": 63026,
+        "total": 36134978,
+        "calls": 369,
+        "sessions": 7,
+        "sessionHashes": [
+          "01dffa44",
+          "1484bc4c",
+          "1b55e210",
+          "2f7665e2",
+          "5d6edd70",
+          "856ec68d",
+          "be32574e"
+        ]
+      }
+    },
+    "2026-10-22": {
+      "codex": {
+        "inputUncached": 1174975,
+        "inputCached": 22832768,
+        "cacheWrite": 0,
+        "output": 85960,
+        "thinking": 36353,
+        "total": 24093703,
+        "calls": 210,
+        "sessions": 1,
+        "sessionHashes": [
+          "64631b3b"
+        ]
+      }
+    },
+    "2026-10-23": {
+      "codex": {
+        "inputUncached": 921007,
+        "inputCached": 15641984,
+        "cacheWrite": 0,
+        "output": 86031,
+        "thinking": 40110,
+        "total": 16649022,
+        "calls": 100,
+        "sessions": 1,
+        "sessionHashes": [
+          "64631b3b"
+        ]
+      }
+    },
+    "2026-10-25": {
+      "codex": {
+        "inputUncached": 2375377,
+        "inputCached": 121116032,
+        "cacheWrite": 0,
+        "output": 398711,
+        "thinking": 103083,
+        "total": 123890120,
+        "calls": 721,
+        "sessions": 6,
+        "sessionHashes": [
+          "0c7c53e4",
+          "163dd6f5",
+          "64631b3b",
+          "6a3ae811",
+          "cded8574",
+          "ea21be99"
+        ]
+      }
+    },
+    "2026-10-26": {
+      "codex": {
+        "inputUncached": 2922072,
+        "inputCached": 115792640,
+        "cacheWrite": 0,
+        "output": 602194,
+        "thinking": 210685,
+        "total": 119316906,
+        "calls": 1042,
+        "sessions": 34,
+        "sessionHashes": [
+          "0c7c53e4",
+          "15854133",
+          "15eda8d0",
+          "18b366d7",
+          "1ec6dd89",
+          "2261be5e",
+          "37f0f3f9",
+          "49fde922",
+          "501ed25d",
+          "56335db5",
+          "5c01ca18",
+          "64631b3b",
+          "64c4ff4f",
+          "665a5e7f",
+          "67b3a642",
+          "6a3ae811",
+          "75d44bfe",
+          "7be6aa8f",
+          "7daf30db",
+          "8729b0f0",
+          "9740815a",
+          "b3116c11",
+          "b4a9fee0",
+          "b8bcb278",
+          "c40f8b03",
+          "ca5ae57d",
+          "cded8574",
+          "d2aba2d5",
+          "d7216ca3",
+          "e3baf5c0",
+          "ea21be99",
+          "ef5ef474",
+          "fa307865",
+          "fe5cedae"
+        ]
+      }
+    },
+    "2026-10-28": {
+      "codex": {
+        "inputUncached": 534644,
+        "inputCached": 13109760,
+        "cacheWrite": 0,
+        "output": 77197,
+        "thinking": 25125,
+        "total": 13721601,
+        "calls": 122,
+        "sessions": 2,
+        "sessionHashes": [
+          "172c8d3a",
+          "8fd6f102"
+        ]
+      }
+    },
+    "2026-10-29": {
+      "codex": {
+        "inputUncached": 170418,
+        "inputCached": 4128256,
+        "cacheWrite": 0,
+        "output": 17059,
+        "thinking": 7982,
+        "total": 4315733,
+        "calls": 37,
+        "sessions": 1,
+        "sessionHashes": [
+          "172c8d3a"
+        ]
+      }
+    },
+    "2026-10-31": {
+      "codex": {
+        "inputUncached": 2752689,
+        "inputCached": 87057664,
+        "cacheWrite": 0,
+        "output": 274999,
+        "thinking": 93740,
+        "total": 90085352,
+        "calls": 725,
+        "sessions": 4,
+        "sessionHashes": [
+          "1ae67af8",
+          "8d101b51",
+          "aec2e52e",
+          "e797f7e8"
+        ]
+      }
+    },
+    "2026-11-01": {
+      "codex": {
+        "inputUncached": 80791,
+        "inputCached": 1143040,
+        "cacheWrite": 0,
+        "output": 19376,
+        "thinking": 10643,
+        "total": 1243207,
+        "calls": 37,
+        "sessions": 3,
+        "sessionHashes": [
+          "101b3b8e",
+          "6c2e6355",
+          "9e602644"
+        ]
+      }
+    },
+    "2026-11-12": {
+      "codex": {
+        "inputUncached": 4082843,
+        "inputCached": 182386560,
+        "cacheWrite": 0,
+        "output": 691989,
+        "thinking": 320083,
+        "total": 187161392,
+        "calls": 1777,
+        "sessions": 75,
+        "sessionHashes": [
+          "000e722d",
+          "0ae00085",
+          "101b3b8e",
+          "10407bb0",
+          "14ac32d2",
+          "15a7a2cb",
+          "1604c733",
+          "1b2c5282",
+          "21ed3324",
+          "29cd6513",
+          "2e146d8c",
+          "2e1fc87c",
+          "33f7af79",
+          "3738bb8c",
+          "37847bbd",
+          "3795323c",
+          "37de3a8b",
+          "3b53a18b",
+          "3b5a0d28",
+          "3d24719c",
+          "3fb38efc",
+          "42726d63",
+          "477abda4",
+          "4cb25ab1",
+          "55027aa4",
+          "570df4f5",
+          "5c2c86c8",
+          "5d4c6123",
+          "5e431d53",
+          "60d8208d",
+          "670aba5c",
+          "6a8519f0",
+          "6c2e6355",
+          "6e87dee0",
+          "6f1889d0",
+          "6f6fe44c",
+          "70a35247",
+          "71f6b0f0",
+          "7235355a",
+          "7238fb52",
+          "781745af",
+          "8312c296",
+          "84d948b5",
+          "8838978e",
+          "886a73fa",
+          "95f20f3a",
+          "9626f446",
+          "970deab3",
+          "9724028c",
+          "9adaae3f",
+          "9e602644",
+          "a1e48c59",
+          "a751790c",
+          "ab8b0ed8",
+          "ad8215b6",
+          "b1b04a1c",
+          "ba15394c",
+          "bc6794f1",
+          "bdf86abb",
+          "c34078f2",
+          "c3f13160",
+          "c552e276",
+          "c693cf19",
+          "c89f4f7f",
+          "cf5e25d5",
+          "d1e9aeab",
+          "d61c664b",
+          "d89dade8",
+          "db65fa76",
+          "dc68098c",
+          "dd19bc24",
+          "f5801183",
+          "fa0faa38",
+          "fb14bfaa",
+          "fcd8cdf4"
+        ]
+      }
+    },
+    "2026-11-13": {
+      "codex": {
+        "inputUncached": 7176416,
+        "inputCached": 629664384,
+        "cacheWrite": 0,
+        "output": 1342127,
+        "thinking": 505100,
+        "total": 638182927,
+        "calls": 3892,
+        "sessions": 72,
+        "sessionHashes": [
+          "0067d599",
+          "007b5cdb",
+          "055ef166",
+          "08d8cb22",
+          "0905c118",
+          "09a23f53",
+          "10abc854",
+          "18f16482",
+          "19c3f5f7",
+          "1b2c5282",
+          "1d013283",
+          "2229931b",
+          "2638cb5e",
+          "2a7d7555",
+          "2e83a029",
+          "32373fd0",
+          "35021023",
+          "353858bc",
+          "35425316",
+          "37694566",
+          "3788a82e",
+          "3b33e828",
+          "40a3e2f6",
+          "4460ef2f",
+          "4551878c",
+          "456500c3",
+          "46941f86",
+          "47d302b7",
+          "4b02d78e",
+          "4b22198d",
+          "4cdcf068",
+          "53f9b6fb",
+          "571f4ebf",
+          "5b028cb8",
+          "60277bd0",
+          "63d8c5da",
+          "641679c3",
+          "661b7f2a",
+          "67361665",
+          "68490a04",
+          "6963f879",
+          "6dee6875",
+          "6eef26c6",
+          "700be141",
+          "70415357",
+          "71f852cb",
+          "72710c25",
+          "73edd5d3",
+          "80311d83",
+          "83de0336",
+          "8ad97628",
+          "8fcd4175",
+          "a267eae0",
+          "a39f92cb",
+          "ab47d817",
+          "b5c86450",
+          "be7bd06d",
+          "c552e276",
+          "ca3be4f4",
+          "ca6a6c4a",
+          "cc3b2dae",
+          "d8eaf32a",
+          "d98c0130",
+          "e4c1df60",
+          "ee475fc4",
+          "f1d0876f",
+          "f6059c86",
+          "f6c56a98",
+          "f956df7d",
+          "fc052169",
+          "fc6a3752",
+          "fd7615c3"
+        ]
+      }
+    },
+    "2026-11-14": {
+      "codex": {
+        "inputUncached": 4377017,
+        "inputCached": 218086016,
+        "cacheWrite": 0,
+        "output": 547506,
+        "thinking": 176934,
+        "total": 223010539,
+        "calls": 1649,
+        "sessions": 18,
+        "sessionHashes": [
+          "007b5cdb",
+          "2191d08e",
+          "2229931b",
+          "30b9132a",
+          "373be33d",
+          "46eb1f08",
+          "47d302b7",
+          "53efaa71",
+          "60277bd0",
+          "63d8c5da",
+          "641679c3",
+          "83ea897e",
+          "8565a793",
+          "a22cb9d3",
+          "be5395d3",
+          "c29fe245",
+          "c93f83ce",
+          "fd5e3302"
+        ]
+      }
+    },
+    "2026-11-15": {
+      "codex": {
+        "inputUncached": 6554797,
+        "inputCached": 701217536,
+        "cacheWrite": 0,
+        "output": 1482101,
+        "thinking": 371206,
+        "total": 709254434,
+        "calls": 5264,
+        "sessions": 62,
+        "sessionHashes": [
+          "00069288",
+          "03837211",
+          "0472d5f1",
+          "10298468",
+          "127a6a76",
+          "13cadd09",
+          "16ce852d",
+          "1bcdfc41",
+          "20f6eb98",
+          "2229931b",
+          "22f95713",
+          "23cbad90",
+          "2b7fa3f8",
+          "368dd5f3",
+          "37fc9a54",
+          "386226c2",
+          "3fa160f8",
+          "4b6f5580",
+          "4b85ddae",
+          "4bc03981",
+          "4ce6a61a",
+          "4e498c05",
+          "4ef48abb",
+          "4f36b12f",
+          "52c0ff8c",
+          "5b7168fd",
+          "614c8ed6",
+          "618333f3",
+          "63d8c5da",
+          "667348ee",
+          "6bdcd6b0",
+          "6fb6fcf0",
+          "7041b332",
+          "73d739c6",
+          "73fd6efe",
+          "809ad30a",
+          "86097051",
+          "8d180ef4",
+          "8f34ec1b",
+          "914d54a0",
+          "955b9756",
+          "9a237652",
+          "9f828141",
+          "a1415528",
+          "a1ada3ee",
+          "a1c86197",
+          "a808e20b",
+          "a8a9858d",
+          "b0560fec",
+          "b33f9500",
+          "b888b0d6",
+          "bd99c639",
+          "c1fabd62",
+          "c8b611a6",
+          "cc49a78b",
+          "d42d83ee",
+          "de0623d0",
+          "e78cb417",
+          "ecd36f6f",
+          "f1c51d25",
+          "fa33b780",
+          "fce6d5ec"
+        ]
+      }
+    },
+    "2026-11-16": {
+      "codex": {
+        "inputUncached": 4762945,
+        "inputCached": 282453248,
+        "cacheWrite": 0,
+        "output": 785752,
+        "thinking": 198625,
+        "total": 288001945,
+        "calls": 2484,
+        "sessions": 25,
+        "sessionHashes": [
+          "07be17e7",
+          "194c03d9",
+          "2b2d3e9d",
+          "325fd788",
+          "3d53f2d4",
+          "43d5e104",
+          "5bff5f69",
+          "661d1e9c",
+          "67d9ff9d",
+          "6c35278a",
+          "700d52e3",
+          "849752ac",
+          "8f99581c",
+          "90e51921",
+          "96cbccdc",
+          "a808e20b",
+          "a8a9858d",
+          "bfed2d39",
+          "c7813c93",
+          "c86ddb80",
+          "df34c58c",
+          "e41daa3c",
+          "e492a791",
+          "e6bda203",
+          "f1c4775f"
+        ]
+      }
+    },
+    "2026-11-18": {
+      "codex": {
+        "inputUncached": 136054,
+        "inputCached": 3986944,
+        "cacheWrite": 0,
+        "output": 12149,
+        "thinking": 3302,
+        "total": 4135147,
+        "calls": 41,
+        "sessions": 1,
+        "sessionHashes": [
+          "cbd2d810"
+        ]
+      }
+    },
+    "2026-11-19": {
+      "codex": {
+        "inputUncached": 720404,
+        "inputCached": 18032640,
+        "cacheWrite": 0,
+        "output": 38542,
+        "thinking": 17899,
+        "total": 18791586,
+        "calls": 156,
+        "sessions": 3,
+        "sessionHashes": [
+          "21b2af50",
+          "be5395d3",
+          "cbd2d810"
+        ]
+      }
+    },
+    "2026-11-20": {
+      "codex": {
+        "inputUncached": 391582,
+        "inputCached": 11597312,
+        "cacheWrite": 0,
+        "output": 38344,
+        "thinking": 11990,
+        "total": 12027238,
+        "calls": 74,
+        "sessions": 1,
+        "sessionHashes": [
+          "be5395d3"
+        ]
+      }
+    },
+    "2026-11-21": {
+      "codex": {
+        "inputUncached": 1013465,
+        "inputCached": 26153984,
+        "cacheWrite": 0,
+        "output": 72428,
+        "thinking": 8819,
+        "total": 27239877,
+        "calls": 389,
+        "sessions": 18,
+        "sessionHashes": [
+          "1b15bf7b",
+          "1f8e122a",
+          "293c561c",
+          "2c07bb59",
+          "3200b4f7",
+          "433bbe3b",
+          "460728a8",
+          "49f1c10e",
+          "659deea8",
+          "66d79dd7",
+          "67f7cbef",
+          "78fd9ea0",
+          "86fcd4fd",
+          "ae2df6e8",
+          "b867283d",
+          "bd997e18",
+          "d379b922",
+          "e601e389"
+        ]
+      }
+    },
+    "2026-11-27": {
+      "codex": {
+        "inputUncached": 40491,
+        "inputCached": 1723776,
+        "cacheWrite": 0,
+        "output": 15112,
+        "thinking": 3301,
+        "total": 1779379,
+        "calls": 35,
+        "sessions": 1,
+        "sessionHashes": [
+          "4013209b"
+        ]
+      }
+    },
+    "2026-12-10": {
+      "antigravity": {
+        "inputUncached": 581774,
+        "inputCached": 20149365,
+        "cacheWrite": 0,
+        "output": 138097,
+        "thinking": 75812,
+        "total": 20869236,
+        "calls": 165,
+        "sessions": 3,
+        "sessionHashes": [
+          "033ed974",
+          "9a874c85",
+          "a5272dc2"
+        ]
+      }
+    },
+    "2026-12-11": {
+      "antigravity": {
+        "inputUncached": 740172,
+        "inputCached": 7085902,
+        "cacheWrite": 0,
+        "output": 18240,
+        "thinking": 9306,
+        "total": 7844314,
+        "calls": 22,
+        "sessions": 1,
+        "sessionHashes": [
+          "033ed974"
+        ]
+      }
+    },
+    "2026-12-16": {
+      "antigravity": {
+        "inputUncached": 1024093,
+        "inputCached": 17668541,
+        "cacheWrite": 0,
+        "output": 50051,
+        "thinking": 24595,
+        "total": 18742685,
+        "calls": 63,
+        "sessions": 2,
+        "sessionHashes": [
+          "033ed974",
+          "c83b63b3"
+        ]
+      }
+    },
+    "2026-12-18": {
+      "antigravity": {
+        "inputUncached": 35555,
+        "inputCached": 136546,
+        "cacheWrite": 0,
+        "output": 6018,
+        "thinking": 4742,
+        "total": 178119,
+        "calls": 9,
+        "sessions": 1,
+        "sessionHashes": [
+          "99e461a0"
+        ]
+      }
+    },
+    "2026-12-24": {
+      "antigravity": {
+        "inputUncached": 106857,
+        "inputCached": 1281935,
+        "cacheWrite": 0,
+        "output": 16525,
+        "thinking": 9375,
+        "total": 1405317,
+        "calls": 21,
+        "sessions": 1,
+        "sessionHashes": [
+          "2842d3e2"
+        ]
+      }
+    }
+  }
+}
