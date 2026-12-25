@@ -1,15 +1,16 @@
-.photo { width: 100%; margin-top: 48px; border-radius: 28px; box-shadow: var(--shadow); }
+.photo { width: 100%; margin-top: 48px; border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
 
 .text { display: grid; gap: 20px; max-width: 924px; margin-top: 56px; font-size: 21px; }
 .text p { max-width: 36em; text-wrap: pretty; }
 
 .path { max-width: 924px; }
-.path ol { border-top: 1px solid var(--line); list-style: none; }
-.path li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
-.path li span, .path li p { color: var(--muted); }
+.path ol { border-top: 1px solid var(--line-strong); list-style: none; }
+.path li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 32px; padding-block: 22px; border-bottom: 1px dashed var(--line-strong); }
+.path li span { color: var(--pink); font: 700 14px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.path li p { color: var(--muted); }
 
 @media (max-width: 700px) {
-  .photo { margin-top: 32px; aspect-ratio: 5 / 4; border-radius: 22px; object-fit: cover; object-position: 48% 50%; }
+  .photo { margin-top: 32px; aspect-ratio: 5 / 4; object-fit: cover; object-position: 48% 50%; }
   .text { margin-top: 32px; font-size: 18px; }
   .path li { grid-template-columns: minmax(0, 1fr); }
 }

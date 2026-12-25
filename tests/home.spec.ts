@@ -7,8 +7,8 @@ type Day = Used & { date: string; byEnv: Record<string, Partial<Record<Tool, Use
 
 const ledger = JSON.parse(readFileSync('data/t3-usage.json', 'utf8'));
 const days: Day[] = ledger.daily;
-const LIGHT = 'rgb(255, 255, 255)';
-const DARK = 'rgb(9, 10, 13)';
+const LIGHT = 'rgb(242, 237, 226)';
+const DARK = 'rgb(13, 14, 19)';
 
 const usd = (value: number, digits = 2) =>
   `$${value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;

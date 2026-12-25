@@ -1,38 +1,38 @@
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
-.big > section { display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow); }
+.big > section { display: flex; flex-direction: column; overflow: hidden; }
 .text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 12px; padding: 30px 32px 34px; }
-.text h2 { font-size: 30px; }
+.text h2 { color: var(--cyan); font-size: 30px; }
 .text p { margin-bottom: 12px; color: var(--muted); }
 .text a { margin-top: auto; }
 
-/* The green glow behind the app */
+/* Halftone dots behind the app */
 .stage {
   display: grid;
   place-items: center;
   height: 340px;
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(80% 90% at 50% 0, var(--glow), transparent 75%), var(--field);
+  border-bottom: 1px solid var(--line-strong);
+  background: radial-gradient(var(--dots) 1.3px, transparent 1.8px) 0 0 / 10px 10px, var(--field);
 }
-.window { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 10px; width: min(350px, 100% - 32px); padding: 22px 22px 24px; box-shadow: var(--shadow); font-size: 16px; }
+.window { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 10px; width: min(350px, 100% - 32px); padding: 22px 22px 24px; box-shadow: var(--shadow-cyan); font-size: 16px; }
 .brand { display: flex; grid-column: 1 / -1; align-items: center; gap: 9px; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
 .brand :global(.chip) { margin-left: auto; padding-inline: 9px; font-size: 14px; }
 .window strong { grid-column: 1 / -1; margin-top: 20px; font-size: 31px; letter-spacing: -.035em; line-height: 1.2; }
 .window p { grid-column: 1 / -1; margin-bottom: 20px; color: var(--muted); }
-.fakeButton { padding: 8px 0; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--muted); font-size: 15px; font-weight: 600; text-align: center; }
+.fakeButton { padding: 8px 0; border: 1px solid var(--line-strong); color: var(--muted); font: 700 13px/1.4 var(--mono); letter-spacing: .04em; text-align: center; text-transform: uppercase; }
 
-.cloud { width: min(420px, 100% - 40px); font-size: 23px; font-weight: 600; }
-.cloud text { fill: var(--ink); }
-.wire { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.cloud { width: min(420px, 100% - 40px); font-size: 22px; font-weight: 700; }
+.cloud text { fill: var(--ink); font-family: var(--mono); }
+.wire { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharray: 6 5; }
 .room { fill: var(--panel); stroke: var(--line-strong); }
-.hub { fill: var(--button); }
+.hub { fill: var(--cyan); }
 .cloud .hubText { fill: var(--button-ink); }
-.dot0 { fill: #38bdf8; }
-.dot1 { fill: #818cf8; }
-.dot2 { fill: #34d399; }
-.dot3 { fill: #fbbf24; }
+.dot0 { fill: var(--cyan); }
+.dot1 { fill: var(--pink); }
+.dot2 { fill: var(--green); }
+.dot3 { fill: var(--yellow); }
 
 .small { max-width: 924px; }
-.small li > span { grid-area: 1 / 2; color: var(--muted); font-size: 16px; }
+.small li > span { grid-area: 1 / 2; color: var(--pink); font: 700 13px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
 @media (max-width: 900px) {
   .big { grid-template-columns: minmax(0, 1fr); }
