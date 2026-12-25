@@ -9,19 +9,24 @@
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 40px 80px; padding-top: 28px; }
 .hero h1 { max-width: 8em; font-size: 72px; letter-spacing: -.045em; }
+.hero h1 span { display: block; }
 .hero p { margin-top: 24px; }
 .hero img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 50%; border-radius: 28px; box-shadow: var(--shadow); }
 .phrase { white-space: nowrap; }
+.roll > span { display: none; }
 
 .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; }
 .head p { margin-top: 6px; }
 
 /* The app's switch: a grey track with the chosen option raised */
-.choice { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 13px; background: var(--field); }
+.choice { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--line); border-radius: 13px; background: var(--field); }
+.choice::before { content: ''; position: absolute; inset: 3px 50% 3px 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: 0 1px 3px rgb(15 23 42 / 12%); }
+.choice:has(:last-child[aria-pressed='true'])::before { transform: translateX(100%); }
 .choice button {
+  position: relative;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 10px;
   background: none;
   color: var(--muted);
@@ -30,7 +35,7 @@
   cursor: pointer;
 }
 .choice button:hover { color: var(--ink); }
-.choice button[aria-pressed='true'] { border-color: var(--line); background: var(--panel); box-shadow: 0 1px 3px rgb(15 23 42 / 12%); color: var(--ink); font-weight: 600; }
+.choice button[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
 
 /* Columns */
 .chart { --bar: var(--live); --left: 56px; margin-top: 56px; }
@@ -39,11 +44,13 @@
 .gridline { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
 .gridline span { position: absolute; bottom: 4px; left: 0; color: var(--muted); font-size: 15px; line-height: 1; white-space: nowrap; }
 .columns { position: absolute; inset: 0 0 0 var(--left); display: grid; touch-action: pan-y; }
-.column { display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
+/* Every bar is as tall as the chart and stands partly below the baseline, where it is cut off. So it can grow without changing shape. */
+.column { display: flex; justify-content: center; min-width: 0; margin-top: -24px; padding-top: 24px; overflow: hidden; overflow: visible clip; }
 .columns[data-reading] .column:not([data-active]) { opacity: .35; }
-.bar { position: relative; width: 82%; max-width: 24px; min-height: 2px; }
+.bar { position: relative; width: 82%; max-width: 24px; transform: translateY(calc(100% - var(--height))); transform: translateY(round(100% - var(--height), 1px)); }
 .stack { display: flex; flex-direction: column; gap: 2px; height: 100%; border-radius: 5px 5px 0 0; overflow: hidden; }
 .stack:empty { background: var(--bar); }
+.stack:not(:empty) { height: var(--height); }
 .stack[data-thin] { gap: 0; }
 .stack i { display: block; flex-basis: 0; }
 .value { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding-inline: 5px; background: var(--page); font-size: 16px; font-weight: 700; line-height: 1; white-space: nowrap; }
@@ -123,3 +130,54 @@
   .hero h1 { font-size: 38px; }
   .axis { font-size: 13px; }
 }
+
+/* The page moves into place once, then stays still. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .usage { --settle: cubic-bezier(.16, 1, .3, 1); interpolate-size: allow-keywords; }
+  .hero h1 span, .hero p, .hero img { animation: rise .9s var(--settle) backwards; }
+  .hero h1 span:last-child, .hero img { animation-delay: .1s; }
+  .hero p { animation-delay: .2s; }
+
+  /* The number itself turns see-through, under a copy whose digits roll. */
+  .roll { position: relative; display: inline-block; font-variant-numeric: tabular-nums; white-space: pre; -webkit-text-fill-color: transparent; }
+  .roll > span { position: absolute; inset: 0; display: flex; overflow: hidden; -webkit-text-fill-color: currentColor; mask: linear-gradient(transparent, #000 18% 82%, transparent); }
+  .roll i { font-style: normal; }
+  .roll i::before { content: attr(data-mark); display: block; }
+  .roll i[data-digit]::before {
+    content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+    transform: translateY(calc((10 + var(--digit)) * -5%));
+    animation: roll 1.5s var(--settle) calc(.25s + var(--order) * .08s) backwards;
+  }
+
+  /* Bars grow from left to right: after the words when the page opens, or when the chart comes on screen. */
+  .usage .bar { animation: grow .8s cubic-bezier(.2, 1.15, .4, 1) calc(var(--wait, .5s) + var(--order) * .5s) backwards; }
+  .usage .value { animation: appear .4s calc(var(--wait, .5s) + var(--order) * .5s + .6s) backwards; }
+  .usage [data-bars='waiting'] .bar { animation: none; transform: translateY(101%); }
+  .usage [data-bars='waiting'] .value { animation: none; opacity: 0; }
+  .usage [data-bars='growing'] { --wait: .05s; }
+
+  /* Weeks open up into days, and days fold back into weeks. */
+  .usage [data-bars='opening'] .column { animation: spread .6s var(--settle) calc(var(--order) * .25s) backwards; }
+  .usage [data-bars='opening'] .bar { animation: grow .8s var(--settle) calc(var(--order) * .25s) backwards; }
+  .usage [data-bars='opening'] .value { animation-delay: .7s; }
+  .usage [data-bars='folding'] .column { animation: gather .45s ease-in-out calc(var(--order) * .15s) forwards; }
+  .usage [data-bars='folding'] .bar { animation: fold .45s ease-in-out calc(var(--order) * .15s) forwards; }
+  .usage [data-bars='folding'] .value { animation: none; opacity: 0; }
+  .usage [data-bars='still'] .bar { animation: none; }
+  .usage [data-bars='still'] .value { animation-delay: 0s; }
+  .usage :is([data-bars='opening'], [data-bars='still']) :is(.gridline, .axis) span { animation: appear .4s; }
+
+  .choice::before { transition: transform .35s var(--settle); }
+  .column:not([data-active]) { transition: opacity .15s; }
+  .tooltip { animation: appear .15s; transition: left .15s, right .15s; }
+  .more details::details-content { height: 0; clip-path: inset(-8px); transition: height .35s ease, content-visibility .35s allow-discrete; }
+  .more details[open]::details-content { height: auto; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes roll { from { transform: none; } }
+@keyframes grow { from { transform: translateY(calc(100% - var(--from, -1%))); } }
+@keyframes fold { to { transform: translateY(calc(100% - var(--from))); } }
+/* To its slice of the week's bar, which is 24px wide, or 82% of seven days */
+@keyframes spread { from { transform: translateX(calc(var(--away) * 100% + var(--place) * (min(24px, 574%) - 82%))); } }
+@keyframes gather { to { transform: translateX(calc(var(--away) * 100% + var(--place) * (min(24px, 574%) - 82%))); } }
+@keyframes appear { from { opacity: 0; } }

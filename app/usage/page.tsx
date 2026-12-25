@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import UsageBars from '@/app/components/UsageBars';
 import UsageColumns from '@/app/components/UsageColumns';
 import styles from '@/app/components/Usage.module.css';
@@ -11,21 +12,36 @@ export const metadata = pageMetadata({
   path: '/usage/',
 });
 
+/** Rolls the digits of a number into place. The number itself stays in the text, to read out and to copy. */
+function Roll({ children }: { children: string }) {
+  return (
+    <span className={styles.roll}>
+      {children}
+      <span aria-hidden="true">
+        {[...children].map((mark, i) => (
+          <i key={i} data-mark={mark} data-digit={/\d/.test(mark) || undefined} style={{ '--digit': mark, '--order': i } as CSSProperties} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export default function UsagePage() {
   const weeks = group(usageDays, 'week');
   const { activeDays, longestStreakDays, currentStreakDays, totalTokens, costUsd } = usageTotals;
   const costs = providers.map((_, i) => total(weeks.map(({ values }) => values[i])));
   const favourite = providers[costs.indexOf(Math.max(...costs))];
+  const [tokens, unit] = inWords(totalTokens).split(' ');
 
   return (
     <div className={`wrap ${styles.usage}`}>
       <header className={styles.hero}>
         <div>
-          <h1>Hi, I’m Sunny. <br />I use AI almost every day.</h1>
+          <h1><span>Hi, I’m Sunny. </span><span>I use AI almost every day.</span></h1>
           <p className="lead">
-            <b>{activeDays} of the last {usageDays.length} days</b>, and {longestStreakDays} in a row
+            <b><Roll>{String(activeDays)}</Roll> of the last {usageDays.length} days</b>, and <Roll>{String(longestStreakDays)}</Roll> in a row
             {currentStreakDays === longestStreakDays ? ' so far' : ''}. Mostly <b>{favourite}</b>. It adds up to{' '}
-            {inWords(totalTokens)} tokens, or <b>{money(costUsd, 0)}</b> at <span className={styles.phrase}>pay-as-you-go</span> prices.
+            <Roll>{tokens}</Roll> {unit} tokens, or <b><Roll>{money(costUsd, 0)}</Roll></b> at <span className={styles.phrase}>pay-as-you-go</span> prices.
           </p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as they are */}
