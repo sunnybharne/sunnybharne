@@ -25,7 +25,7 @@
   </picture>
 </a>
 
-<sub>$23,706.84 API estimate · 27.3B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/usage/">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>
+<sub>$23,706.84 API estimate · 27.3B tokens across Codex, Claude Code, and Antigravity (Jul–Dec 2026) · <a href="https://www.sunnybharne.com/usage/">see every day on sunnybharne.com</a> · Synced daily from T3 Code</sub>
 <!-- TOKENHEAT:END -->
 
 ---

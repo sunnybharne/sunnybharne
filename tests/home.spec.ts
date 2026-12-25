@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 type Tool = 'codex' | 'antigravity' | 'claude';
 type Used = { costUsd: number; total: number };
@@ -13,20 +13,22 @@ const DARK = 'rgb(9, 10, 13)';
 const usd = (value: number, digits = 2) =>
   `$${value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 
+const tools = [['codex', 'Codex'], ['antigravity', 'Antigravity'], ['claude', 'Claude Code']] as const;
+const DAY = 86_400_000;
+const DAYS = (Date.parse(ledger.window.end) - Date.parse(ledger.window.start)) / DAY + 1;
+const monday = (date: string) => Date.parse(date) - ((new Date(date).getUTCDay() + 6) % 7) * DAY;
+const WEEKS = (monday(ledger.window.end) - monday(ledger.window.start)) / (7 * DAY) + 1;
+const lastMonday = new Date(monday(ledger.window.end)).toISOString().slice(0, 10);
+
 /** Cost straight from the ledger, to check the page against. */
-function cost({ from = '', machine, tool }: { from?: string; machine?: string; tool?: Tool } = {}) {
+function cost({ from = '', tool }: { from?: string; tool?: Tool } = {}) {
   let sum = 0;
   for (const day of days.filter(({ date }) => date >= from)) {
-    for (const [id, tools] of Object.entries(day.byEnv)) {
-      if (machine && id !== machine) continue;
-      for (const [name, used] of Object.entries(tools)) if (!tool || name === tool) sum += used.costUsd;
+    for (const used of Object.values(day.byEnv)) {
+      for (const [name, { costUsd }] of Object.entries(used)) if (!tool || name === tool) sum += costUsd;
     }
   }
   return sum;
-}
-
-function daysBack(count: number) {
-  return new Date(Date.parse(ledger.window.end) - (count - 1) * 86_400_000).toISOString().slice(0, 10);
 }
 
 function watch(page: Page) {
@@ -73,84 +75,65 @@ test('homepage shows lifetime usage and links to the full record', async ({ page
   for (const tool of ['Codex', 'Antigravity', 'Claude Code']) await expect(section).toContainText(tool);
   await section.getByRole('link', { name: 'See every day' }).click();
   await expect(page).toHaveURL(/\/usage\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'How much I code with AI' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Hi, I’m Sunny. I use AI almost every day.' })).toBeVisible();
 });
 
-test('usage page adds up to the ledger under every filter', async ({ page }) => {
+test('usage page adds up to the ledger', async ({ page }) => {
   const errors = watch(page);
   await page.goto('/usage/');
-  const total = page.getByTestId('usage-total');
-  const pick = (group: string, name: string) =>
-    page.getByRole('group', { name: group, exact: true }).getByRole('button', { name, exact: true }).click();
-  const chosen = (group: string, name: string) =>
-    expect(page.getByRole('group', { name: group, exact: true }).getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
-
-  await chosen('Period', 'Lifetime');
-  await chosen('Measure', 'Cost');
-  await expect(total).toHaveText(usd(ledger.totals.costUsd));
-
-  for (const count of [7, 30, 90]) {
-    await pick('Period', `${count} days`);
-    await chosen('Group by', 'Day');
-    await expect(total).toHaveText(usd(cost({ from: daysBack(count) })));
+  const { activeDays, costUsd, totalTokens } = ledger.totals;
+  const lead = page.locator('main header p');
+  await expect(lead).toContainText(`${activeDays} of the last ${DAYS} days`);
+  await expect(lead).toContainText(`${(totalTokens / 1e9).toFixed(1)} billion tokens`);
+  await expect(lead).toContainText(usd(costUsd, 0));
+  for (const [tool, name] of tools) {
+    await expect(page.locator('h3').filter({ hasText: name })).toContainText(usd(cost({ tool }), 0));
   }
 
-  await pick('Period', 'Lifetime');
-  const machine = page.getByRole('combobox', { name: 'Computer' });
-  for (const [i, { id }] of ledger.environmentList.entries()) {
-    await machine.selectOption({ label: `Computer ${i + 1}` });
-    await expect(total).toHaveText(usd(cost({ machine: id })));
-  }
-  await machine.selectOption({ label: 'All computers' });
+  const table = page.getByRole('region', { name: 'Every week' });
+  await expect(table).toBeHidden();
+  await page.getByText('Every week as a table').click();
+  await expect(table.locator('tbody tr')).toHaveCount(WEEKS);
+  await expect(table.locator('tfoot td')).toHaveText([usd(costUsd), ...tools.map(([tool]) => usd(cost({ tool })))]);
+  // Newest week first
+  await expect(table.locator('tbody tr').first().locator('td').first()).toHaveText(usd(cost({ from: lastMonday })));
 
-  const codex = page.getByRole('group', { name: 'Tools' }).getByRole('button', { name: /^Codex/ });
-  await codex.click();
-  await expect(codex).toHaveAttribute('aria-pressed', 'false');
-  await expect(total).toHaveText(usd(cost({ tool: 'antigravity' }) + cost({ tool: 'claude' })));
-  await codex.click();
-  await expect(total).toHaveText(usd(ledger.totals.costUsd));
-
-  await pick('Measure', 'Tokens');
-  await expect(total).toHaveText(`${(ledger.totals.totalTokens / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 })}B`);
+  await page.getByText('How I count').click();
+  await expect(page.getByText(/^Last update: Computer 1 on /)).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/NaN|undefined|Infinity/);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   expect(errors).toEqual([]);
 });
 
-test('usage page groups by day, week, month and quarter, and reads out each column', async ({ page }) => {
+test('usage page reads out each week, day and tool', async ({ page }) => {
   await page.goto('/usage/');
-  const group = page.getByRole('group', { name: 'Group by' });
-  const months = new Set(days.map(({ date }) => date.slice(0, 7)));
-  const quarters = new Set(days.map(({ date }) => `${date.slice(0, 4)}-${Math.ceil(Number(date.slice(5, 7)) / 3)}`));
-
-  for (const [name, count] of [['Month', months.size], ['Quarter', quarters.size]] as const) {
-    await group.getByRole('button', { name, exact: true }).click();
-    const table = page.getByRole('region', { name: `Usage by ${name.toLowerCase()}` });
-    const rows = table.locator('tbody tr');
-    if (count > 12) await page.getByRole('button', { name: `Show all ${count}` }).click();
-    await expect(rows).toHaveCount(count);
-    // The newest row carries the lifetime cost to date.
-    await expect(rows.first().locator('td').last()).toHaveText(usd(ledger.totals.costUsd, 0));
-  }
-
-  await group.getByRole('button', { name: 'Day', exact: true }).click();
-  const daily = page.getByRole('region', { name: 'Usage by day' }).locator('tbody tr');
-  await expect(daily).toHaveCount(12);
-  await page.getByRole('button', { name: /^Show all / }).click();
-  await expect(daily).toHaveCount((Date.parse(ledger.window.end) - Date.parse(ledger.window.start)) / 86_400_000 + 1);
-
-  await group.getByRole('button', { name: 'Month', exact: true }).click();
-  await page.getByRole('group', { name: 'Chart' }).getByRole('button', { name: 'Running total' }).click();
-  const chart = page.getByRole('group', { name: /^Cost per month/ });
-  await chart.focus();
+  const weeks = page.getByRole('group', { name: /^Cost per week/ });
+  const read = (chart: Locator) => chart.locator('strong');
+  await expect(weeks.locator(':scope > div')).toHaveCount(WEEKS);
+  await weeks.focus();
   await page.keyboard.press('ArrowLeft');
-  await expect(chart.locator('strong')).toHaveText(usd(ledger.totals.costUsd));
-  await page.keyboard.press('ArrowLeft');
-  await expect(chart.locator('strong')).not.toHaveText(usd(ledger.totals.costUsd));
+  await expect(read(weeks)).toHaveText(usd(cost({ from: lastMonday })));
   await page.keyboard.press('Tab');
-  await expect(chart.locator('strong')).toHaveCount(0);
-  await chart.hover({ position: { x: (await chart.boundingBox())!.width - 10, y: 200 } });
-  await expect(chart.locator('strong')).toHaveText(usd(ledger.totals.costUsd));
+  await expect(read(weeks)).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Days', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Each bar is one day' })).toBeVisible();
+  const daily = page.getByRole('group', { name: /^Cost per day/ });
+  await expect(daily.locator(':scope > div')).toHaveCount(DAYS);
+  // The pointer picks the column it is over, at both ends.
+  const { width } = (await daily.boundingBox())!;
+  await daily.hover({ position: { x: 1, y: 100 } });
+  await expect(read(daily)).toHaveText(usd(days[0].costUsd));
+  await daily.hover({ position: { x: width - 1, y: 100 } });
+  await expect(read(daily)).toHaveText(usd(cost({ from: ledger.window.end })));
+
+  for (const [tool, name] of tools) {
+    const chart = page.getByRole('group', { name: new RegExp(`^Days a week with ${name}`) });
+    const used = days.filter(({ date, byEnv }) => date >= lastMonday && Object.values(byEnv).some((env) => env[tool]?.costUsd)).length;
+    await chart.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(read(chart)).toHaveText(`${used} ${used === 1 ? 'day' : 'days'}`);
+  }
 });
 
 for (const width of [320, 390, 768, 1280]) {

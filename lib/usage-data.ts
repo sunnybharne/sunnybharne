@@ -1,32 +1,20 @@
 import ledger from '@/data/t3-usage.json';
-import { dateAt, type UsageData } from './usage';
+import type { Day } from './usage';
 
-const order = ['codex', 'antigravity', 'claude'] as const;
+type Tool = 'codex' | 'antigravity' | 'claude';
+const order: Tool[] = ['codex', 'antigravity', 'claude'];
+const used = new Map(ledger.daily.map((day) => [day.date, day.providers as Partial<Record<Tool, { costUsd: number }>>]));
 
-const start = ledger.window.start;
-const dayOf = (date: string) => Math.round((Date.parse(`${date}T00:00:00Z`) - dateAt(start, 0).getTime()) / 86_400_000);
+const DAY = 86_400_000;
+const start = Date.parse(ledger.window.start);
+const count = Math.round((Date.parse(ledger.window.end) - start) / DAY) + 1;
 
-type Amounts = (typeof ledger.daily)[number];
-type ByMachine = Record<string, Partial<Record<(typeof order)[number], Amounts>>>;
-
-/** The parts of the ledger the page needs, packed as rows of numbers (see `col` in usage.ts). */
-export const usageData: UsageData = {
-  start,
-  days: dayOf(ledger.window.end) + 1,
-  machines: ledger.environmentList.map((machine, i) => ({ label: `Computer ${i + 1}`, synced: machine.updatedAt })),
-  rows: ledger.daily.flatMap((day) =>
-    ledger.environmentList.flatMap(({ id }, machine) =>
-      order.flatMap((name, provider) => {
-        const used = (day.byEnv as unknown as ByMachine)[id]?.[name];
-        if (!used) return [];
-        return [[
-          dayOf(day.date), machine, provider, used.costUsd, used.total, used.sessions, used.cacheSavingsUsd,
-          used.costInputUsd, used.costCacheReadUsd, used.costCacheWriteUsd, used.costOutputUsd,
-          used.costFastUsd, used.costUltrafastUsd,
-          used.inputUncached, used.inputCached, used.cacheWrite, used.output,
-        ]];
-      }))),
-};
+/** Every day since the first one, also the days without AI. */
+export const usageDays: Day[] = Array.from({ length: count }, (_, i) => {
+  const date = new Date(start + i * DAY).toISOString().slice(0, 10);
+  return { date, values: order.map((tool) => used.get(date)?.[tool]?.costUsd ?? 0) };
+});
 
 export const usageTotals = ledger.totals;
 export const usageUpdated = new Date(ledger.updatedAt);
+export const computersUpdated = ledger.environmentList.map(({ updatedAt }) => new Date(updatedAt));

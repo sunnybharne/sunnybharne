@@ -1258,7 +1258,7 @@ function renderReadmeBlock(ledger) {
     '  </picture>',
     '</a>',
     '',
-    `<sub>${esc(costLabel)} API estimate · ${esc(totalLabel)} tokens across ${esc(providerList)} (${esc(span)}) · <a href="${SITE_URL}">interactive Cost &amp; Tokens breakdown on sunnybharne.com</a> · Synced daily from T3 Code</sub>`,
+    `<sub>${esc(costLabel)} API estimate · ${esc(totalLabel)} tokens across ${esc(providerList)} (${esc(span)}) · <a href="${SITE_URL}">see every day on sunnybharne.com</a> · Synced daily from T3 Code</sub>`,
   ].join('\n');
 }
 

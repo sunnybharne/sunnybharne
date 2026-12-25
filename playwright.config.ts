@@ -11,7 +11,8 @@ export default defineConfig({
     channel: 'chromium',
   },
   webServer: {
-    command: 'python3 -m http.server 4331 --bind 127.0.0.1 --directory out',
+    // As `python3 -m http.server`, with room for all the files a page asks for at once. The default of 5 drops some.
+    command: `python3 -c "from http.server import *; from functools import partial; ThreadingHTTPServer.request_queue_size = 128; ThreadingHTTPServer(('127.0.0.1', 4331), partial(SimpleHTTPRequestHandler, directory='out')).serve_forever()"`,
     url,
   },
 });
