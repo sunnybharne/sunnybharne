@@ -4,7 +4,7 @@
   "machineId": "m_d0c04c5af2",
   "sourceKind": "local",
   "timezone": "Europe/Helsinki",
-  "updatedAt": "2026-12-25T09:24:41.571Z",
+  "updatedAt": "2026-12-25T09:28:47.034Z",
   "days": {
     "2026-07-14": {
       "codex": {
@@ -3869,13 +3869,13 @@
     },
     "2026-12-25": {
       "claude": {
-        "inputUncached": 628,
-        "inputCached": 56137713,
-        "cacheWrite": 2789184,
-        "output": 868778,
-        "thinking": 387385,
-        "total": 59796303,
-        "calls": 294,
+        "inputUncached": 642,
+        "inputCached": 58493701,
+        "cacheWrite": 2803343,
+        "output": 879058,
+        "thinking": 391424,
+        "total": 62176744,
+        "calls": 301,
         "sessions": 3,
         "sessionHashes": [
           "13813e41",
@@ -3884,13 +3884,13 @@
         ]
       },
       "antigravity": {
-        "inputUncached": 2115924,
-        "inputCached": 85762912,
+        "inputUncached": 2118216,
+        "inputCached": 86239020,
         "cacheWrite": 0,
-        "output": 485070,
-        "thinking": 170398,
-        "total": 88363906,
-        "calls": 356,
+        "output": 486063,
+        "thinking": 170423,
+        "total": 88843299,
+        "calls": 357,
         "sessions": 8,
         "sessionHashes": [
           "0fb79fb7",
