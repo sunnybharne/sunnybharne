@@ -1,6 +1,6 @@
 ---
 title: "How I built my practice cloud"
-description: "Five Azure accounts set up the way a large company would do it, so I can try ideas without touching anyone’s real systems."
+description: "Five Azure accounts I set up to learn and try ideas from start to finish."
 date: 2026-12-06
 tags:
   - azure
@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-I wanted a place to try ideas from start to finish, away from my employer’s systems. So I built a small copy of what a big company runs on Azure, Microsoft’s cloud. Engineers call this a **landing zone**: the network, sign-in and safety rules are ready before the first app arrives.
+I wanted my own place on Azure, Microsoft’s cloud, to learn and try ideas from start to finish. Engineers call this setup a **landing zone**: the network, sign-in and safety rules are ready before the first app arrives.
 
 It has five accounts, which Azure calls subscriptions. Everything is written as code and kept in Git, so I can see each change and undo it.
 

@@ -98,8 +98,7 @@ export default function ProjectsPage() {
           <div className={styles.text}>
             <h2>My practice cloud</h2>
             <p>
-              A small copy of what a big company runs on Azure, Microsoft’s cloud. I use it to try ideas from start to
-              finish, away from anyone’s real systems.
+              My own space on Azure, Microsoft’s cloud, where I learn and try ideas from start to finish.
             </p>
             <Link className="button" href="/articles/azure-landing-zone-lab/">How I built it <Arrow /></Link>
           </div>
