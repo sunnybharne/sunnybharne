@@ -533,8 +533,24 @@ async function fetchSourceCaches(page) {
     ...sessionCountsFromCache(cache, summary.untilDay),
   });
 
-  // 1. Local T3 Code usage cache on this machine
-  const localPath = path.join(os.homedir(), '.t3', 'userdata', 'usage-summary-cache-v1.json');
+  // 1. Local Sunny Code / T3 Code usage cache on this machine (prefer whichever was updated most recently)
+  const localCandidates = [
+    path.join(os.homedir(), '.sunnycode', 'userdata', 'usage-summary-cache-v1.json'),
+    path.join(os.homedir(), '.t3', 'userdata', 'usage-summary-cache-v1.json'),
+  ];
+  let localPath = localCandidates[0];
+  let bestMtime = -1;
+  for (const candidate of localCandidates) {
+    try {
+      const st = await fs.stat(candidate);
+      if (st.mtimeMs > bestMtime) {
+        bestMtime = st.mtimeMs;
+        localPath = candidate;
+      }
+    } catch {
+      // Ignore missing cache candidate
+    }
+  }
   const localIdentity = resolveLocalMachineIdentity();
   try {
     const cache = JSON.parse(await fs.readFile(localPath, 'utf8'));
