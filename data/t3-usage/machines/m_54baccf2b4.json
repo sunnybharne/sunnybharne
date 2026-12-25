@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "t3-code",
   "machineId": "m_54baccf2b4",
-  "updatedAt": "2026-12-24T01:40:08.976Z",
+  "updatedAt": "2026-12-24T21:13:46.481Z",
   "coveredSince": "2026-09-23",
   "coveredUntil": "2026-12-24",
   "days": {
@@ -526,6 +526,27 @@
         "costCacheReadUsd": 0.020482,
         "costCacheWriteUsd": 0,
         "costOutputUsd": 0.09027,
+        "costFastUsd": 0,
+        "costUltrafastUsd": 0,
+        "speedPremiumUsd": 0
+      }
+    },
+    "2026-12-24": {
+      "antigravity": {
+        "total": 1405317,
+        "inputUncached": 106857,
+        "inputCached": 1281935,
+        "cacheWrite": 0,
+        "output": 16525,
+        "reasoning": 9375,
+        "calls": 21,
+        "sessions": 1,
+        "costUsd": 0.760736,
+        "cacheSavingsUsd": 3.653515,
+        "costInputUsd": 0.320571,
+        "costCacheReadUsd": 0.19229,
+        "costCacheWriteUsd": 0,
+        "costOutputUsd": 0.247875,
         "costFastUsd": 0,
         "costUltrafastUsd": 0,
         "speedPremiumUsd": 0
