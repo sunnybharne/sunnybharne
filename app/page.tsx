@@ -5,7 +5,7 @@ import UsageColumns, { Swatch } from '@/app/components/UsageColumns';
 import videoFeed from '@/data/videos.json';
 import { getArticles } from '@/lib/articles';
 import { group, inWords, longDate, money, providers } from '@/lib/usage';
-import { usageData, usageTotals, usageUpdated } from '@/lib/usage-data';
+import { usageDays, usageTotals, usageUpdated } from '@/lib/usage-data';
 import styles from './home.module.css';
 
 const units: Record<string, string> = { h: 'hour', d: 'day', w: 'week', mo: 'month', y: 'year' };
@@ -19,7 +19,6 @@ function spellOut(published: string) {
 export default async function HomePage() {
   const articles = await getArticles();
   const videos = videoFeed.videos.slice(0, 3);
-  const months = group(usageData.rows, { start: usageData.start, from: 0, to: usageData.days - 1, unit: 'month', measure: 'cost' });
 
   return (
     <>
@@ -94,7 +93,7 @@ export default async function HomePage() {
             <ul className={styles.legend}>
               {providers.map((name, i) => <li key={name}><Swatch provider={i} />{name}</li>)}
             </ul>
-            <UsageColumns buckets={months} measure="cost" label="Cost per month, stacked by tool" />
+            <UsageColumns buckets={group(usageDays, 'month')} label="Cost per month, stacked by tool" stacked />
           </div>
         </div>
       </section>
