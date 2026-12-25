@@ -1,76 +1,54 @@
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 580px; align-items: center; gap: 48px 84px; padding-top: 28px; }
-.hero h1 { font-size: 80px; letter-spacing: -.045em; }
-.hero :global(.lead) { margin-block: 22px 34px; font-size: 24px; }
+/* The front page: a print with crop marks, a few plain facts, and the photo. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: center; gap: 40px 72px; margin-top: 32px; padding: 56px 56px 60px; }
+.hero h1 { margin-top: 12px; font-size: 88px; letter-spacing: -.04em; }
+.hero :global(.lead) { max-width: 30em; margin-top: 20px; font-size: 22px; }
 
-.photo { position: relative; }
-.photo img { width: 100%; border-radius: 28px; box-shadow: var(--shadow); }
+/* Plain facts: a mono name, then the detail */
+.facts { display: grid; gap: 10px; margin-block: 32px 36px; padding-block: 20px; border-block: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 20px; align-items: baseline; }
+.facts dt { color: var(--pink); font: 700 13px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.facts dd { font-size: 17px; }
+.facts a { font-weight: 700; }
 
-/* The latest Papliba app, drawn the way the app draws its own panel */
-.app {
-  position: absolute;
-  left: -52px;
-  bottom: -36px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  width: 336px;
-  padding: 18px 20px 20px;
-  box-shadow: var(--shadow);
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.4;
-  text-decoration: none;
-}
-.app:hover { border-color: var(--line-strong); }
-.app:hover strong { color: var(--link); }
-.appName { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
-.app strong { grid-column: 1 / -1; margin-top: 14px; color: var(--ink); font-size: 24px; letter-spacing: -.025em; line-height: 1.2; }
-.app > span:last-child { grid-column: 1 / -1; margin-top: 4px; }
+/* The real photo on halftone dots, with a pink disc printed a little off behind it and a soft cyan ring */
+.photo { padding: 36px 44px 44px 32px; background: radial-gradient(var(--dots) 1.3px, transparent 1.8px) 0 0 / 10px 10px; }
+.print { position: relative; isolation: isolate; aspect-ratio: 1; }
+.print img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 56% 40%; box-shadow: 0 0 0 3px var(--cyan), 0 0 28px 4px color-mix(in srgb, var(--cyan) 45%, transparent); }
+.print::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: radial-gradient(rgb(13 14 19 / 28%) 1px, transparent 1.6px) 0 0 / 5px 5px, var(--pink); transform: translate(14px, 12px); }
+.print::before { content: ''; position: absolute; z-index: 1; inset: -10px; border: 2px solid color-mix(in srgb, var(--cyan) 55%, transparent); border-radius: 50%; filter: blur(.5px); }
 
-.worked { padding-top: 112px; text-align: center; }
-.worked h2 { color: var(--muted); font-size: 17px; font-weight: 500; letter-spacing: 0; }
-.worked ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 60px; margin-top: 14px; list-style: none; color: var(--muted); font-size: 24px; font-weight: 700; letter-spacing: -.015em; }
+/* Videos: picture, title, numbers. No boxes. */
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; }
+.videos a { display: block; color: inherit; text-decoration: none; }
+.videos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-strong); background: var(--field); }
+.videos a:hover img { border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
+.videos h3 { margin-top: 16px; font-weight: 800; }
+.videos a:hover h3 { color: var(--cyan); }
+.videos p { margin-top: 6px; color: var(--muted); font: 13px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 
-.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; }
-.videos a { display: block; height: 100%; padding-bottom: 22px; overflow: hidden; color: inherit; text-decoration: none; }
-.videos a:hover { border-color: var(--line-strong); }
-.videos a:hover h3 { color: var(--link); }
-.videos img { width: 100%; background: var(--field); }
-.videos h3 { padding: 20px 22px 0; }
-.videos p { padding: 8px 22px 0; color: var(--muted); font-size: 17px; }
-
-.usage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px 72px; padding: 48px; box-shadow: var(--shadow); }
+.usage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px 72px; }
 .usage p { color: var(--muted); }
-.usage p:global(.chip) { color: var(--link); }
-.usage .total { margin-block: 18px 10px; color: var(--ink); font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -.045em; }
-.usage a { margin-top: 28px; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; list-style: none; }
-
-.articles { max-width: 860px; margin-inline: auto; }
+.usage .total { margin-bottom: 12px; color: var(--cyan); font: 800 72px/1 var(--mono); letter-spacing: -.04em; text-shadow: 4px 4px 0 var(--pink); }
+.usage .updated { margin-top: 20px; font: 13px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; list-style: none; font: 700 13px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 
 @media (max-width: 1180px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 56px; }
-  .hero h1 { font-size: 64px; }
-  .hero :global(.lead) { font-size: 21px; }
-  .app { left: -28px; width: 312px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 48px; padding: 48px 40px; }
+  .hero h1 { font-size: 70px; }
+  .hero :global(.lead) { font-size: 20px; }
 }
 @media (max-width: 900px) {
   .hero, .usage { grid-template-columns: minmax(0, 1fr); }
-  .hero h1 { font-size: 72px; }
-  .photo { margin-bottom: 56px; }
-  .photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 24%; }
-  .app { left: 20px; bottom: -56px; }
-  .worked { padding-top: 64px; }
-  .videos { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+  .photo { grid-row: 1; justify-self: center; width: min(100%, 340px); }
+  .videos { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 }
 @media (max-width: 700px) {
-  .hero { gap: 36px; }
-  .hero h1 { font-size: 52px; }
-  .hero :global(.lead) { margin-block: 16px 26px; font-size: 20px; }
-  .hero :global(.button) { flex: 1 1 auto; }
-  .photo img { aspect-ratio: 1; border-radius: 22px; }
-  .app { left: 16px; right: 16px; width: auto; }
-  .worked ul { gap: 4px 28px; font-size: 20px; }
-  .usage { padding: 28px 22px; }
-  .usage .total { font-size: 56px; }
+  .hero { gap: 20px; margin-top: 16px; padding: 40px 20px 36px; }
+  .hero h1 { font-size: 50px; }
+  .hero :global(.lead) { margin-top: 16px; font-size: 18px; }
+  .facts { margin-block: 24px 28px; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts dd { font-size: 16px; }
+  .photo { width: min(100%, 280px); padding: 24px 32px 32px 24px; }
+  .usage .total { font-size: 52px; }
 }

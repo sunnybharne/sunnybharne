@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Arrow, WorkbenchMark } from '@/app/components/Icons';
+import { WorkbenchMark } from '@/app/components/Icons';
 import PageHead from '@/app/components/PageHead';
 import { pageMetadata } from '@/lib/metadata';
 import styles from './projects.module.css';
@@ -90,7 +90,7 @@ export default function ProjectsPage() {
               My latest app. It adds your own panel to GitHub Copilot, the AI helper many programmers use, so the
               things you need sit next to the chat.
             </p>
-            <a className="button" href="https://papliba.com/">Visit papliba.com <Arrow /></a>
+            <a className="button quiet" href="https://papliba.com/">Visit papliba.com</a>
           </div>
         </section>
         <section className="panel">
@@ -100,7 +100,7 @@ export default function ProjectsPage() {
             <p>
               My own space on Azure, Microsoft’s cloud, where I learn and try ideas from start to finish.
             </p>
-            <Link className="button" href="/articles/azure-landing-zone-lab/">How I built it <Arrow /></Link>
+            <Link className="button quiet" href="/articles/azure-landing-zone-lab/">How I built it</Link>
           </div>
         </section>
       </div>

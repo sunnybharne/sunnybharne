@@ -16,7 +16,7 @@
 .capabilities ul { padding-bottom: 28px; }
 
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 72px; margin-top: 28px; }
-.skills dt { font-size: 18px; font-weight: 700; }
+.skills dt { color: var(--pink); font: 700 14px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .skills dd { margin-top: 2px; color: var(--muted); }
 
 .lab { margin-block: 20px 16px; }
