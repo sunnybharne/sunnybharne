@@ -41,7 +41,7 @@
 
 ### Personal projects
 
-- **[Azure Landing Zone & AI Lab](https://www.sunnybharne.com/projects/)** — 5-subscription CAF Azure Enterprise Platform (`Terraform`, `AzAPI`, OIDC), Microsoft Foundry AI landing zones & AI policies, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory, and Backstage IDP.
+- **[Azure Landing Zone & AI Lab](https://www.sunnybharne.com/projects/)** — 5-subscription personal Azure landing zone (`Terraform`, `AzAPI`, OIDC), Microsoft Foundry AI landing zones & AI policies, 34-control policy pack, PowerShell DSC baselines, event-driven policy inventory, and Backstage IDP.
 - **[tokenheat](https://github.com/sunnybharne/tokenheat)** — Zero-dependency CLI and GitHub Action that builds a daily AI coding heatmap from local Codex, Claude, and Antigravity logs.
 - **[AzureProbe](https://github.com/sunnybharne/robotframework-azureprobe)** — Open-source Robot Framework library for verifying Azure VMs through PowerShell.
 - **[Neovim](https://github.com/sunnybharne/nvim)** & **[pi-agent.nvim](https://github.com/sunnybharne/pi-agent.nvim)** — Editor config and coding-agent plugin in Lua.
