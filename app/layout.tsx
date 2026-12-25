@@ -17,7 +17,7 @@ const title = 'Sunny Bharne, Azure developer in Helsinki';
 export const metadata: Metadata = {
   ...pageMetadata({
     title,
-    description: 'I help build the cloud that a bank in Helsinki runs its apps on. After work, I make YouTube videos about AI and coding.',
+    description: 'I’m an Azure developer in Helsinki. After work, I make YouTube videos about AI and coding.',
     path: '/',
   }),
   metadataBase: new URL('https://www.sunnybharne.com'),
