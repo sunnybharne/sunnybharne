@@ -273,7 +273,12 @@ function providerDays(page, machine, elsewhere, provider, money) {
         const shot = find(d, 'tokens');
         if (!shot) return [d, [0, 0]];
         const rest = upTo[d].inputUncached + upTo[d].cacheWrite + upTo[d].output;
-        return [d, overlap(tokenRange(shot.text[1]), shift(tokenRange(shown(shot, 'Totals', 'Cached input')), rest))];
+        const cached = shown(shot, 'Totals', 'Cached input');
+        const range =
+          cached === undefined
+            ? tokenRange(shot.text[1])
+            : overlap(tokenRange(shot.text[1]), shift(tokenRange(cached), rest));
+        return [d, range];
       }),
     ),
   );
@@ -342,6 +347,7 @@ export async function loadPageSnapshot(file, now = Date.now()) {
 }
 
 export function pageMachine(page, namePattern) {
+  if (!namePattern) return null;
   return page?.perMachine?.find((m) => namePattern.test(m.name)) ?? null;
 }
 

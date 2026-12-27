@@ -11,16 +11,18 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     // The script in layout.tsx has already set the theme; follow the OS until the visitor chooses.
-    setTheme(root().dataset.theme as Theme);
+    setTheme(root().dataset.theme === 'dark' ? 'dark' : 'light');
     const system = window.matchMedia('(prefers-color-scheme: dark)');
     const follow = () => {
       try {
-        if (localStorage.getItem('theme')) return;
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') return;
       } catch {
         // Storage can be blocked; keep following the OS.
       }
-      root().dataset.theme = system.matches ? 'dark' : 'light';
-      setTheme(root().dataset.theme as Theme);
+      const next: Theme = system.matches ? 'dark' : 'light';
+      root().dataset.theme = next;
+      setTheme(next);
     };
     system.addEventListener('change', follow);
     return () => system.removeEventListener('change', follow);

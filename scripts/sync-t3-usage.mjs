@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-// Syncs live usage metrics from T3 Code's local usage-summary-cache-v1.json on Mac mini
-// and reachable Tailscale peers (REDACTED_HOST_WIN, REDACTED_HOST_LAPTOP) into privacy-safe,
-// monotonic per-machine shards (data/t3-usage/machines/m_<10hex>.json) and the merged
-// public ledger (data/t3-usage.json).
+// Syncs live usage metrics from T3 Code's local usage-summary-cache-v1.json and any
+// optional locally configured SSH peers into privacy-safe, monotonic per-machine shards
+// (data/t3-usage/machines/m_<10hex>.json) and the merged public ledger (data/t3-usage.json).
+//
+// Remote peer definitions, machine-ID seeds/salts, and any extra local redaction patterns
+// are loaded from an optional untracked config file (~/.config/t3-usage-sync/peers.json,
+// or T3_USAGE_PEERS_FILE / T3_USAGE_PEERS_JSON) and never committed to this repo.
 //
 // A machine that T3 Code can see but this script cannot reach is read from a local snapshot of
 // T3 Code's own Usage page instead (see t3-usage-page.mjs). When that snapshot is fresh, the
@@ -11,7 +14,7 @@
 // Privacy contract:
 // - Aggregates strictly by (day, provider) and anonymized environment IDs (env_1, env_2, ...)
 //   — NEVER exports machineId hashes, sourcePath, hostId, usernames, emails, IPs, or
-//   internal model codenames into data/t3-usage.json.
+//   private/local identifiers into data/t3-usage.json.
 // - Runs an automated privacy gate before writing any file to disk.
 
 import { execFileSync } from 'node:child_process';
@@ -38,6 +41,8 @@ const MACHINES_DIR = path.join(ROOT, 'data', 't3-usage', 'machines');
 const OUT_LEDGER_PATH = path.join(ROOT, 'data', 't3-usage.json');
 // Written by a reader outside this repo; never committed.
 const PAGE_SNAPSHOT_PATH = path.join(os.homedir(), '.local', 'share', 't3-usage-sync', 'page.json');
+const DEFAULT_PEERS_CONFIG_PATH = path.join(os.homedir(), '.config', 't3-usage-sync', 'peers.json');
+const DEFAULT_DENYLIST_PATH = path.join(os.homedir(), '.config', 't3-usage-sync', 'denylist.json');
 
 const PROVIDERS = ['codex', 'antigravity', 'claude'];
 const PROVIDER_LABELS = {
@@ -57,23 +62,21 @@ const LEGACY_RATES_PER_M = {
 const MS_PER_DAY = 86_400_000;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-const FORBIDDEN_PATTERNS = [
+const BASE_FORBIDDEN_PATTERNS = [
   { name: 'filesystem-path', re: /(?:\/Users\/|\/home\/|\/Volumes\/|[A-Za-z]:\\Users\\|~\/)/i },
   { name: 'email', re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/ },
   { name: 'local-hostname', re: /\b[A-Za-z0-9-]+\.(?:local|ts\.net)\b/i },
-  { name: 'identity', re: /(?:sunnybharne|REDACTED_HOST_PRIMARY|REDACTED_HOST_LAPTOP|REDACTED_HOST_WIN|papliba)/i },
-  {
-    name: 'internal-codename',
-    re: /\b(?:REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL|REDACTED_MODEL)\b/i,
-  },
   { name: 'ipv4', re: /\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b/ },
+  { name: 'private-key', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+  { name: 'api-token', re: /\b(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35})\b/ },
 ];
 
-const PUBLIC_LEDGER_FORBIDDEN_PATTERNS = [
-  ...FORBIDDEN_PATTERNS,
+const PUBLIC_LEDGER_EXTRA_PATTERNS = [
   { name: 'machine-id-hash', re: /\bm_[0-9a-f]{10}\b/i },
   { name: 'machine-id-key', re: /"machineId"\s*:/ },
 ];
+
+const DEFAULT_MACHINE_SALT = 't3-usage-v1';
 
 function num(v) {
   const n = Number(v);
@@ -93,17 +96,142 @@ function isoToDayNum(iso) {
   return Math.floor(Date.UTC(y, m - 1, d) / MS_PER_DAY);
 }
 
-function machineHash(seed) {
-  const hex = createHash('sha256').update(`t3-usage-v1\0${seed}`).digest('hex').slice(0, 10);
+function machineHash(seed, salt = DEFAULT_MACHINE_SALT) {
+  const hex = createHash('sha256').update(`${salt}\0${seed}`).digest('hex').slice(0, 10);
   return `m_${hex}`;
 }
 
-// How T3 Code names the machines whose shards this script writes.
-const MACHINE_NAMES = [
-  { id: machineHash('REDACTED_SEED_PRIMARY'), pattern: /mac mini/i },
-  { id: machineHash('REDACTED_SEED_WORKSTATION'), pattern: /tuf/i },
-  { id: machineHash('REDACTED_SEED_PORTABLE'), pattern: /macbook/i },
-];
+function expandHome(value) {
+  if (typeof value !== 'string') return value;
+  if (value === '~') return os.homedir();
+  if (value.startsWith('~/')) return path.join(os.homedir(), value.slice(2));
+  return value;
+}
+
+function compileRegex(spec, defaultFlags = 'i') {
+  if (!spec) return null;
+  if (spec instanceof RegExp) return spec;
+  if (typeof spec === 'string') return new RegExp(spec, defaultFlags);
+  if (typeof spec === 'object' && typeof spec.pattern === 'string') {
+    return new RegExp(spec.pattern, typeof spec.flags === 'string' ? spec.flags : defaultFlags);
+  }
+  return null;
+}
+
+async function readOptionalJsonFile(filePath, label) {
+  try {
+    return JSON.parse(await fs.readFile(expandHome(filePath), 'utf8'));
+  } catch (err) {
+    if (err?.code === 'ENOENT') return null;
+    console.warn(`[sync-t3-usage] ignoring unreadable ${label} (${filePath}): ${err.message}`);
+    return null;
+  }
+}
+
+async function loadSyncConfig() {
+  if (process.env.T3_USAGE_PEERS_JSON) {
+    try {
+      const parsed = JSON.parse(process.env.T3_USAGE_PEERS_JSON);
+      if (parsed && typeof parsed === 'object') return parsed;
+    } catch (err) {
+      console.warn(`[sync-t3-usage] invalid T3_USAGE_PEERS_JSON: ${err.message}`);
+    }
+  }
+  const configPath = process.env.T3_USAGE_PEERS_FILE || DEFAULT_PEERS_CONFIG_PATH;
+  const parsed = await readOptionalJsonFile(configPath, 'peers config');
+  return parsed && typeof parsed === 'object' ? parsed : {};
+}
+
+function parsePatternEntries(entries, sourceLabel) {
+  const out = [];
+  if (!Array.isArray(entries)) return out;
+  entries.forEach((entry, idx) => {
+    try {
+      if (typeof entry === 'string' && entry.trim()) {
+        out.push({ name: `${sourceLabel}-${idx + 1}`, re: new RegExp(entry, 'i') });
+      } else if (entry && typeof entry === 'object' && typeof entry.pattern === 'string' && entry.pattern.trim()) {
+        out.push({
+          name: typeof entry.name === 'string' && entry.name.trim() ? entry.name.trim() : `${sourceLabel}-${idx + 1}`,
+          re: new RegExp(entry.pattern, typeof entry.flags === 'string' ? entry.flags : 'i'),
+        });
+      }
+    } catch (err) {
+      console.warn(`[sync-t3-usage] skipping invalid denylist regex (${sourceLabel}[${idx}]): ${err.message}`);
+    }
+  });
+  return out;
+}
+
+async function loadForbiddenPatterns(config) {
+  const extra = [];
+  extra.push(...parsePatternEntries(config?.forbiddenPatterns, 'local-config'));
+
+  if (process.env.T3_USAGE_DENYLIST_JSON) {
+    try {
+      const parsed = JSON.parse(process.env.T3_USAGE_DENYLIST_JSON);
+      const list = Array.isArray(parsed) ? parsed : parsed?.patterns;
+      extra.push(...parsePatternEntries(list, 'env-denylist'));
+    } catch (err) {
+      console.warn(`[sync-t3-usage] invalid T3_USAGE_DENYLIST_JSON: ${err.message}`);
+    }
+  }
+
+  const denylistPath = process.env.T3_USAGE_DENYLIST_FILE || DEFAULT_DENYLIST_PATH;
+  const fileData = await readOptionalJsonFile(denylistPath, 'denylist config');
+  if (fileData) {
+    const list = Array.isArray(fileData) ? fileData : fileData?.patterns;
+    extra.push(...parsePatternEntries(list, 'file-denylist'));
+  }
+
+  return [...BASE_FORBIDDEN_PATTERNS, ...extra];
+}
+
+function normalizeSshAttempts(entry) {
+  const raw = Array.isArray(entry.ssh) ? entry.ssh : entry.ssh ? [entry.ssh] : [];
+  return raw
+    .filter((item) => item && Array.isArray(item.args) && typeof item.command === 'string' && item.command.trim())
+    .map((item) => ({
+      args: item.args.map((arg) => expandHome(String(arg))),
+      command: item.command,
+    }));
+}
+
+function normalizeConfiguredMachines(config, salt) {
+  const rawList = [
+    ...(Array.isArray(config?.machines) ? config.machines : []),
+    ...(Array.isArray(config?.peers) ? config.peers : []),
+  ];
+  const machines = [];
+  for (let i = 0; i < rawList.length; i += 1) {
+    const entry = rawList[i];
+    if (!entry || typeof entry !== 'object') continue;
+    const machineId =
+      typeof entry.machineId === 'string' && entry.machineId.trim()
+        ? entry.machineId.trim()
+        : typeof entry.seed === 'string' && entry.seed.trim()
+          ? machineHash(entry.seed.trim(), salt)
+          : null;
+    if (!machineId) continue;
+
+    let pageNamePattern = null;
+    try {
+      pageNamePattern = compileRegex(entry.pageNamePattern, 'i');
+    } catch (err) {
+      console.warn(`[sync-t3-usage] ignoring invalid pageNamePattern on machine[${i}]: ${err.message}`);
+    }
+
+    machines.push({
+      label: typeof entry.label === 'string' && entry.label.trim() ? entry.label.trim() : `peer-${i + 1}`,
+      machineId,
+      primary: entry.primary === true,
+      hostMatch: typeof entry.hostMatch === 'string' && entry.hostMatch.trim() ? entry.hostMatch.trim().toLowerCase() : null,
+      pageNamePattern,
+      ssh: normalizeSshAttempts(entry),
+      usagePageFallback: entry.usagePageFallback === true,
+    });
+  }
+  return machines;
+}
 
 function normalizeProvider(raw) {
   const s = String(raw || '').toLowerCase();
@@ -419,7 +547,11 @@ function mergeMachineShardMonotonic(existing, fresh) {
       } else if (!e && f) {
         outDay[provider] = f;
       } else if (e && f) {
-        if (freshIsPage || existingIsPage) {
+        if (existingIsPage && !freshIsPage) {
+          // Exact cache data replaces rounded Usage-page estimates unless tokens dropped far past page rounding slack.
+          const pruned = f.total < e.total * (insideFreshWindow ? 0.9 : 0.99);
+          outDay[provider] = pruned ? e : f;
+        } else if (freshIsPage) {
           const shrank = f.total < e.total * 0.99;
           const sameDay = Math.abs(f.costUsd - e.costUsd) <= 0.01 && Math.abs(f.total - e.total) <= e.total * 0.01;
           outDay[provider] = shrank || (sameDay && !existingIsPage) ? e : f;
@@ -501,35 +633,98 @@ function readRemoteJsonViaSsh(sshArgs, remoteCmd) {
   }
 }
 
-function resolveLocalMachineIdentity() {
+function resolveLocalMachineIdentity(config, machines, salt) {
   const args = process.argv.slice(2);
+  const idIdx = args.indexOf('--machine-id');
+  if (idIdx !== -1 && args[idIdx + 1]) {
+    const machineId = args[idIdx + 1].trim();
+    const matched = machines.find((m) => m.machineId === machineId);
+    return {
+      label: matched?.label || 'local-custom',
+      machineId,
+      pageNamePattern: matched?.pageNamePattern || null,
+    };
+  }
   const seedIdx = args.indexOf('--machine-seed');
   if (seedIdx !== -1 && args[seedIdx + 1]) {
-    const customSeed = args[seedIdx + 1].trim();
-    return { label: 'local-custom', machineId: machineHash(customSeed) };
+    const machineId = machineHash(args[seedIdx + 1].trim(), salt);
+    const matched = machines.find((m) => m.machineId === machineId);
+    return {
+      label: matched?.label || 'local-custom',
+      machineId,
+      pageNamePattern: matched?.pageNamePattern || null,
+    };
   }
+
+  if (process.env.T3_USAGE_MACHINE_ID?.trim()) {
+    const machineId = process.env.T3_USAGE_MACHINE_ID.trim();
+    const matched = machines.find((m) => m.machineId === machineId);
+    return {
+      label: matched?.label || 'local-env',
+      machineId,
+      pageNamePattern: matched?.pageNamePattern || null,
+    };
+  }
+  if (process.env.T3_USAGE_MACHINE_SEED?.trim()) {
+    const machineId = machineHash(process.env.T3_USAGE_MACHINE_SEED.trim(), salt);
+    const matched = machines.find((m) => m.machineId === machineId);
+    return {
+      label: matched?.label || 'local-env',
+      machineId,
+      pageNamePattern: matched?.pageNamePattern || null,
+    };
+  }
+
   const host = os.hostname().toLowerCase();
-  if (host.includes('macbook')) {
-    return { label: 'local-mbp', machineId: machineHash('REDACTED_SEED_PORTABLE') };
+  const hostMatched = machines.find((m) => m.hostMatch && host.includes(m.hostMatch));
+  if (hostMatched) {
+    return {
+      label: `local-${hostMatched.label}`,
+      machineId: hostMatched.machineId,
+      pageNamePattern: hostMatched.pageNamePattern,
+    };
   }
-  if (host.includes('tuf')) {
-    return { label: 'local-tuf', machineId: machineHash('REDACTED_SEED_WORKSTATION') };
+
+  if (config?.local && typeof config.local === 'object') {
+    const machineId =
+      typeof config.local.machineId === 'string' && config.local.machineId.trim()
+        ? config.local.machineId.trim()
+        : typeof config.local.seed === 'string' && config.local.seed.trim()
+          ? machineHash(config.local.seed.trim(), salt)
+          : null;
+    if (machineId) {
+      let pageNamePattern = null;
+      try {
+        pageNamePattern = compileRegex(config.local.pageNamePattern, 'i');
+      } catch {
+        pageNamePattern = null;
+      }
+      return {
+        label:
+          typeof config.local.label === 'string' && config.local.label.trim()
+            ? config.local.label.trim()
+            : 'local-config',
+        machineId,
+        pageNamePattern,
+      };
+    }
   }
-  if (host.includes('mac-mini')) {
-    return { label: 'local-mac-mini', machineId: machineHash('REDACTED_SEED_PRIMARY') };
-  }
+
   return {
     label: 'local-machine',
-    machineId: machineHash(`${host}\0${os.platform()}\0${os.arch()}`),
+    machineId: machineHash(`${host}\0${os.platform()}\0${os.arch()}`, salt),
+    pageNamePattern: null,
   };
 }
 
-async function fetchSourceCaches(page) {
+async function fetchSourceCaches(page, config, machines, salt) {
   const localOnly = process.argv.includes('--local-only');
   const results = [];
   // T3 Code's own page fills in session counts for windows a cache no longer holds.
   const sessionCounts = (cache, summary, namePattern) => ({
-    ...(page?.untilDay === summary.untilDay ? sessionsFromPage(pageMachine(page, namePattern)) : {}),
+    ...(namePattern && page?.untilDay === summary.untilDay
+      ? sessionsFromPage(pageMachine(page, namePattern))
+      : {}),
     ...sessionCountsFromCache(cache, summary.untilDay),
   });
 
@@ -551,7 +746,7 @@ async function fetchSourceCaches(page) {
       // Ignore missing cache candidate
     }
   }
-  const localIdentity = resolveLocalMachineIdentity();
+  const localIdentity = resolveLocalMachineIdentity(config, machines, salt);
   try {
     const cache = JSON.parse(await fs.readFile(localPath, 'utf8'));
     const summary = pickBestSummaryEntry(cache);
@@ -562,7 +757,7 @@ async function fetchSourceCaches(page) {
         shard: extractShardFromT3Summary(
           localIdentity.machineId,
           summary,
-          sessionCounts(cache, summary, /mac mini/i),
+          sessionCounts(cache, summary, localIdentity.pageNamePattern),
         ),
       });
     }
@@ -574,80 +769,77 @@ async function fetchSourceCaches(page) {
     return results;
   }
 
-  // 2. Windows GPU workstation (REDACTED_HOST_WIN via Tailscale, fallback REDACTED_HOST_WIN_LAN)
-  let tufCache = readRemoteJsonViaSsh(
-    ['REDACTED_HOST_WIN'],
-    'type REDACTED_WIN_CACHE_PATH',
+  // 2. Optional remote peers configured locally via ~/.config/t3-usage-sync/peers.json
+  //    or T3_USAGE_PEERS_FILE / T3_USAGE_PEERS_JSON.
+  const remotePeers = machines.filter(
+    (peer) =>
+      peer.machineId !== localIdentity.machineId &&
+      (peer.ssh.length > 0 || (peer.usagePageFallback && peer.pageNamePattern)),
   );
-  if (!tufCache) {
-    tufCache = readRemoteJsonViaSsh(
-      ['REDACTED_HOST_WIN_LAN'],
-      'type REDACTED_WIN_CACHE_PATH',
-    );
-  }
-  if (tufCache) {
-    const summary = pickBestSummaryEntry(tufCache);
-    if (summary) {
-      results.push({
-        label: 'remote-tuf',
-        machineId: machineHash('REDACTED_SEED_WORKSTATION'),
-        shard: extractShardFromT3Summary(
-          machineHash('REDACTED_SEED_WORKSTATION'),
-          summary,
-          sessionCounts(tufCache, summary, /tuf/i),
-        ),
-      });
-    }
-  } else {
-    console.log('[sync-t3-usage] remote Windows peer unreachable; preserving existing shard');
+  if (remotePeers.length === 0) {
+    console.log('[sync-t3-usage] no remote peers configured; skipping remote sync');
+    return results;
   }
 
-  // 3. MacBook Pro: its own cache over SSH if Remote Login is on, otherwise T3 Code's Usage page
-  const mbpId = machineHash('REDACTED_SEED_PORTABLE');
-  const mbpCache = readRemoteJsonViaSsh(
-    ['-i', path.join(os.homedir(), '.ssh', 'REDACTED_SSH_KEY'), 'user@REDACTED_IP'],
-    'cat ~/.t3/userdata/usage-summary-cache-v1.json',
-  );
-  if (mbpCache) {
-    const summary = pickBestSummaryEntry(mbpCache);
-    if (summary) {
-      results.push({
-        label: 'remote-mbp',
-        machineId: mbpId,
-        shard: extractShardFromT3Summary(mbpId, summary, sessionCounts(mbpCache, summary, /macbook/i)),
-      });
+  for (const peer of remotePeers) {
+    let remoteCache = null;
+    for (const attempt of peer.ssh) {
+      remoteCache = readRemoteJsonViaSsh(attempt.args, attempt.command);
+      if (remoteCache) break;
     }
-  } else {
-    const machine = pageMachine(page, /macbook/i);
-    let read = null;
-    try {
-      read = machine ? daysFromPage(page, machine, results.map((r) => r.shard.days)) : null;
-    } catch (err) {
-      console.warn(`[sync-t3-usage] Usage page snapshot not usable: ${err.message}`);
+
+    if (remoteCache) {
+      const summary = pickBestSummaryEntry(remoteCache);
+      if (summary) {
+        results.push({
+          label: `remote-${peer.label}`,
+          machineId: peer.machineId,
+          shard: extractShardFromT3Summary(
+            peer.machineId,
+            summary,
+            sessionCounts(remoteCache, summary, peer.pageNamePattern),
+          ),
+        });
+      }
+      continue;
     }
-    if (read) {
-      const days = Object.fromEntries(
-        Object.entries(read.days).map(([date, day]) => [
-          date,
-          Object.fromEntries(Object.entries(day).map(([p, b]) => [p, cleanBucket(b)])),
-        ]),
-      );
-      results.push({
-        label: 'usage-page-mbp',
-        machineId: mbpId,
-        shard: {
-          schemaVersion: 1,
-          source: 't3-code',
-          basis: 'usage-page',
-          machineId: mbpId,
-          updatedAt: new Date(page.readAt).toISOString(),
-          coveredSince: read.since,
-          coveredUntil: read.until,
-          days,
-        },
-      });
+
+    if (peer.usagePageFallback && peer.pageNamePattern) {
+      const machine = pageMachine(page, peer.pageNamePattern);
+      let read = null;
+      try {
+        read = machine ? daysFromPage(page, machine, results.map((r) => r.shard.days)) : null;
+      } catch (err) {
+        console.warn(`[sync-t3-usage] Usage page snapshot not usable for ${peer.label}: ${err.message}`);
+      }
+      if (read) {
+        const days = Object.fromEntries(
+          Object.entries(read.days).map(([date, day]) => [
+            date,
+            Object.fromEntries(Object.entries(day).map(([p, b]) => [p, cleanBucket(b)])),
+          ]),
+        );
+        results.push({
+          label: `usage-page-${peer.label}`,
+          machineId: peer.machineId,
+          shard: {
+            schemaVersion: 1,
+            source: 't3-code',
+            basis: 'usage-page',
+            machineId: peer.machineId,
+            updatedAt: new Date(page.readAt).toISOString(),
+            coveredSince: read.since,
+            coveredUntil: read.until,
+            days,
+          },
+        });
+      } else {
+        console.log(
+          `[sync-t3-usage] peer ${peer.label} not reachable and not on the Usage page; preserving existing shard`,
+        );
+      }
     } else {
-      console.log('[sync-t3-usage] MacBook not reachable and not on the Usage page; preserving existing shard');
+      console.log(`[sync-t3-usage] peer ${peer.label} unreachable; preserving existing shard`);
     }
   }
 
@@ -799,12 +991,11 @@ function summarizeAgg(agg, activeDates, peakDay, asOfDate, extra = {}) {
   };
 }
 
-function buildMergedLedger(shards, legacyDays) {
-  const primaryMachineId = machineHash('REDACTED_SEED_PRIMARY');
+function buildMergedLedger(shards, legacyDays, primaryMachineId = null) {
   const rankedEnvs = [...shards]
     .sort((a, b) => {
-      const aPrimary = a.machineId === primaryMachineId ? 0 : 1;
-      const bPrimary = b.machineId === primaryMachineId ? 0 : 1;
+      const aPrimary = primaryMachineId && a.machineId === primaryMachineId ? 0 : 1;
+      const bPrimary = primaryMachineId && b.machineId === primaryMachineId ? 0 : 1;
       if (aPrimary !== bPrimary) return aPrimary - bPrimary;
       const aId = String(a.machineId || '');
       const bId = String(b.machineId || '');
@@ -814,11 +1005,13 @@ function buildMergedLedger(shards, legacyDays) {
       id: `env_${idx + 1}`,
       label: `Environment ${idx + 1}`,
       shard,
-      isPrimaryLegacyHost: shard.machineId === primaryMachineId || idx === 0,
+      isPrimaryLegacyHost: (primaryMachineId && shard.machineId === primaryMachineId) || idx === 0,
       agg: createEmptyBucket(),
       activeDates: [],
     }));
-  const hasExplicitPrimary = rankedEnvs.some((e) => e.shard.machineId === primaryMachineId);
+  const hasExplicitPrimary = Boolean(
+    primaryMachineId && rankedEnvs.some((e) => e.shard.machineId === primaryMachineId),
+  );
   if (hasExplicitPrimary) {
     for (const env of rankedEnvs) {
       env.isPrimaryLegacyHost = env.shard.machineId === primaryMachineId;
@@ -977,7 +1170,7 @@ function buildMergedLedger(shards, legacyDays) {
   };
 }
 
-function assertPrivacyClean(label, jsonText, patterns = FORBIDDEN_PATTERNS) {
+function assertPrivacyClean(label, jsonText, patterns = BASE_FORBIDDEN_PATTERNS) {
   const hits = patterns.filter((p) => p.re.test(jsonText)).map((p) => p.name);
   if (hits.length > 0) {
     throw new Error(`Privacy check FAILED for ${label}: matched ${hits.join(', ')}`);
@@ -1001,11 +1194,32 @@ async function loadExistingShards() {
   return map;
 }
 
+function resolvePrimaryMachineId(config, machines, salt) {
+  if (typeof config?.primaryMachineId === 'string' && config.primaryMachineId.trim()) {
+    return config.primaryMachineId.trim();
+  }
+  if (typeof config?.primarySeed === 'string' && config.primarySeed.trim()) {
+    return machineHash(config.primarySeed.trim(), salt);
+  }
+  const primaryEntry = machines.find((m) => m.primary);
+  return primaryEntry ? primaryEntry.machineId : null;
+}
+
 async function main() {
   await fs.mkdir(MACHINES_DIR, { recursive: true });
+  const config = await loadSyncConfig();
+  const salt =
+    (typeof config?.machineSalt === 'string' && config.machineSalt.trim()) ||
+    process.env.T3_USAGE_MACHINE_SALT?.trim() ||
+    DEFAULT_MACHINE_SALT;
+  const machines = normalizeConfiguredMachines(config, salt);
+  const shardPatterns = await loadForbiddenPatterns(config);
+  const publicLedgerPatterns = [...shardPatterns, ...PUBLIC_LEDGER_EXTRA_PATTERNS];
+  const primaryMachineId = resolvePrimaryMachineId(config, machines, salt);
+
   const existingShards = await loadExistingShards();
   const page = await loadPageSnapshot(PAGE_SNAPSHOT_PATH);
-  const fetched = await fetchSourceCaches(page);
+  const fetched = await fetchSourceCaches(page, config, machines, salt);
 
   if (fetched.length === 0 && existingShards.size === 0) {
     throw new Error('No T3 Code usage-summary-cache-v1.json sources found locally or remotely');
@@ -1014,7 +1228,7 @@ async function main() {
   for (const item of fetched) {
     const mergedShard = mergeMachineShardMonotonic(existingShards.get(item.machineId), item.shard);
     const serialized = `${JSON.stringify(mergedShard, null, 2)}\n`;
-    assertPrivacyClean(`shard:${item.machineId}`, serialized);
+    assertPrivacyClean(`shard:${item.machineId}`, serialized, shardPatterns);
     await fs.writeFile(path.join(MACHINES_DIR, `${item.machineId}.json`), serialized, 'utf8');
     existingShards.set(item.machineId, mergedShard);
     console.log(
@@ -1038,16 +1252,17 @@ async function main() {
   }
 
   const legacyDays = await buildPreT3HistoryDays(earliestT3Date);
-  const ledger = buildMergedLedger(allShards, legacyDays);
+  const ledger = buildMergedLedger(allShards, legacyDays, primaryMachineId);
   const ledgerJson = `${JSON.stringify(ledger, null, 2)}\n`;
-  assertPrivacyClean('data/t3-usage.json', ledgerJson, PUBLIC_LEDGER_FORBIDDEN_PATTERNS);
+  assertPrivacyClean('data/t3-usage.json', ledgerJson, publicLedgerPatterns);
   await fs.writeFile(OUT_LEDGER_PATH, ledgerJson, 'utf8');
 
   console.log(
     `[sync-t3-usage] wrote data/t3-usage.json (${ledger.environments} envs, ${ledger.daily.length} active days, $${ledger.totals.costUsd.toFixed(2)}, ${(ledger.totals.totalTokens / 1e9).toFixed(2)}B tokens, privacy audit OK)`,
   );
 
-  const onPage = (id) => MACHINE_NAMES.some((m) => m.id === id && pageMachine(page, m.pattern));
+  const onPage = (id) =>
+    machines.some((m) => m.machineId === id && m.pageNamePattern && pageMachine(page, m.pageNamePattern));
   const check =
     page && !process.argv.includes('--local-only')
       ? compareWithPage(page, ledger, allShards.filter((s) => !onPage(s.machineId)).map((s) => s.days))

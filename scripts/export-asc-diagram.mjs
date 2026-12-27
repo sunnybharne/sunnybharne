@@ -19,6 +19,6 @@ if (result.status !== 0) process.exit(result.status || 1);
 // Both public filenames stay static, including when opened directly.
 const svg = fs.readFileSync(output, 'utf8');
 if (/@keyframes|\banimation\s*:|<animate/i.test(svg)) throw new Error('Disable flow animation in the draw.io source before exporting.');
-fs.writeFileSync(output.replace('.svg', '-static.svg'), svg);
+fs.writeFileSync(output.replace(/\.svg$/, '-static.svg'), svg);
 
 }
