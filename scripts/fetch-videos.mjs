@@ -4,7 +4,7 @@
 // Writes data/videos.json (consumed by the Next.js page) and rewrites the
 // "## Latest videos" block in README.md between the YOUTUBE:START/END markers.
 //
-// No API key, no SDK. Run via `npm run sync:videos` or as predev/prebuild.
+// No API key, no SDK. Run via `npm run sync:videos`.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 const CHANNEL_HANDLE = '@sunnybharne';
 const CHANNEL_URL = `https://www.youtube.com/${CHANNEL_HANDLE}/videos`;
 const MAX = 6;
+const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const VIDEOS_PATH = path.join(ROOT, 'data', 'videos.json');
@@ -39,28 +40,39 @@ async function main() {
     return;
   }
 
-  await fs.mkdir(path.dirname(VIDEOS_PATH), { recursive: true });
-  await fs.writeFile(
-    VIDEOS_PATH,
-    JSON.stringify({ fetchedAt: new Date().toISOString(), videos }, null, 2) + '\n',
-  );
-  console.log(`[fetch-videos] wrote ${videos.length} videos to data/videos.json`);
+  const existing = await readCachedVideos();
+  if (existing && JSON.stringify(existing.videos) === JSON.stringify(videos)) {
+    console.log('[fetch-videos] data/videos.json already up to date');
+  } else {
+    await fs.mkdir(path.dirname(VIDEOS_PATH), { recursive: true });
+    await fs.writeFile(
+      VIDEOS_PATH,
+      JSON.stringify({ fetchedAt: new Date().toISOString(), videos }, null, 2) + '\n',
+    );
+    console.log(`[fetch-videos] wrote ${videos.length} videos to data/videos.json`);
+  }
 
   await updateReadme(videos);
 }
 
-async function hasCachedVideos() {
+async function readCachedVideos() {
   try {
     const raw = await fs.readFile(VIDEOS_PATH, 'utf8');
     const cached = JSON.parse(raw);
-    return Array.isArray(cached.videos) && cached.videos.length > 0;
+    return Array.isArray(cached?.videos) ? cached : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+async function hasCachedVideos() {
+  const cached = await readCachedVideos();
+  return Boolean(cached && cached.videos.length > 0);
 }
 
 async function fetchHtml(url) {
   const res = await fetch(url, {
+    signal: AbortSignal.timeout(15_000),
     headers: {
       'User-Agent':
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
@@ -103,7 +115,7 @@ function collectLockups(data) {
     if (!node?.lockupViewModel) return;
     const lvm = node.lockupViewModel;
     const id = lvm.contentId;
-    if (!id || seen.has(id)) return;
+    if (typeof id !== 'string' || !VIDEO_ID_RE.test(id) || seen.has(id)) return;
     const md = lvm.metadata?.lockupMetadataViewModel;
     const title = md?.title?.content;
     if (!title) return;
@@ -160,10 +172,12 @@ function renderReadmeBlock(videos) {
   const rows = videos.slice(0, 3);
   const cells = rows.map((v) => {
     const sub = [v.views, v.published].filter(Boolean).join(' · ');
+    const safeUrl = escapeHtml(v.url);
+    const safeThumb = escapeHtml(v.thumbnail);
     return (
       `<td align="center" width="33%">` +
-      `<a href="${v.url}"><img src="${v.thumbnail}" width="280" alt="${escapeHtml(v.title)}"></a>` +
-      `<br><a href="${v.url}"><b>${escapeHtml(v.title)}</b></a>` +
+      `<a href="${safeUrl}"><img src="${safeThumb}" width="280" alt="${escapeHtml(v.title)}"></a>` +
+      `<br><a href="${safeUrl}"><b>${escapeHtml(v.title)}</b></a>` +
       (sub ? `<br><sub>${escapeHtml(sub)}</sub>` : '') +
       `</td>`
     );

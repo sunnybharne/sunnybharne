@@ -32,7 +32,8 @@ export default function UsageColumns({ buckets, label, stacked, tool, bars, from
   const [growth, setGrowth] = useState<'waiting' | 'growing'>();
   const chart = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const node = chart.current!;
+    const node = chart.current;
+    if (!node) return;
     const [first] = node.getAnimations({ subtree: true });
     const moving = !first || first.effect!.getComputedTiming().progress! > 0;
     // Never take back bars that a visitor has already seen, as after a slow start.
@@ -45,6 +46,8 @@ export default function UsageColumns({ buckets, label, stacked, tool, bars, from
     observer.observe(node);
     return () => observer.disconnect();
   }, [bars]);
+
+  if (buckets.length === 0) return null;
 
   const small = tool !== undefined;
   const heights = buckets.map(({ values, days }) => (small ? days[tool] : total(values)));
@@ -97,7 +100,7 @@ export default function UsageColumns({ buckets, label, stacked, tool, bars, from
               data-active={i === active || undefined}
               style={{
                 '--height': percent(heights[i] ? Math.max(heights[i] / top, 0.008) : -0.01),
-                '--order': i / last,
+                '--order': last > 0 ? i / last : 0,
                 ...(from ? { '--from': percent(from[i].height), '--away': from[i].away, '--place': from[i].place } : null),
               } as CSSProperties}
             >

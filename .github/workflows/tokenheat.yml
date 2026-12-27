@@ -10,17 +10,24 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: tokenheat
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Render usage dashboard SVGs and README
         run: node scripts/render-usage-svg.mjs
@@ -35,4 +42,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(usage): update AI usage dashboard SVGs"
+          git pull --rebase
           git push

@@ -303,7 +303,7 @@ function normalizeDate(value: unknown): string | null {
 
 function requiredUrl(value: unknown, context: string): string {
   const url = requiredString(value, context);
-  if (url.startsWith('/')) return url;
+  if (url.startsWith('/') && !url.startsWith('//')) return url;
 
   try {
     const parsed = new URL(url);

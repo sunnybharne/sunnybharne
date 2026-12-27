@@ -20,6 +20,11 @@ export async function getArticles(): Promise<ArticleSummary[]> {
     getAllLearningLogs({ includeDrafts: false }),
     getAllPosts({ includeDrafts: false }),
   ]);
+  const noteSlugs = new Set(notes.map((note) => note.slug));
+  const duplicateSlug = posts.find((post) => noteSlugs.has(post.slug))?.slug;
+  if (duplicateSlug) {
+    throw new Error(`Duplicate article slug "${duplicateSlug}" in content/learning/log and content/posts.`);
+  }
   return [
     ...notes.map((note): ArticleSummary => ({
       slug: note.slug,
