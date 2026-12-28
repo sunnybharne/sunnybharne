@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T19:01:00.658Z",
+  "updatedAt": "2026-12-28T19:01:45.612Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity (2 machines)",
   "window": {
     "start": "2026-01-04",
-    "end": "2026-12-27",
+    "end": "2026-12-28",
     "weeks": 52
   },
   "machines": 2,
   "totals": {
-    "totalTokens": 21199538230,
-    "inputUncached": 820164425,
-    "inputCached": 20229027214,
+    "totalTokens": 21676658800,
+    "inputUncached": 841226021,
+    "inputCached": 20682140562,
     "cacheWrite": 41794268,
-    "outputTokens": 108552323,
-    "thinkingTokens": 45231470,
+    "outputTokens": 111497949,
+    "thinkingTokens": 46460130,
     "cacheHitRatePct": 95.91,
-    "apiCalls": 136913,
-    "sessions": 3194,
-    "activeDays": 119,
+    "apiCalls": 139276,
+    "sessions": 3249,
+    "activeDays": 120,
     "longestStreakDays": 24,
-    "currentStreakDays": 15,
+    "currentStreakDays": 16,
     "peakDay": {
       "date": "2026-12-27",
-      "total": 1590557768,
-      "calls": 8746,
+      "total": 1793986183,
+      "calls": 9412,
       "codex": 1083070,
       "claude": 854504,
-      "antigravity": 1588620194
+      "antigravity": 1792048609
     }
   },
   "providers": {
@@ -76,22 +76,22 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 7839560345,
-      "inputUncached": 562000828,
-      "inputCached": 7213366485,
+      "totalTokens": 8316680915,
+      "inputUncached": 583062424,
+      "inputCached": 7666479833,
       "cacheWrite": 0,
-      "outputTokens": 64193032,
-      "thinkingTokens": 27727637,
-      "cacheHitRatePct": 92.77,
-      "apiCalls": 41938,
-      "sessions": 1783,
-      "activeDays": 17,
-      "longestStreakDays": 15,
-      "currentStreakDays": 15,
+      "outputTokens": 67138658,
+      "thinkingTokens": 28956297,
+      "cacheHitRatePct": 92.93,
+      "apiCalls": 44301,
+      "sessions": 1838,
+      "activeDays": 18,
+      "longestStreakDays": 16,
+      "currentStreakDays": 16,
       "peakDay": {
         "date": "2026-12-27",
-        "total": 1588620194,
-        "calls": 8716
+        "total": 1792048609,
+        "calls": 9382
       }
     }
   },
@@ -1160,12 +1160,21 @@
     },
     {
       "date": "2026-12-27",
-      "total": 1590557768,
+      "total": 1793986183,
       "codex": 1083070,
       "claude": 854504,
-      "antigravity": 1588620194,
-      "calls": 8746,
-      "output": 15657516
+      "antigravity": 1792048609,
+      "calls": 9412,
+      "output": 16194030
+    },
+    {
+      "date": "2026-12-28",
+      "total": 273692155,
+      "codex": 0,
+      "claude": 0,
+      "antigravity": 273692155,
+      "calls": 1697,
+      "output": 2409112
     }
   ]
 }
