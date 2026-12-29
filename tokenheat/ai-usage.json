@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T19:01:45.612Z",
+  "updatedAt": "2026-12-29T19:01:30.207Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity (2 machines)",
   "window": {
     "start": "2026-01-04",
-    "end": "2026-12-28",
+    "end": "2026-12-29",
     "weeks": 52
   },
   "machines": 2,
   "totals": {
-    "totalTokens": 21676658800,
-    "inputUncached": 841226021,
-    "inputCached": 20682140562,
+    "totalTokens": 22126699656,
+    "inputUncached": 871033847,
+    "inputCached": 21096159089,
     "cacheWrite": 41794268,
-    "outputTokens": 111497949,
-    "thinkingTokens": 46460130,
-    "cacheHitRatePct": 95.91,
-    "apiCalls": 139276,
-    "sessions": 3249,
-    "activeDays": 120,
+    "outputTokens": 117712452,
+    "thinkingTokens": 49556309,
+    "cacheHitRatePct": 95.85,
+    "apiCalls": 141636,
+    "sessions": 3351,
+    "activeDays": 121,
     "longestStreakDays": 24,
-    "currentStreakDays": 16,
+    "currentStreakDays": 17,
     "peakDay": {
       "date": "2026-12-27",
       "total": 1793986183,
@@ -45,7 +45,7 @@
       "sessions": 1336,
       "activeDays": 110,
       "longestStreakDays": 24,
-      "currentStreakDays": 2,
+      "currentStreakDays": 0,
       "peakDay": {
         "date": "2026-08-22",
         "total": 1312711300,
@@ -66,7 +66,7 @@
       "sessions": 75,
       "activeDays": 13,
       "longestStreakDays": 4,
-      "currentStreakDays": 4,
+      "currentStreakDays": 0,
       "peakDay": {
         "date": "2026-12-01",
         "total": 775570475,
@@ -76,18 +76,18 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 8316680915,
-      "inputUncached": 583062424,
-      "inputCached": 7666479833,
+      "totalTokens": 8766721771,
+      "inputUncached": 612870250,
+      "inputCached": 8080498360,
       "cacheWrite": 0,
-      "outputTokens": 67138658,
-      "thinkingTokens": 28956297,
-      "cacheHitRatePct": 92.93,
-      "apiCalls": 44301,
-      "sessions": 1838,
-      "activeDays": 18,
-      "longestStreakDays": 16,
-      "currentStreakDays": 16,
+      "outputTokens": 73353161,
+      "thinkingTokens": 32052476,
+      "cacheHitRatePct": 92.95,
+      "apiCalls": 46661,
+      "sessions": 1940,
+      "activeDays": 19,
+      "longestStreakDays": 17,
+      "currentStreakDays": 17,
       "peakDay": {
         "date": "2026-12-27",
         "total": 1792048609,
@@ -1169,12 +1169,21 @@
     },
     {
       "date": "2026-12-28",
-      "total": 273692155,
+      "total": 276573552,
       "codex": 0,
       "claude": 0,
-      "antigravity": 273692155,
-      "calls": 1697,
-      "output": 2409112
+      "antigravity": 276573552,
+      "calls": 1743,
+      "output": 2441667
+    },
+    {
+      "date": "2026-12-29",
+      "total": 447159459,
+      "codex": 0,
+      "claude": 0,
+      "antigravity": 447159459,
+      "calls": 2314,
+      "output": 6181948
     }
   ]
 }

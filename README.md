@@ -4,8 +4,8 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="tokenheat/ai-usage-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="tokenheat/ai-usage-light.svg">
-  <img src="tokenheat/ai-usage-light.svg" alt="Daily AI coding token activity across Codex, Claude, and Antigravity: 21.68B tokens over 120 active days (Jul–Dec 2026)" width="100%">
+  <img src="tokenheat/ai-usage-light.svg" alt="Daily AI coding token activity across Codex, Claude, and Antigravity: 22.13B tokens over 121 active days (Jul–Dec 2026)" width="100%">
 </picture>
 
-<sub>21.68B tokens across Codex, Claude, and Antigravity (Jul–Dec 2026) · Generated with <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a></sub>
+<sub>22.13B tokens across Codex, Claude, and Antigravity (Jul–Dec 2026) · Generated with <a href="https://github.com/sunnybharne/tokenheat">tokenheat</a></sub>
 <!-- TOKENHEAT:END -->
