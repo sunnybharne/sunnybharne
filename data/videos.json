@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T06:09:19.969Z",
+  "fetchedAt": "2026-12-30T06:09:02.269Z",
   "videos": [
     {
       "id": "xqmfjCbvqgc",
@@ -14,7 +14,7 @@
       "title": "Pi Used 51% Fewer Tokens Than Codex — But There’s a Catch",
       "url": "https://www.youtube.com/watch?v=_FB_mPdOwjM",
       "thumbnail": "https://i.ytimg.com/vi/_FB_mPdOwjM/hqdefault.jpg",
-      "views": "375",
+      "views": "379",
       "published": "4mo ago"
     },
     {
@@ -46,7 +46,7 @@
       "title": "Claude vs Qwen 7B: Can a Local LLM Replace Claude?",
       "url": "https://www.youtube.com/watch?v=d3y5ABV5_34",
       "thumbnail": "https://i.ytimg.com/vi/d3y5ABV5_34/hqdefault.jpg",
-      "views": "2.2K",
+      "views": "2.3K",
       "published": "7mo ago"
     }
   ]
