@@ -4,7 +4,7 @@
   "machineId": "m_fdb453091f",
   "sourceKind": "local",
   "timezone": "Europe/Helsinki",
-  "updatedAt": "2026-12-25T09:25:49.905Z",
+  "updatedAt": "2026-12-31T19:00:37.550Z",
   "days": {
     "2026-10-19": {
       "codex": {
@@ -725,6 +725,27 @@
         "sessions": 1,
         "sessionHashes": [
           "2842d3e2"
+        ]
+      }
+    },
+    "2026-12-31": {
+      "antigravity": {
+        "inputUncached": 2113221,
+        "inputCached": 83720526,
+        "cacheWrite": 0,
+        "output": 510888,
+        "thinking": 179950,
+        "total": 86344635,
+        "calls": 508,
+        "sessions": 7,
+        "sessionHashes": [
+          "19ca1b7d",
+          "553e5f1c",
+          "77792cb7",
+          "7cdae3d9",
+          "7eaba735",
+          "f04343ad",
+          "f89f2ec9"
         ]
       }
     }
