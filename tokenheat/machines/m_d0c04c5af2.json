@@ -4,7 +4,7 @@
   "machineId": "m_d0c04c5af2",
   "sourceKind": "local",
   "timezone": "Europe/Helsinki",
-  "updatedAt": "2026-12-30T19:01:42.323Z",
+  "updatedAt": "2026-12-31T19:01:20.479Z",
   "days": {
     "2026-07-14": {
       "codex": {
@@ -5144,17 +5144,47 @@
     },
     "2026-12-30": {
       "antigravity": {
-        "inputUncached": 679754,
-        "inputCached": 7912841,
+        "inputUncached": 739926,
+        "inputCached": 8213108,
         "cacheWrite": 0,
-        "output": 65873,
-        "thinking": 21635,
-        "total": 8658468,
-        "calls": 50,
-        "sessions": 2,
+        "output": 77194,
+        "thinking": 27181,
+        "total": 9030228,
+        "calls": 58,
+        "sessions": 3,
         "sessionHashes": [
           "2bef1d9e",
-          "a197ed69"
+          "a197ed69",
+          "c2183f58"
+        ]
+      }
+    },
+    "2026-12-31": {
+      "antigravity": {
+        "inputUncached": 3561184,
+        "inputCached": 57909652,
+        "cacheWrite": 0,
+        "output": 568832,
+        "thinking": 198202,
+        "total": 62039668,
+        "calls": 402,
+        "sessions": 15,
+        "sessionHashes": [
+          "07aa2aa1",
+          "19db9277",
+          "2a9f7fed",
+          "34e8a815",
+          "3aefcf5c",
+          "43572fe8",
+          "70135df0",
+          "769fc67a",
+          "8e86dc11",
+          "95c93825",
+          "c3b1bcc1",
+          "c7fb18d0",
+          "c9706820",
+          "c9c3607d",
+          "e55cbe55"
         ]
       }
     }

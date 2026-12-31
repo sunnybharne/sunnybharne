@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T19:00:37.550Z",
+  "updatedAt": "2026-12-31T19:01:20.479Z",
   "scopeNote": "Local telemetry across Codex, Claude, and Antigravity (2 machines)",
   "window": {
     "start": "2026-01-04",
@@ -9,15 +9,15 @@
   },
   "machines": 2,
   "totals": {
-    "totalTokens": 22241846283,
-    "inputUncached": 874694926,
-    "inputCached": 21206950794,
+    "totalTokens": 22304257711,
+    "inputUncached": 878316282,
+    "inputCached": 21265160713,
     "cacheWrite": 41794268,
-    "outputTokens": 118406295,
-    "thinkingTokens": 49808423,
-    "cacheHitRatePct": 95.86,
-    "apiCalls": 142300,
-    "sessions": 3360,
+    "outputTokens": 118986448,
+    "thinkingTokens": 50012171,
+    "cacheHitRatePct": 95.85,
+    "apiCalls": 142710,
+    "sessions": 3376,
     "activeDays": 123,
     "longestStreakDays": 24,
     "currentStreakDays": 19,
@@ -76,15 +76,15 @@
     "antigravity": {
       "label": "Antigravity",
       "modelFamily": "Gemini",
-      "totalTokens": 8881868398,
-      "inputUncached": 616531329,
-      "inputCached": 8191290065,
+      "totalTokens": 8944279826,
+      "inputUncached": 620152685,
+      "inputCached": 8249499984,
       "cacheWrite": 0,
-      "outputTokens": 74047004,
-      "thinkingTokens": 32304590,
-      "cacheHitRatePct": 93,
-      "apiCalls": 47325,
-      "sessions": 1949,
+      "outputTokens": 74627157,
+      "thinkingTokens": 32508338,
+      "cacheHitRatePct": 93.01,
+      "apiCalls": 47735,
+      "sessions": 1965,
       "activeDays": 21,
       "longestStreakDays": 19,
       "currentStreakDays": 19,
@@ -1187,21 +1187,21 @@
     },
     {
       "date": "2026-12-30",
-      "total": 8658468,
+      "total": 9030228,
       "codex": 0,
       "claude": 0,
-      "antigravity": 8658468,
-      "calls": 50,
-      "output": 65873
+      "antigravity": 9030228,
+      "calls": 58,
+      "output": 77194
     },
     {
       "date": "2026-12-31",
-      "total": 86344635,
+      "total": 148384303,
       "codex": 0,
       "claude": 0,
-      "antigravity": 86344635,
-      "calls": 508,
-      "output": 510888
+      "antigravity": 148384303,
+      "calls": 910,
+      "output": 1079720
     }
   ]
 }
