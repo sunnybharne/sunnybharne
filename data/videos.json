@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-31T06:08:56.322Z",
+  "fetchedAt": "2027-01-01T06:09:25.530Z",
   "videos": [
     {
       "id": "xqmfjCbvqgc",
       "title": "Normal Coding Day 2 | Building a Workflow Orchestrator",
       "url": "https://www.youtube.com/watch?v=xqmfjCbvqgc",
       "thumbnail": "https://i.ytimg.com/vi/xqmfjCbvqgc/hqdefault.jpg",
-      "views": "3K",
+      "views": "3.1K",
       "published": "1mo ago"
     },
     {
@@ -14,7 +14,7 @@
       "title": "Pi Used 51% Fewer Tokens Than Codex — But There’s a Catch",
       "url": "https://www.youtube.com/watch?v=_FB_mPdOwjM",
       "thumbnail": "https://i.ytimg.com/vi/_FB_mPdOwjM/hqdefault.jpg",
-      "views": "382",
+      "views": "385",
       "published": "4mo ago"
     },
     {
