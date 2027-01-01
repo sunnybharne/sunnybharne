@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="890" height="236" viewBox="0 0 890 236" role="img" aria-labelledby="tokenheat-title-dark tokenheat-desc-dark">
-  <title id="tokenheat-title-dark">22.30B tokens in 2026 (123 active days)</title>
-  <desc id="tokenheat-desc-dark">Daily AI coding token activity (2026) across Codex (11.94B), Claude (1.42B), Antigravity (8.94B). 95.8% cached, 24d streak, 119M output, 1.79B peak.</desc>
+  <title id="tokenheat-title-dark">22.46B tokens in 2027 (124 active days)</title>
+  <desc id="tokenheat-desc-dark">Daily AI coding token activity (2027) across Codex (11.94B), Claude (1.42B), Antigravity (9.10B). 95.9% cached, 24d streak, 121M output, 1.79B peak.</desc>
   <defs>
     <clipPath id="tokenheat-bar-clip-dark">
       <rect x="20" y="196" width="850" height="4" rx="2" />
@@ -10,8 +10,8 @@
   <rect x="0.5" y="0.5" width="889" height="235" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1" />
 
   <!-- Header -->
-  <text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.015em" fill="#e6edf3">22.30B tokens in 2026</text>
-  <text x="870" y="29" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">95.8%</tspan><tspan fill="#8b949e"> cached</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">24d</tspan><tspan fill="#8b949e"> streak</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">119M</tspan><tspan fill="#8b949e"> out</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">1.79B</tspan><tspan fill="#8b949e"> peak</tspan></text>
+  <text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.015em" fill="#e6edf3">22.46B tokens in 2027</text>
+  <text x="870" y="29" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">95.9%</tspan><tspan fill="#8b949e"> cached</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">24d</tspan><tspan fill="#8b949e"> streak</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">121M</tspan><tspan fill="#8b949e"> out</tspan><tspan fill="#6e7681">  ·  </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e6edf3">1.79B</tspan><tspan fill="#8b949e"> peak</tspan></text>
 
   <!-- Contribution matrix -->
   <rect x="20" y="44" width="746" height="140" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
@@ -25,7 +25,7 @@
     <text x="402" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Jul</text>
     <text x="467" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Aug</text>
     <text x="519" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Sep</text>
-    <text x="571" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Oct</text>
+    <text x="584" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Oct</text>
     <text x="636" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Nov</text>
     <text x="688" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#8b949e">Dec</text>
     <text x="32" y="90" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10" fill="#8b949e">Mon</text>
@@ -33,371 +33,371 @@
     <text x="32" y="142" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10" fill="#8b949e">Fri</text>
   </g>
   <g>
-    <rect x="64" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 1, 2026: No logged activity</title></rect>
-    <rect x="64" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 2, 2026: No logged activity</title></rect>
-    <rect x="64" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 3, 2026: No logged activity</title></rect>
-    <rect x="77" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 4, 2026: No logged activity</title></rect>
-    <rect x="77" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 5, 2026: No logged activity</title></rect>
-    <rect x="77" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 6, 2026: No logged activity</title></rect>
-    <rect x="77" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 7, 2026: No logged activity</title></rect>
-    <rect x="77" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 8, 2026: No logged activity</title></rect>
-    <rect x="77" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 9, 2026: No logged activity</title></rect>
-    <rect x="77" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 10, 2026: No logged activity</title></rect>
-    <rect x="90" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 11, 2026: No logged activity</title></rect>
-    <rect x="90" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 12, 2026: No logged activity</title></rect>
-    <rect x="90" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 13, 2026: No logged activity</title></rect>
-    <rect x="90" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 14, 2026: No logged activity</title></rect>
-    <rect x="90" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 15, 2026: No logged activity</title></rect>
-    <rect x="90" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 16, 2026: No logged activity</title></rect>
-    <rect x="90" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 17, 2026: No logged activity</title></rect>
-    <rect x="103" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 18, 2026: No logged activity</title></rect>
-    <rect x="103" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 19, 2026: No logged activity</title></rect>
-    <rect x="103" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 20, 2026: No logged activity</title></rect>
-    <rect x="103" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 21, 2026: No logged activity</title></rect>
-    <rect x="103" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 22, 2026: No logged activity</title></rect>
-    <rect x="103" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 23, 2026: No logged activity</title></rect>
-    <rect x="103" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 24, 2026: No logged activity</title></rect>
-    <rect x="116" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 25, 2026: No logged activity</title></rect>
-    <rect x="116" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 26, 2026: No logged activity</title></rect>
-    <rect x="116" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 27, 2026: No logged activity</title></rect>
-    <rect x="116" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 28, 2026: No logged activity</title></rect>
-    <rect x="116" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 29, 2026: No logged activity</title></rect>
-    <rect x="116" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 30, 2026: No logged activity</title></rect>
-    <rect x="116" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 31, 2026: No logged activity</title></rect>
-    <rect x="129" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 1, 2026: No logged activity</title></rect>
-    <rect x="129" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 2, 2026: No logged activity</title></rect>
-    <rect x="129" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 3, 2026: No logged activity</title></rect>
-    <rect x="129" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 4, 2026: No logged activity</title></rect>
-    <rect x="129" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 5, 2026: No logged activity</title></rect>
-    <rect x="129" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 6, 2026: No logged activity</title></rect>
-    <rect x="129" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 7, 2026: No logged activity</title></rect>
-    <rect x="142" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 8, 2026: No logged activity</title></rect>
-    <rect x="142" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 9, 2026: No logged activity</title></rect>
-    <rect x="142" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 10, 2026: No logged activity</title></rect>
-    <rect x="142" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 11, 2026: No logged activity</title></rect>
-    <rect x="142" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 12, 2026: No logged activity</title></rect>
-    <rect x="142" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 13, 2026: No logged activity</title></rect>
-    <rect x="142" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 14, 2026: No logged activity</title></rect>
-    <rect x="155" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 15, 2026: No logged activity</title></rect>
-    <rect x="155" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 16, 2026: No logged activity</title></rect>
-    <rect x="155" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 17, 2026: No logged activity</title></rect>
-    <rect x="155" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 18, 2026: No logged activity</title></rect>
-    <rect x="155" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 19, 2026: No logged activity</title></rect>
-    <rect x="155" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 20, 2026: No logged activity</title></rect>
-    <rect x="155" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 21, 2026: No logged activity</title></rect>
-    <rect x="168" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 22, 2026: No logged activity</title></rect>
-    <rect x="168" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 23, 2026: No logged activity</title></rect>
-    <rect x="168" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 24, 2026: No logged activity</title></rect>
-    <rect x="168" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 25, 2026: No logged activity</title></rect>
-    <rect x="168" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 26, 2026: No logged activity</title></rect>
-    <rect x="168" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 27, 2026: No logged activity</title></rect>
-    <rect x="168" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 28, 2026: No logged activity</title></rect>
-    <rect x="181" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 1, 2026: No logged activity</title></rect>
-    <rect x="181" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 2, 2026: No logged activity</title></rect>
-    <rect x="181" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 3, 2026: No logged activity</title></rect>
-    <rect x="181" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 4, 2026: No logged activity</title></rect>
-    <rect x="181" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 5, 2026: No logged activity</title></rect>
-    <rect x="181" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 6, 2026: No logged activity</title></rect>
-    <rect x="181" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 7, 2026: No logged activity</title></rect>
-    <rect x="194" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 8, 2026: No logged activity</title></rect>
-    <rect x="194" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 9, 2026: No logged activity</title></rect>
-    <rect x="194" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 10, 2026: No logged activity</title></rect>
-    <rect x="194" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 11, 2026: No logged activity</title></rect>
-    <rect x="194" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 12, 2026: No logged activity</title></rect>
-    <rect x="194" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 13, 2026: No logged activity</title></rect>
-    <rect x="194" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 14, 2026: No logged activity</title></rect>
-    <rect x="207" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 15, 2026: No logged activity</title></rect>
-    <rect x="207" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 16, 2026: No logged activity</title></rect>
-    <rect x="207" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 17, 2026: No logged activity</title></rect>
-    <rect x="207" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 18, 2026: No logged activity</title></rect>
-    <rect x="207" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 19, 2026: No logged activity</title></rect>
-    <rect x="207" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 20, 2026: No logged activity</title></rect>
-    <rect x="207" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 21, 2026: No logged activity</title></rect>
-    <rect x="220" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 22, 2026: No logged activity</title></rect>
-    <rect x="220" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 23, 2026: No logged activity</title></rect>
-    <rect x="220" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 24, 2026: No logged activity</title></rect>
-    <rect x="220" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 25, 2026: No logged activity</title></rect>
-    <rect x="220" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 26, 2026: No logged activity</title></rect>
-    <rect x="220" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 27, 2026: No logged activity</title></rect>
-    <rect x="220" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 28, 2026: No logged activity</title></rect>
-    <rect x="233" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 29, 2026: No logged activity</title></rect>
-    <rect x="233" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 30, 2026: No logged activity</title></rect>
-    <rect x="233" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 31, 2026: No logged activity</title></rect>
-    <rect x="233" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 1, 2026: No logged activity</title></rect>
-    <rect x="233" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 2, 2026: No logged activity</title></rect>
-    <rect x="233" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 3, 2026: No logged activity</title></rect>
-    <rect x="233" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 4, 2026: No logged activity</title></rect>
-    <rect x="246" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 5, 2026: No logged activity</title></rect>
-    <rect x="246" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 6, 2026: No logged activity</title></rect>
-    <rect x="246" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 7, 2026: No logged activity</title></rect>
-    <rect x="246" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 8, 2026: No logged activity</title></rect>
-    <rect x="246" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 9, 2026: No logged activity</title></rect>
-    <rect x="246" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 10, 2026: No logged activity</title></rect>
-    <rect x="246" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 11, 2026: No logged activity</title></rect>
-    <rect x="259" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 12, 2026: No logged activity</title></rect>
-    <rect x="259" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 13, 2026: No logged activity</title></rect>
-    <rect x="259" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 14, 2026: No logged activity</title></rect>
-    <rect x="259" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 15, 2026: No logged activity</title></rect>
-    <rect x="259" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 16, 2026: No logged activity</title></rect>
-    <rect x="259" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 17, 2026: No logged activity</title></rect>
-    <rect x="259" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 18, 2026: No logged activity</title></rect>
-    <rect x="272" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 19, 2026: No logged activity</title></rect>
-    <rect x="272" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 20, 2026: No logged activity</title></rect>
-    <rect x="272" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 21, 2026: No logged activity</title></rect>
-    <rect x="272" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 22, 2026: No logged activity</title></rect>
-    <rect x="272" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 23, 2026: No logged activity</title></rect>
-    <rect x="272" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 24, 2026: No logged activity</title></rect>
-    <rect x="272" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 25, 2026: No logged activity</title></rect>
-    <rect x="285" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 26, 2026: No logged activity</title></rect>
-    <rect x="285" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 27, 2026: No logged activity</title></rect>
-    <rect x="285" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 28, 2026: No logged activity</title></rect>
-    <rect x="285" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 29, 2026: No logged activity</title></rect>
-    <rect x="285" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 30, 2026: No logged activity</title></rect>
-    <rect x="285" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 1, 2026: No logged activity</title></rect>
-    <rect x="285" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 2, 2026: No logged activity</title></rect>
-    <rect x="298" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 3, 2026: No logged activity</title></rect>
-    <rect x="298" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 4, 2026: No logged activity</title></rect>
-    <rect x="298" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 5, 2026: No logged activity</title></rect>
-    <rect x="298" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 6, 2026: No logged activity</title></rect>
-    <rect x="298" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 7, 2026: No logged activity</title></rect>
-    <rect x="298" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 8, 2026: No logged activity</title></rect>
-    <rect x="298" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 9, 2026: No logged activity</title></rect>
-    <rect x="311" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 10, 2026: No logged activity</title></rect>
-    <rect x="311" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 11, 2026: No logged activity</title></rect>
-    <rect x="311" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 12, 2026: No logged activity</title></rect>
-    <rect x="311" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 13, 2026: No logged activity</title></rect>
-    <rect x="311" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 14, 2026: No logged activity</title></rect>
-    <rect x="311" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 15, 2026: No logged activity</title></rect>
-    <rect x="311" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 16, 2026: No logged activity</title></rect>
-    <rect x="324" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 17, 2026: No logged activity</title></rect>
-    <rect x="324" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 18, 2026: No logged activity</title></rect>
-    <rect x="324" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 19, 2026: No logged activity</title></rect>
-    <rect x="324" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 20, 2026: No logged activity</title></rect>
-    <rect x="324" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 21, 2026: No logged activity</title></rect>
-    <rect x="324" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 22, 2026: No logged activity</title></rect>
-    <rect x="324" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 23, 2026: No logged activity</title></rect>
-    <rect x="337" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 24, 2026: No logged activity</title></rect>
-    <rect x="337" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 25, 2026: No logged activity</title></rect>
-    <rect x="337" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 26, 2026: No logged activity</title></rect>
-    <rect x="337" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 27, 2026: No logged activity</title></rect>
-    <rect x="337" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 28, 2026: No logged activity</title></rect>
-    <rect x="337" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 29, 2026: No logged activity</title></rect>
-    <rect x="337" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 30, 2026: No logged activity</title></rect>
-    <rect x="350" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 31, 2026: No logged activity</title></rect>
-    <rect x="350" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 1, 2026: No logged activity</title></rect>
-    <rect x="350" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 2, 2026: No logged activity</title></rect>
-    <rect x="350" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 3, 2026: No logged activity</title></rect>
-    <rect x="350" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 4, 2026: No logged activity</title></rect>
-    <rect x="350" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 5, 2026: No logged activity</title></rect>
-    <rect x="350" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 6, 2026: No logged activity</title></rect>
-    <rect x="363" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 7, 2026: No logged activity</title></rect>
-    <rect x="363" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 8, 2026: No logged activity</title></rect>
-    <rect x="363" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 9, 2026: No logged activity</title></rect>
-    <rect x="363" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 10, 2026: No logged activity</title></rect>
-    <rect x="363" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 11, 2026: No logged activity</title></rect>
-    <rect x="363" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 12, 2026: No logged activity</title></rect>
-    <rect x="363" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 13, 2026: No logged activity</title></rect>
-    <rect x="376" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 14, 2026: No logged activity</title></rect>
-    <rect x="376" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 15, 2026: No logged activity</title></rect>
-    <rect x="376" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 16, 2026: No logged activity</title></rect>
-    <rect x="376" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 17, 2026: No logged activity</title></rect>
-    <rect x="376" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 18, 2026: No logged activity</title></rect>
-    <rect x="376" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 19, 2026: No logged activity</title></rect>
-    <rect x="376" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 20, 2026: No logged activity</title></rect>
-    <rect x="389" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 21, 2026: No logged activity</title></rect>
-    <rect x="389" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 22, 2026: No logged activity</title></rect>
-    <rect x="389" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 23, 2026: No logged activity</title></rect>
-    <rect x="389" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 24, 2026: No logged activity</title></rect>
-    <rect x="389" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 25, 2026: No logged activity</title></rect>
-    <rect x="389" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 26, 2026: No logged activity</title></rect>
-    <rect x="389" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 27, 2026: No logged activity</title></rect>
-    <rect x="402" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 28, 2026: No logged activity</title></rect>
-    <rect x="402" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 29, 2026: No logged activity</title></rect>
-    <rect x="402" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 30, 2026: No logged activity</title></rect>
-    <rect x="402" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 1, 2026: No logged activity</title></rect>
-    <rect x="402" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 2, 2026: No logged activity</title></rect>
-    <rect x="402" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 3, 2026: No logged activity</title></rect>
-    <rect x="402" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 4, 2026: No logged activity</title></rect>
-    <rect x="415" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 5, 2026: No logged activity</title></rect>
-    <rect x="415" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 6, 2026: No logged activity</title></rect>
-    <rect x="415" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 7, 2026: No logged activity</title></rect>
-    <rect x="415" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 8, 2026: No logged activity</title></rect>
-    <rect x="415" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 9, 2026: No logged activity</title></rect>
-    <rect x="415" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 10, 2026: No logged activity</title></rect>
-    <rect x="415" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 11, 2026: No logged activity</title></rect>
-    <rect x="428" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 12, 2026: No logged activity</title></rect>
-    <rect x="428" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 13, 2026: No logged activity</title></rect>
-    <rect x="428" y="98" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 14, 2026: 7.56M tokens (138 calls)</title></rect>
-    <rect x="428" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 15, 2026: 7.41M tokens (97 calls)</title></rect>
-    <rect x="428" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 16, 2026: 43.4M tokens (343 calls)</title></rect>
-    <rect x="428" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 17, 2026: 27.0M tokens (268 calls)</title></rect>
-    <rect x="428" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 18, 2026: 10.8M tokens (173 calls)</title></rect>
-    <rect x="441" y="72" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 19, 2026: 32.8M tokens (299 calls)</title></rect>
-    <rect x="441" y="85" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 20, 2026: 3.67M tokens (83 calls)</title></rect>
-    <rect x="441" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 21, 2026: 19.8M tokens (200 calls)</title></rect>
-    <rect x="441" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 22, 2026: 2.35M tokens (39 calls)</title></rect>
-    <rect x="441" y="124" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 23, 2026: 309.4K tokens (3 calls)</title></rect>
-    <rect x="441" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 24, 2026: 31.8M tokens (266 calls)</title></rect>
-    <rect x="441" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 25, 2026: 78.1M tokens (680 calls)</title></rect>
-    <rect x="454" y="72" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 26, 2026: 12.1M tokens (122 calls)</title></rect>
-    <rect x="454" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 27, 2026: 36.8M tokens (284 calls)</title></rect>
-    <rect x="454" y="98" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 28, 2026: 3.93M tokens (62 calls)</title></rect>
-    <rect x="454" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 29, 2026: 8.07M tokens (115 calls)</title></rect>
-    <rect x="454" y="124" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 30, 2026: 11.7M tokens (115 calls)</title></rect>
-    <rect x="454" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 31, 2026: 83.3M tokens (693 calls)</title></rect>
-    <rect x="454" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 1, 2026: 47.9M tokens (399 calls)</title></rect>
-    <rect x="467" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 2, 2026: No logged activity</title></rect>
-    <rect x="467" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 3, 2026: 24.6M tokens (183 calls)</title></rect>
-    <rect x="467" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 4, 2026: 35.1M tokens (277 calls)</title></rect>
-    <rect x="467" y="111" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 5, 2026: 49.4K tokens (2 calls)</title></rect>
-    <rect x="467" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 6, 2026: 29.0M tokens (248 calls)</title></rect>
-    <rect x="467" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 7, 2026: 139M tokens (1,044 calls)</title></rect>
-    <rect x="467" y="150" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 8, 2026: 621.9K tokens (14 calls)</title></rect>
-    <rect x="480" y="72" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 9, 2026: 369.6K tokens (10 calls)</title></rect>
-    <rect x="480" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 10, 2026: 56.2M tokens (451 calls)</title></rect>
-    <rect x="480" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 11, 2026: 53.7M tokens (433 calls)</title></rect>
-    <rect x="480" y="111" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 12, 2026: 182M tokens (1,649 calls)</title></rect>
-    <rect x="480" y="124" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 13, 2026: 156M tokens (1,460 calls)</title></rect>
-    <rect x="480" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 14, 2026: 54.9M tokens (600 calls)</title></rect>
-    <rect x="480" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 15, 2026: 77.0M tokens (847 calls)</title></rect>
-    <rect x="493" y="72" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 16, 2026: 57.6M tokens (507 calls)</title></rect>
-    <rect x="493" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 17, 2026: 30.5M tokens (219 calls)</title></rect>
-    <rect x="493" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 18, 2026: 17.9M tokens (184 calls)</title></rect>
-    <rect x="493" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 19, 2026: 42.9M tokens (399 calls)</title></rect>
-    <rect x="493" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 20, 2026: 48.2M tokens (751 calls)</title></rect>
-    <rect x="493" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 21, 2026: 686M tokens (4,955 calls)</title></rect>
-    <rect x="493" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 22, 2026: 1.31B tokens (5,596 calls)</title></rect>
-    <rect x="506" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 23, 2026: 204M tokens (1,675 calls)</title></rect>
-    <rect x="506" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 24, 2026: 59.9M tokens (507 calls)</title></rect>
-    <rect x="506" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 25, 2026: 175M tokens (1,356 calls)</title></rect>
-    <rect x="506" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 26, 2026: 14.7M tokens (134 calls)</title></rect>
-    <rect x="506" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 27, 2026: No logged activity</title></rect>
-    <rect x="506" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 28, 2026: 61.1M tokens (650 calls)</title></rect>
-    <rect x="506" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 29, 2026: 289M tokens (2,370 calls)</title></rect>
-    <rect x="519" y="72" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 30, 2026: 35.0M tokens (383 calls)</title></rect>
-    <rect x="519" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 31, 2026: No logged activity</title></rect>
-    <rect x="519" y="98" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 1, 2026: 2.17M tokens (43 calls)</title></rect>
-    <rect x="519" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 2, 2026: 48.4M tokens (434 calls)</title></rect>
-    <rect x="519" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 3, 2026: 47.0M tokens (433 calls)</title></rect>
-    <rect x="519" y="137" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 4, 2026: 6.62M tokens (60 calls)</title></rect>
-    <rect x="519" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 5, 2026: 5.70M tokens (119 calls)</title></rect>
-    <rect x="532" y="72" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 6, 2026: 1.29M tokens (38 calls)</title></rect>
-    <rect x="532" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 7, 2026: No logged activity</title></rect>
-    <rect x="532" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 8, 2026: No logged activity</title></rect>
-    <rect x="532" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 9, 2026: No logged activity</title></rect>
-    <rect x="532" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 10, 2026: No logged activity</title></rect>
-    <rect x="532" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 11, 2026: No logged activity</title></rect>
-    <rect x="532" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 12, 2026: No logged activity</title></rect>
-    <rect x="545" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 13, 2026: No logged activity</title></rect>
-    <rect x="545" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 14, 2026: No logged activity</title></rect>
-    <rect x="545" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 15, 2026: No logged activity</title></rect>
-    <rect x="545" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 16, 2026: 28.5M tokens (289 calls)</title></rect>
-    <rect x="545" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 17, 2026: No logged activity</title></rect>
-    <rect x="545" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 18, 2026: No logged activity</title></rect>
-    <rect x="545" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 19, 2026: No logged activity</title></rect>
-    <rect x="558" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 20, 2026: No logged activity</title></rect>
-    <rect x="558" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 21, 2026: No logged activity</title></rect>
-    <rect x="558" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 22, 2026: No logged activity</title></rect>
-    <rect x="558" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 23, 2026: No logged activity</title></rect>
-    <rect x="558" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 24, 2026: No logged activity</title></rect>
-    <rect x="558" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 25, 2026: No logged activity</title></rect>
-    <rect x="558" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 26, 2026: No logged activity</title></rect>
-    <rect x="571" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 27, 2026: No logged activity</title></rect>
-    <rect x="571" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 28, 2026: No logged activity</title></rect>
-    <rect x="571" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 29, 2026: No logged activity</title></rect>
-    <rect x="571" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 30, 2026: No logged activity</title></rect>
-    <rect x="571" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 1, 2026: No logged activity</title></rect>
-    <rect x="571" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 2, 2026: No logged activity</title></rect>
-    <rect x="571" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 3, 2026: 16.1M tokens (172 calls)</title></rect>
-    <rect x="584" y="72" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 4, 2026: 10.0M tokens (145 calls)</title></rect>
-    <rect x="584" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 5, 2026: 81.3M tokens (853 calls)</title></rect>
-    <rect x="584" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 6, 2026: No logged activity</title></rect>
-    <rect x="584" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 7, 2026: No logged activity</title></rect>
-    <rect x="584" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 8, 2026: No logged activity</title></rect>
-    <rect x="584" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 9, 2026: 110M tokens (967 calls)</title></rect>
-    <rect x="584" y="150" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 10, 2026: 6.25M tokens (78 calls)</title></rect>
-    <rect x="597" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 11, 2026: No logged activity</title></rect>
-    <rect x="597" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 12, 2026: 295M tokens (2,993 calls)</title></rect>
-    <rect x="597" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 13, 2026: 475M tokens (4,636 calls)</title></rect>
-    <rect x="597" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 14, 2026: 49.0M tokens (376 calls)</title></rect>
-    <rect x="597" y="124" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 15, 2026: 1.67M tokens (6 calls)</title></rect>
-    <rect x="597" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 16, 2026: 16.6M tokens (148 calls)</title></rect>
-    <rect x="597" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 17, 2026: 399M tokens (2,563 calls)</title></rect>
-    <rect x="610" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 18, 2026: 565M tokens (3,726 calls)</title></rect>
-    <rect x="610" y="85" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 19, 2026: 45.6M tokens (341 calls)</title></rect>
-    <rect x="610" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 20, 2026: 46.3M tokens (464 calls)</title></rect>
-    <rect x="610" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 21, 2026: 36.1M tokens (369 calls)</title></rect>
-    <rect x="610" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 22, 2026: 24.2M tokens (214 calls)</title></rect>
-    <rect x="610" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 23, 2026: 16.6M tokens (100 calls)</title></rect>
-    <rect x="610" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 24, 2026: No logged activity</title></rect>
-    <rect x="623" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 25, 2026: 124M tokens (721 calls)</title></rect>
-    <rect x="623" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 26, 2026: 119M tokens (1,042 calls)</title></rect>
-    <rect x="623" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 27, 2026: No logged activity</title></rect>
-    <rect x="623" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 28, 2026: 13.7M tokens (122 calls)</title></rect>
-    <rect x="623" y="124" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 29, 2026: 4.58M tokens (42 calls)</title></rect>
-    <rect x="623" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 30, 2026: No logged activity</title></rect>
-    <rect x="623" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 31, 2026: 90.1M tokens (725 calls)</title></rect>
-    <rect x="636" y="72" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 1, 2026: 48.2M tokens (410 calls)</title></rect>
-    <rect x="636" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 2, 2026: No logged activity</title></rect>
-    <rect x="636" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 3, 2026: No logged activity</title></rect>
-    <rect x="636" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 4, 2026: 17.4M tokens (195 calls)</title></rect>
-    <rect x="636" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 5, 2026: 63.6M tokens (244 calls)</title></rect>
-    <rect x="636" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 6, 2026: No logged activity</title></rect>
-    <rect x="636" y="150" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 7, 2026: 1.23M tokens (32 calls)</title></rect>
-    <rect x="649" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 8, 2026: No logged activity</title></rect>
-    <rect x="649" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 9, 2026: No logged activity</title></rect>
-    <rect x="649" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 10, 2026: No logged activity</title></rect>
-    <rect x="649" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 11, 2026: 9.66M tokens (94 calls)</title></rect>
-    <rect x="649" y="124" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 12, 2026: 275M tokens (2,358 calls)</title></rect>
-    <rect x="649" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 13, 2026: 643M tokens (3,970 calls)</title></rect>
-    <rect x="649" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 14, 2026: 223M tokens (1,649 calls)</title></rect>
-    <rect x="662" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 15, 2026: 709M tokens (5,266 calls)</title></rect>
-    <rect x="662" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 16, 2026: 288M tokens (2,484 calls)</title></rect>
-    <rect x="662" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 17, 2026: No logged activity</title></rect>
-    <rect x="662" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 18, 2026: 4.14M tokens (41 calls)</title></rect>
-    <rect x="662" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 19, 2026: 22.6M tokens (188 calls)</title></rect>
-    <rect x="662" y="137" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 20, 2026: 94.7M tokens (546 calls)</title></rect>
-    <rect x="662" y="150" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 21, 2026: 34.3M tokens (509 calls)</title></rect>
-    <rect x="675" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 22, 2026: 123M tokens (770 calls)</title></rect>
-    <rect x="675" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 23, 2026: 281M tokens (1,977 calls)</title></rect>
-    <rect x="675" y="98" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 24, 2026: 42.9M tokens (299 calls)</title></rect>
-    <rect x="675" y="111" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 25, 2026: 613M tokens (4,048 calls)</title></rect>
-    <rect x="675" y="124" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 26, 2026: 386M tokens (2,023 calls)</title></rect>
-    <rect x="675" y="137" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 27, 2026: 6.13M tokens (91 calls)</title></rect>
-    <rect x="675" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 28, 2026: 160M tokens (1,173 calls)</title></rect>
-    <rect x="688" y="72" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 29, 2026: 133.5K tokens (4 calls)</title></rect>
-    <rect x="688" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 30, 2026: No logged activity</title></rect>
-    <rect x="688" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 1, 2026: 778M tokens (3,138 calls)</title></rect>
-    <rect x="688" y="111" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 2, 2026: 209M tokens (1,331 calls)</title></rect>
-    <rect x="688" y="124" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 3, 2026: 30.0K tokens (1 calls)</title></rect>
-    <rect x="688" y="137" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 4, 2026: 5.26M tokens (63 calls)</title></rect>
-    <rect x="688" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 5, 2026: No logged activity</title></rect>
-    <rect x="701" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 6, 2026: No logged activity</title></rect>
-    <rect x="701" y="85" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 7, 2026: 41.8K tokens (1 calls)</title></rect>
-    <rect x="701" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 8, 2026: No logged activity</title></rect>
-    <rect x="701" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 9, 2026: No logged activity</title></rect>
-    <rect x="701" y="124" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 10, 2026: 21.1M tokens (182 calls)</title></rect>
-    <rect x="701" y="137" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 11, 2026: 7.84M tokens (22 calls)</title></rect>
-    <rect x="701" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 12, 2026: No logged activity</title></rect>
-    <rect x="714" y="72" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 13, 2026: 145.0K tokens (5 calls)</title></rect>
-    <rect x="714" y="85" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 14, 2026: 8.98M tokens (155 calls)</title></rect>
-    <rect x="714" y="98" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 15, 2026: 3.39M tokens (135 calls)</title></rect>
-    <rect x="714" y="111" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 16, 2026: 141M tokens (928 calls)</title></rect>
-    <rect x="714" y="124" width="10" height="10" rx="2" fill="#0e4429" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 17, 2026: 28.8K tokens (2 calls)</title></rect>
-    <rect x="714" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 18, 2026: 440M tokens (3,065 calls)</title></rect>
-    <rect x="714" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 19, 2026: 556M tokens (3,373 calls)</title></rect>
-    <rect x="727" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 20, 2026: 1.39B tokens (6,758 calls)</title></rect>
-    <rect x="727" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 21, 2026: 1.56B tokens (9,480 calls)</title></rect>
-    <rect x="727" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 22, 2026: 1.08B tokens (6,420 calls)</title></rect>
-    <rect x="727" y="111" width="10" height="10" rx="2" fill="#26a641" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 23, 2026: 48.2M tokens (270 calls)</title></rect>
-    <rect x="727" y="124" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 24, 2026: 1.05B tokens (5,141 calls)</title></rect>
-    <rect x="727" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 25, 2026: 394M tokens (1,825 calls)</title></rect>
-    <rect x="727" y="150" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 26, 2026: 880M tokens (3,999 calls)</title></rect>
-    <rect x="740" y="72" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 27, 2026: 1.79B tokens (9,412 calls)</title></rect>
-    <rect x="740" y="85" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 28, 2026: 277M tokens (1,743 calls)</title></rect>
-    <rect x="740" y="98" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 29, 2026: 467M tokens (2,420 calls)</title></rect>
-    <rect x="740" y="111" width="10" height="10" rx="2" fill="#006d32" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 30, 2026: 9.03M tokens (58 calls)</title></rect>
-    <rect x="740" y="124" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 31, 2026: 148M tokens (910 calls)</title></rect>
+    <rect x="64" y="137" width="10" height="10" rx="2" fill="#39d353" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 1, 2027: 123M tokens (575 calls)</title></rect>
+    <rect x="64" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 2, 2027: No logged activity</title></rect>
+    <rect x="77" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 3, 2027: No logged activity</title></rect>
+    <rect x="77" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 4, 2027: No logged activity</title></rect>
+    <rect x="77" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 5, 2027: No logged activity</title></rect>
+    <rect x="77" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 6, 2027: No logged activity</title></rect>
+    <rect x="77" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 7, 2027: No logged activity</title></rect>
+    <rect x="77" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 8, 2027: No logged activity</title></rect>
+    <rect x="77" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 9, 2027: No logged activity</title></rect>
+    <rect x="90" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 10, 2027: No logged activity</title></rect>
+    <rect x="90" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 11, 2027: No logged activity</title></rect>
+    <rect x="90" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 12, 2027: No logged activity</title></rect>
+    <rect x="90" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 13, 2027: No logged activity</title></rect>
+    <rect x="90" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 14, 2027: No logged activity</title></rect>
+    <rect x="90" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 15, 2027: No logged activity</title></rect>
+    <rect x="90" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 16, 2027: No logged activity</title></rect>
+    <rect x="103" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 17, 2027: No logged activity</title></rect>
+    <rect x="103" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 18, 2027: No logged activity</title></rect>
+    <rect x="103" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 19, 2027: No logged activity</title></rect>
+    <rect x="103" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 20, 2027: No logged activity</title></rect>
+    <rect x="103" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 21, 2027: No logged activity</title></rect>
+    <rect x="103" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 22, 2027: No logged activity</title></rect>
+    <rect x="103" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 23, 2027: No logged activity</title></rect>
+    <rect x="116" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 24, 2027: No logged activity</title></rect>
+    <rect x="116" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jan 25, 2027: No logged activity</title></rect>
+    <rect x="116" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jan 26, 2027: No logged activity</title></rect>
+    <rect x="116" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jan 27, 2027: No logged activity</title></rect>
+    <rect x="116" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jan 28, 2027: No logged activity</title></rect>
+    <rect x="116" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jan 29, 2027: No logged activity</title></rect>
+    <rect x="116" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jan 30, 2027: No logged activity</title></rect>
+    <rect x="129" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jan 31, 2027: No logged activity</title></rect>
+    <rect x="129" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 1, 2027: No logged activity</title></rect>
+    <rect x="129" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 2, 2027: No logged activity</title></rect>
+    <rect x="129" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 3, 2027: No logged activity</title></rect>
+    <rect x="129" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 4, 2027: No logged activity</title></rect>
+    <rect x="129" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 5, 2027: No logged activity</title></rect>
+    <rect x="129" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 6, 2027: No logged activity</title></rect>
+    <rect x="142" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 7, 2027: No logged activity</title></rect>
+    <rect x="142" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 8, 2027: No logged activity</title></rect>
+    <rect x="142" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 9, 2027: No logged activity</title></rect>
+    <rect x="142" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 10, 2027: No logged activity</title></rect>
+    <rect x="142" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 11, 2027: No logged activity</title></rect>
+    <rect x="142" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 12, 2027: No logged activity</title></rect>
+    <rect x="142" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 13, 2027: No logged activity</title></rect>
+    <rect x="155" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 14, 2027: No logged activity</title></rect>
+    <rect x="155" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 15, 2027: No logged activity</title></rect>
+    <rect x="155" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 16, 2027: No logged activity</title></rect>
+    <rect x="155" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 17, 2027: No logged activity</title></rect>
+    <rect x="155" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 18, 2027: No logged activity</title></rect>
+    <rect x="155" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 19, 2027: No logged activity</title></rect>
+    <rect x="155" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 20, 2027: No logged activity</title></rect>
+    <rect x="168" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 21, 2027: No logged activity</title></rect>
+    <rect x="168" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Feb 22, 2027: No logged activity</title></rect>
+    <rect x="168" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Feb 23, 2027: No logged activity</title></rect>
+    <rect x="168" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Feb 24, 2027: No logged activity</title></rect>
+    <rect x="168" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Feb 25, 2027: No logged activity</title></rect>
+    <rect x="168" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Feb 26, 2027: No logged activity</title></rect>
+    <rect x="168" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Feb 27, 2027: No logged activity</title></rect>
+    <rect x="181" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Feb 28, 2027: No logged activity</title></rect>
+    <rect x="181" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 1, 2027: No logged activity</title></rect>
+    <rect x="181" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 2, 2027: No logged activity</title></rect>
+    <rect x="181" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 3, 2027: No logged activity</title></rect>
+    <rect x="181" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 4, 2027: No logged activity</title></rect>
+    <rect x="181" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 5, 2027: No logged activity</title></rect>
+    <rect x="181" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 6, 2027: No logged activity</title></rect>
+    <rect x="194" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 7, 2027: No logged activity</title></rect>
+    <rect x="194" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 8, 2027: No logged activity</title></rect>
+    <rect x="194" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 9, 2027: No logged activity</title></rect>
+    <rect x="194" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 10, 2027: No logged activity</title></rect>
+    <rect x="194" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 11, 2027: No logged activity</title></rect>
+    <rect x="194" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 12, 2027: No logged activity</title></rect>
+    <rect x="194" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 13, 2027: No logged activity</title></rect>
+    <rect x="207" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 14, 2027: No logged activity</title></rect>
+    <rect x="207" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 15, 2027: No logged activity</title></rect>
+    <rect x="207" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 16, 2027: No logged activity</title></rect>
+    <rect x="207" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 17, 2027: No logged activity</title></rect>
+    <rect x="207" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 18, 2027: No logged activity</title></rect>
+    <rect x="207" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 19, 2027: No logged activity</title></rect>
+    <rect x="207" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 20, 2027: No logged activity</title></rect>
+    <rect x="220" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 21, 2027: No logged activity</title></rect>
+    <rect x="220" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 22, 2027: No logged activity</title></rect>
+    <rect x="220" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 23, 2027: No logged activity</title></rect>
+    <rect x="220" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 24, 2027: No logged activity</title></rect>
+    <rect x="220" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Mar 25, 2027: No logged activity</title></rect>
+    <rect x="220" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Mar 26, 2027: No logged activity</title></rect>
+    <rect x="220" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Mar 27, 2027: No logged activity</title></rect>
+    <rect x="233" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Mar 28, 2027: No logged activity</title></rect>
+    <rect x="233" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Mar 29, 2027: No logged activity</title></rect>
+    <rect x="233" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Mar 30, 2027: No logged activity</title></rect>
+    <rect x="233" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Mar 31, 2027: No logged activity</title></rect>
+    <rect x="233" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 1, 2027: No logged activity</title></rect>
+    <rect x="233" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 2, 2027: No logged activity</title></rect>
+    <rect x="233" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 3, 2027: No logged activity</title></rect>
+    <rect x="246" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 4, 2027: No logged activity</title></rect>
+    <rect x="246" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 5, 2027: No logged activity</title></rect>
+    <rect x="246" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 6, 2027: No logged activity</title></rect>
+    <rect x="246" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 7, 2027: No logged activity</title></rect>
+    <rect x="246" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 8, 2027: No logged activity</title></rect>
+    <rect x="246" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 9, 2027: No logged activity</title></rect>
+    <rect x="246" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 10, 2027: No logged activity</title></rect>
+    <rect x="259" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 11, 2027: No logged activity</title></rect>
+    <rect x="259" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 12, 2027: No logged activity</title></rect>
+    <rect x="259" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 13, 2027: No logged activity</title></rect>
+    <rect x="259" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 14, 2027: No logged activity</title></rect>
+    <rect x="259" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 15, 2027: No logged activity</title></rect>
+    <rect x="259" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 16, 2027: No logged activity</title></rect>
+    <rect x="259" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 17, 2027: No logged activity</title></rect>
+    <rect x="272" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 18, 2027: No logged activity</title></rect>
+    <rect x="272" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 19, 2027: No logged activity</title></rect>
+    <rect x="272" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 20, 2027: No logged activity</title></rect>
+    <rect x="272" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 21, 2027: No logged activity</title></rect>
+    <rect x="272" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 22, 2027: No logged activity</title></rect>
+    <rect x="272" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 23, 2027: No logged activity</title></rect>
+    <rect x="272" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Apr 24, 2027: No logged activity</title></rect>
+    <rect x="285" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Apr 25, 2027: No logged activity</title></rect>
+    <rect x="285" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Apr 26, 2027: No logged activity</title></rect>
+    <rect x="285" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Apr 27, 2027: No logged activity</title></rect>
+    <rect x="285" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Apr 28, 2027: No logged activity</title></rect>
+    <rect x="285" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Apr 29, 2027: No logged activity</title></rect>
+    <rect x="285" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Apr 30, 2027: No logged activity</title></rect>
+    <rect x="285" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 1, 2027: No logged activity</title></rect>
+    <rect x="298" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 2, 2027: No logged activity</title></rect>
+    <rect x="298" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 3, 2027: No logged activity</title></rect>
+    <rect x="298" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 4, 2027: No logged activity</title></rect>
+    <rect x="298" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 5, 2027: No logged activity</title></rect>
+    <rect x="298" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 6, 2027: No logged activity</title></rect>
+    <rect x="298" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 7, 2027: No logged activity</title></rect>
+    <rect x="298" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 8, 2027: No logged activity</title></rect>
+    <rect x="311" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 9, 2027: No logged activity</title></rect>
+    <rect x="311" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 10, 2027: No logged activity</title></rect>
+    <rect x="311" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 11, 2027: No logged activity</title></rect>
+    <rect x="311" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 12, 2027: No logged activity</title></rect>
+    <rect x="311" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 13, 2027: No logged activity</title></rect>
+    <rect x="311" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 14, 2027: No logged activity</title></rect>
+    <rect x="311" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 15, 2027: No logged activity</title></rect>
+    <rect x="324" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 16, 2027: No logged activity</title></rect>
+    <rect x="324" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 17, 2027: No logged activity</title></rect>
+    <rect x="324" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 18, 2027: No logged activity</title></rect>
+    <rect x="324" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 19, 2027: No logged activity</title></rect>
+    <rect x="324" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 20, 2027: No logged activity</title></rect>
+    <rect x="324" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 21, 2027: No logged activity</title></rect>
+    <rect x="324" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 22, 2027: No logged activity</title></rect>
+    <rect x="337" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 23, 2027: No logged activity</title></rect>
+    <rect x="337" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 24, 2027: No logged activity</title></rect>
+    <rect x="337" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, May 25, 2027: No logged activity</title></rect>
+    <rect x="337" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, May 26, 2027: No logged activity</title></rect>
+    <rect x="337" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, May 27, 2027: No logged activity</title></rect>
+    <rect x="337" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, May 28, 2027: No logged activity</title></rect>
+    <rect x="337" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, May 29, 2027: No logged activity</title></rect>
+    <rect x="350" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, May 30, 2027: No logged activity</title></rect>
+    <rect x="350" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, May 31, 2027: No logged activity</title></rect>
+    <rect x="350" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 1, 2027: No logged activity</title></rect>
+    <rect x="350" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 2, 2027: No logged activity</title></rect>
+    <rect x="350" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 3, 2027: No logged activity</title></rect>
+    <rect x="350" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 4, 2027: No logged activity</title></rect>
+    <rect x="350" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 5, 2027: No logged activity</title></rect>
+    <rect x="363" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 6, 2027: No logged activity</title></rect>
+    <rect x="363" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 7, 2027: No logged activity</title></rect>
+    <rect x="363" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 8, 2027: No logged activity</title></rect>
+    <rect x="363" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 9, 2027: No logged activity</title></rect>
+    <rect x="363" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 10, 2027: No logged activity</title></rect>
+    <rect x="363" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 11, 2027: No logged activity</title></rect>
+    <rect x="363" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 12, 2027: No logged activity</title></rect>
+    <rect x="376" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 13, 2027: No logged activity</title></rect>
+    <rect x="376" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 14, 2027: No logged activity</title></rect>
+    <rect x="376" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 15, 2027: No logged activity</title></rect>
+    <rect x="376" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 16, 2027: No logged activity</title></rect>
+    <rect x="376" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 17, 2027: No logged activity</title></rect>
+    <rect x="376" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 18, 2027: No logged activity</title></rect>
+    <rect x="376" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 19, 2027: No logged activity</title></rect>
+    <rect x="389" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 20, 2027: No logged activity</title></rect>
+    <rect x="389" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 21, 2027: No logged activity</title></rect>
+    <rect x="389" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 22, 2027: No logged activity</title></rect>
+    <rect x="389" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 23, 2027: No logged activity</title></rect>
+    <rect x="389" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jun 24, 2027: No logged activity</title></rect>
+    <rect x="389" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jun 25, 2027: No logged activity</title></rect>
+    <rect x="389" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jun 26, 2027: No logged activity</title></rect>
+    <rect x="402" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jun 27, 2027: No logged activity</title></rect>
+    <rect x="402" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jun 28, 2027: No logged activity</title></rect>
+    <rect x="402" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jun 29, 2027: No logged activity</title></rect>
+    <rect x="402" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jun 30, 2027: No logged activity</title></rect>
+    <rect x="402" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 1, 2027: No logged activity</title></rect>
+    <rect x="402" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 2, 2027: No logged activity</title></rect>
+    <rect x="402" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 3, 2027: No logged activity</title></rect>
+    <rect x="415" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 4, 2027: No logged activity</title></rect>
+    <rect x="415" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 5, 2027: No logged activity</title></rect>
+    <rect x="415" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 6, 2027: No logged activity</title></rect>
+    <rect x="415" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 7, 2027: No logged activity</title></rect>
+    <rect x="415" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 8, 2027: No logged activity</title></rect>
+    <rect x="415" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 9, 2027: No logged activity</title></rect>
+    <rect x="415" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 10, 2027: No logged activity</title></rect>
+    <rect x="428" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 11, 2027: No logged activity</title></rect>
+    <rect x="428" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 12, 2027: No logged activity</title></rect>
+    <rect x="428" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 13, 2027: No logged activity</title></rect>
+    <rect x="428" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 14, 2027: No logged activity</title></rect>
+    <rect x="428" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 15, 2027: No logged activity</title></rect>
+    <rect x="428" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 16, 2027: No logged activity</title></rect>
+    <rect x="428" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 17, 2027: No logged activity</title></rect>
+    <rect x="441" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 18, 2027: No logged activity</title></rect>
+    <rect x="441" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 19, 2027: No logged activity</title></rect>
+    <rect x="441" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 20, 2027: No logged activity</title></rect>
+    <rect x="441" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 21, 2027: No logged activity</title></rect>
+    <rect x="441" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 22, 2027: No logged activity</title></rect>
+    <rect x="441" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 23, 2027: No logged activity</title></rect>
+    <rect x="441" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 24, 2027: No logged activity</title></rect>
+    <rect x="454" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Jul 25, 2027: No logged activity</title></rect>
+    <rect x="454" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Jul 26, 2027: No logged activity</title></rect>
+    <rect x="454" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Jul 27, 2027: No logged activity</title></rect>
+    <rect x="454" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Jul 28, 2027: No logged activity</title></rect>
+    <rect x="454" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Jul 29, 2027: No logged activity</title></rect>
+    <rect x="454" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Jul 30, 2027: No logged activity</title></rect>
+    <rect x="454" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Jul 31, 2027: No logged activity</title></rect>
+    <rect x="467" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 1, 2027: No logged activity</title></rect>
+    <rect x="467" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 2, 2027: No logged activity</title></rect>
+    <rect x="467" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 3, 2027: No logged activity</title></rect>
+    <rect x="467" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 4, 2027: No logged activity</title></rect>
+    <rect x="467" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 5, 2027: No logged activity</title></rect>
+    <rect x="467" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 6, 2027: No logged activity</title></rect>
+    <rect x="467" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 7, 2027: No logged activity</title></rect>
+    <rect x="480" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 8, 2027: No logged activity</title></rect>
+    <rect x="480" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 9, 2027: No logged activity</title></rect>
+    <rect x="480" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 10, 2027: No logged activity</title></rect>
+    <rect x="480" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 11, 2027: No logged activity</title></rect>
+    <rect x="480" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 12, 2027: No logged activity</title></rect>
+    <rect x="480" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 13, 2027: No logged activity</title></rect>
+    <rect x="480" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 14, 2027: No logged activity</title></rect>
+    <rect x="493" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 15, 2027: No logged activity</title></rect>
+    <rect x="493" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 16, 2027: No logged activity</title></rect>
+    <rect x="493" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 17, 2027: No logged activity</title></rect>
+    <rect x="493" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 18, 2027: No logged activity</title></rect>
+    <rect x="493" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 19, 2027: No logged activity</title></rect>
+    <rect x="493" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 20, 2027: No logged activity</title></rect>
+    <rect x="493" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 21, 2027: No logged activity</title></rect>
+    <rect x="506" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 22, 2027: No logged activity</title></rect>
+    <rect x="506" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 23, 2027: No logged activity</title></rect>
+    <rect x="506" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 24, 2027: No logged activity</title></rect>
+    <rect x="506" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Aug 25, 2027: No logged activity</title></rect>
+    <rect x="506" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Aug 26, 2027: No logged activity</title></rect>
+    <rect x="506" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Aug 27, 2027: No logged activity</title></rect>
+    <rect x="506" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Aug 28, 2027: No logged activity</title></rect>
+    <rect x="519" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Aug 29, 2027: No logged activity</title></rect>
+    <rect x="519" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Aug 30, 2027: No logged activity</title></rect>
+    <rect x="519" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Aug 31, 2027: No logged activity</title></rect>
+    <rect x="519" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 1, 2027: No logged activity</title></rect>
+    <rect x="519" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 2, 2027: No logged activity</title></rect>
+    <rect x="519" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 3, 2027: No logged activity</title></rect>
+    <rect x="519" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 4, 2027: No logged activity</title></rect>
+    <rect x="532" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 5, 2027: No logged activity</title></rect>
+    <rect x="532" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 6, 2027: No logged activity</title></rect>
+    <rect x="532" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 7, 2027: No logged activity</title></rect>
+    <rect x="532" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 8, 2027: No logged activity</title></rect>
+    <rect x="532" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 9, 2027: No logged activity</title></rect>
+    <rect x="532" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 10, 2027: No logged activity</title></rect>
+    <rect x="532" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 11, 2027: No logged activity</title></rect>
+    <rect x="545" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 12, 2027: No logged activity</title></rect>
+    <rect x="545" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 13, 2027: No logged activity</title></rect>
+    <rect x="545" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 14, 2027: No logged activity</title></rect>
+    <rect x="545" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 15, 2027: No logged activity</title></rect>
+    <rect x="545" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 16, 2027: No logged activity</title></rect>
+    <rect x="545" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 17, 2027: No logged activity</title></rect>
+    <rect x="545" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 18, 2027: No logged activity</title></rect>
+    <rect x="558" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 19, 2027: No logged activity</title></rect>
+    <rect x="558" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 20, 2027: No logged activity</title></rect>
+    <rect x="558" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 21, 2027: No logged activity</title></rect>
+    <rect x="558" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 22, 2027: No logged activity</title></rect>
+    <rect x="558" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 23, 2027: No logged activity</title></rect>
+    <rect x="558" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Sep 24, 2027: No logged activity</title></rect>
+    <rect x="558" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Sep 25, 2027: No logged activity</title></rect>
+    <rect x="571" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Sep 26, 2027: No logged activity</title></rect>
+    <rect x="571" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Sep 27, 2027: No logged activity</title></rect>
+    <rect x="571" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Sep 28, 2027: No logged activity</title></rect>
+    <rect x="571" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Sep 29, 2027: No logged activity</title></rect>
+    <rect x="571" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Sep 30, 2027: No logged activity</title></rect>
+    <rect x="571" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 1, 2027: No logged activity</title></rect>
+    <rect x="571" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 2, 2027: No logged activity</title></rect>
+    <rect x="584" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 3, 2027: No logged activity</title></rect>
+    <rect x="584" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 4, 2027: No logged activity</title></rect>
+    <rect x="584" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 5, 2027: No logged activity</title></rect>
+    <rect x="584" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 6, 2027: No logged activity</title></rect>
+    <rect x="584" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 7, 2027: No logged activity</title></rect>
+    <rect x="584" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 8, 2027: No logged activity</title></rect>
+    <rect x="584" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 9, 2027: No logged activity</title></rect>
+    <rect x="597" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 10, 2027: No logged activity</title></rect>
+    <rect x="597" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 11, 2027: No logged activity</title></rect>
+    <rect x="597" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 12, 2027: No logged activity</title></rect>
+    <rect x="597" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 13, 2027: No logged activity</title></rect>
+    <rect x="597" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 14, 2027: No logged activity</title></rect>
+    <rect x="597" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 15, 2027: No logged activity</title></rect>
+    <rect x="597" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 16, 2027: No logged activity</title></rect>
+    <rect x="610" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 17, 2027: No logged activity</title></rect>
+    <rect x="610" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 18, 2027: No logged activity</title></rect>
+    <rect x="610" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 19, 2027: No logged activity</title></rect>
+    <rect x="610" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 20, 2027: No logged activity</title></rect>
+    <rect x="610" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 21, 2027: No logged activity</title></rect>
+    <rect x="610" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 22, 2027: No logged activity</title></rect>
+    <rect x="610" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 23, 2027: No logged activity</title></rect>
+    <rect x="623" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 24, 2027: No logged activity</title></rect>
+    <rect x="623" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Oct 25, 2027: No logged activity</title></rect>
+    <rect x="623" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Oct 26, 2027: No logged activity</title></rect>
+    <rect x="623" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Oct 27, 2027: No logged activity</title></rect>
+    <rect x="623" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Oct 28, 2027: No logged activity</title></rect>
+    <rect x="623" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Oct 29, 2027: No logged activity</title></rect>
+    <rect x="623" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Oct 30, 2027: No logged activity</title></rect>
+    <rect x="636" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Oct 31, 2027: No logged activity</title></rect>
+    <rect x="636" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 1, 2027: No logged activity</title></rect>
+    <rect x="636" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 2, 2027: No logged activity</title></rect>
+    <rect x="636" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 3, 2027: No logged activity</title></rect>
+    <rect x="636" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 4, 2027: No logged activity</title></rect>
+    <rect x="636" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 5, 2027: No logged activity</title></rect>
+    <rect x="636" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 6, 2027: No logged activity</title></rect>
+    <rect x="649" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 7, 2027: No logged activity</title></rect>
+    <rect x="649" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 8, 2027: No logged activity</title></rect>
+    <rect x="649" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 9, 2027: No logged activity</title></rect>
+    <rect x="649" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 10, 2027: No logged activity</title></rect>
+    <rect x="649" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 11, 2027: No logged activity</title></rect>
+    <rect x="649" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 12, 2027: No logged activity</title></rect>
+    <rect x="649" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 13, 2027: No logged activity</title></rect>
+    <rect x="662" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 14, 2027: No logged activity</title></rect>
+    <rect x="662" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 15, 2027: No logged activity</title></rect>
+    <rect x="662" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 16, 2027: No logged activity</title></rect>
+    <rect x="662" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 17, 2027: No logged activity</title></rect>
+    <rect x="662" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 18, 2027: No logged activity</title></rect>
+    <rect x="662" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 19, 2027: No logged activity</title></rect>
+    <rect x="662" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 20, 2027: No logged activity</title></rect>
+    <rect x="675" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 21, 2027: No logged activity</title></rect>
+    <rect x="675" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 22, 2027: No logged activity</title></rect>
+    <rect x="675" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 23, 2027: No logged activity</title></rect>
+    <rect x="675" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Nov 24, 2027: No logged activity</title></rect>
+    <rect x="675" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Nov 25, 2027: No logged activity</title></rect>
+    <rect x="675" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Nov 26, 2027: No logged activity</title></rect>
+    <rect x="675" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Nov 27, 2027: No logged activity</title></rect>
+    <rect x="688" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Nov 28, 2027: No logged activity</title></rect>
+    <rect x="688" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Nov 29, 2027: No logged activity</title></rect>
+    <rect x="688" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Nov 30, 2027: No logged activity</title></rect>
+    <rect x="688" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 1, 2027: No logged activity</title></rect>
+    <rect x="688" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 2, 2027: No logged activity</title></rect>
+    <rect x="688" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 3, 2027: No logged activity</title></rect>
+    <rect x="688" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 4, 2027: No logged activity</title></rect>
+    <rect x="701" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 5, 2027: No logged activity</title></rect>
+    <rect x="701" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 6, 2027: No logged activity</title></rect>
+    <rect x="701" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 7, 2027: No logged activity</title></rect>
+    <rect x="701" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 8, 2027: No logged activity</title></rect>
+    <rect x="701" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 9, 2027: No logged activity</title></rect>
+    <rect x="701" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 10, 2027: No logged activity</title></rect>
+    <rect x="701" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 11, 2027: No logged activity</title></rect>
+    <rect x="714" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 12, 2027: No logged activity</title></rect>
+    <rect x="714" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 13, 2027: No logged activity</title></rect>
+    <rect x="714" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 14, 2027: No logged activity</title></rect>
+    <rect x="714" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 15, 2027: No logged activity</title></rect>
+    <rect x="714" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 16, 2027: No logged activity</title></rect>
+    <rect x="714" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 17, 2027: No logged activity</title></rect>
+    <rect x="714" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 18, 2027: No logged activity</title></rect>
+    <rect x="727" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 19, 2027: No logged activity</title></rect>
+    <rect x="727" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 20, 2027: No logged activity</title></rect>
+    <rect x="727" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 21, 2027: No logged activity</title></rect>
+    <rect x="727" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 22, 2027: No logged activity</title></rect>
+    <rect x="727" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 23, 2027: No logged activity</title></rect>
+    <rect x="727" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 24, 2027: No logged activity</title></rect>
+    <rect x="727" y="150" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sat, Dec 25, 2027: No logged activity</title></rect>
+    <rect x="740" y="72" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Sun, Dec 26, 2027: No logged activity</title></rect>
+    <rect x="740" y="85" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Mon, Dec 27, 2027: No logged activity</title></rect>
+    <rect x="740" y="98" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Tue, Dec 28, 2027: No logged activity</title></rect>
+    <rect x="740" y="111" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Wed, Dec 29, 2027: No logged activity</title></rect>
+    <rect x="740" y="124" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Thu, Dec 30, 2027: No logged activity</title></rect>
+    <rect x="740" y="137" width="10" height="10" rx="2" fill="#161b22" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1"><title>Fri, Dec 31, 2027: No logged activity</title></rect>
   </g>
   <g>
     <text x="34" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">tokenheat · local telemetry (2 machines)</text>
@@ -413,23 +413,24 @@
   <!-- Right-hand year rail -->
   <g>
     <rect x="780" y="44" width="90" height="29" rx="6" fill="#1f6feb" />
-    <text x="794" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">2026</text>
-    <text x="794" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8b949e">2025</text>
+    <text x="794" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">2027</text>
+    <text x="794" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8b949e">2026</text>
+    <text x="794" y="133" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8b949e">All</text>
   </g>
 
   <!-- Ultra-slim 4px provider bar and legend -->
   <g clip-path="url(#tokenheat-bar-clip-dark)">
-    <rect x="20" y="196" width="453" height="4" fill="#3fb950" />
-    <rect x="475" y="196" width="54" height="4" fill="#f0883e" />
-    <rect x="531" y="196" width="339" height="4" fill="#58a6ff" />
+    <rect x="20" y="196" width="450" height="4" fill="#3fb950" />
+    <rect x="472" y="196" width="53" height="4" fill="#f0883e" />
+    <rect x="527" y="196" width="343" height="4" fill="#58a6ff" />
   </g>
   <g>
     <circle cx="23.5" cy="215.5" r="3.5" fill="#3fb950" />
-    <text x="32" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Codex</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">11.94B (53.5%)</tspan></text>
+    <text x="32" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Codex</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">11.94B (53.2%)</tspan></text>
     <circle cx="185.5" cy="215.5" r="3.5" fill="#f0883e" />
-    <text x="194" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Claude</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">1.42B (6.4%)</tspan></text>
+    <text x="194" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Claude</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">1.42B (6.3%)</tspan></text>
     <circle cx="341.5" cy="215.5" r="3.5" fill="#58a6ff" />
-    <text x="350" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Antigravity</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">8.94B (40.1%)</tspan></text>
-    <text x="870" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6e7681">Updated Dec 31, 2026</text>
+    <text x="350" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5"><tspan font-weight="600" fill="#e6edf3">Antigravity</tspan><tspan dx="5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#8b949e">9.10B (40.5%)</tspan></text>
+    <text x="870" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6e7681">Updated Jan 1, 2027</text>
   </g>
 </svg>
